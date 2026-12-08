@@ -260,7 +260,7 @@
             transition: opacity 0.45s ease;
         }
 
-        /* Khóa tỷ lệ vuông 1:1 chuẩn xác, tuyệt đối không bóp méo mã QR trên mọi thiết bị */
+        /* Lock 1:1 square aspect ratio so payment QR never distorts across devices */
         .qr-card-frame {
             width: 100%;
             max-width: 240px;
@@ -300,13 +300,13 @@
 </head>
 <body class="antialiased selection:bg-brand selection:text-white">
 
-    <!-- 1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+    <!-- 1. FIXED TOP HEADER -->
     <header style="background-color: var(--nav-bg);" class="fixed top-0 inset-x-0 z-40 backdrop-blur-md border-b border-dark-border transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
             <a href="#" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
                 <div class="nav-avatar-frame p-[1.5px] bg-gradient-to-tr from-brand via-amber-400 to-brand/60 shadow-lg shadow-brand/25 group-hover:scale-105 transition-transform">
                     <img id="navAvatar"
-                        src="GEM_PHOTO_14E55591-B0EB-4A29-BAF8-DB29701ED960_L0_001_A7A4AA8B-0682-4CBF-992E-D0E428259465_IMG_4056.jpeg"
+                        src=""
                         alt="Võ Quốc Huy"
                         onload="captureAvatarToBase64(this)"
                         onerror="handleAvatarError(this)"
@@ -327,7 +327,7 @@
             </nav>
 
             <div class="header-controls-scroll flex items-center gap-1 sm:gap-2 shrink-0">
-                <!-- Bộ chuyển đổi Giao diện Tự động Sáng/Tối theo thời gian thực + Đồng hồ -->
+                <!-- Real-time Auto Light/Dark Theme Switcher -->
                 <div class="flex items-center rounded-xl bg-dark-surface border border-dark-border p-0.5 text-xs shrink-0">
                     <button type="button" onclick="cycleThemeMode()" title="Tự động Sáng/Tối theo thời gian thực"
                         class="px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg font-mono text-[10px] sm:text-[11px] font-medium text-gray-300 hover:text-brand transition-colors flex items-center gap-1">
@@ -348,7 +348,7 @@
                     </button>
                 </div>
 
-                <!-- Chuyển đổi song ngữ VI / EN -->
+                <!-- VI / EN Language Toggle -->
                 <div class="flex items-center rounded-xl bg-dark-surface border border-dark-border p-0.5 shrink-0">
                     <button type="button" id="btnLangVi" onclick="setLanguage('vi')"
                         class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide bg-brand text-white keep-white shadow-sm transition-all">VI</button>
@@ -356,7 +356,7 @@
                         class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide text-gray-400 hover:text-white transition-all">EN</button>
                 </div>
 
-                <!-- Nút Quản lý -->
+                <!-- Quản lý Button -->
                 <button type="button" onclick="openManagerModal('list')" title="Quản lý"
                     class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-dark-surface hover:bg-brand/15 border border-dark-border hover:border-brand/50 text-[11px] sm:text-xs font-semibold text-gray-200 transition-all shrink-0 whitespace-nowrap">
                     <span>⚙️</span>
@@ -372,12 +372,12 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Cột trái: Thẻ Nhận diện Chân dung + Bio + CTA -->
+                <!-- Left Column: Portrait Identity Card + Bio + CTA -->
                 <div class="lg:col-span-6 space-y-6">
                     <div class="inline-flex items-center gap-4 p-3 pr-5 rounded-2xl bg-dark-card/90 border border-dark-border shadow-xl backdrop-blur-sm">
                         <div onclick="openManagerModal('profile')" title="Đổi ảnh đại diện" class="hero-avatar-frame relative cursor-pointer group p-[2px] bg-gradient-to-tr from-brand via-amber-400 to-brand/60 shadow-lg shadow-brand/25 shrink-0">
                             <img id="heroAvatar"
-                                src="GEM_PHOTO_14E55591-B0EB-4A29-BAF8-DB29701ED960_L0_001_A7A4AA8B-0682-4CBF-992E-D0E428259465_IMG_4056.jpeg"
+                                src=""
                                 alt="Võ Quốc Huy Portrait"
                                 onload="captureAvatarToBase64(this)"
                                 onerror="handleAvatarError(this)"
@@ -408,15 +408,15 @@
 
                     <div class="grid grid-cols-3 gap-3 pt-1">
                         <div class="p-3.5 rounded-2xl bg-dark-card border border-dark-border">
-                            <div id="statVideosNumber" class="text-xl sm:text-2xl font-extrabold text-brand">98+</div>
+                            <div id="statVideosNumber" class="text-xl sm:text-2xl font-extrabold font-mono text-brand">98+</div>
                             <div data-i18n="stat_videos" class="text-[11px] font-mono text-gray-400 mt-0.5">Dự án Google Drive</div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-dark-card border border-dark-border">
-                            <div class="text-xl sm:text-2xl font-extrabold text-white">5+</div>
+                            <div class="text-xl sm:text-2xl font-extrabold font-mono text-white">5+</div>
                             <div data-i18n="stat_exp" class="text-[11px] font-mono text-gray-400 mt-0.5">Năm kinh nghiệm</div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-dark-card border border-dark-border">
-                            <div class="text-xl sm:text-2xl font-extrabold text-amber-400">4K / LED</div>
+                            <div class="text-xl sm:text-2xl font-extrabold font-mono text-amber-400">4K / LED</div>
                             <div data-i18n="stat_format" class="text-[11px] font-mono text-gray-400 mt-0.5">Đa chuẩn xuất bản</div>
                         </div>
                     </div>
@@ -434,7 +434,7 @@
                     </div>
                 </div>
 
-                <!-- Cột phải: Thẻ Featured Showreel 16:9 phát trực tiếp 1-Click -->
+                <!-- Right Column: Featured Showreel 16:9 Card -->
                 <div class="lg:col-span-6">
                     <div class="rounded-3xl bg-dark-card border border-dark-border overflow-hidden shadow-2xl">
                         <div class="px-4 py-3 bg-dark-surface border-b border-dark-border flex items-center justify-between gap-2">
@@ -447,7 +447,7 @@
                                     class="px-2.5 py-1 rounded-lg bg-dark-card hover:bg-brand/20 border border-dark-border text-[11px] font-medium text-gray-300 hover:text-brand transition-colors">
                                     <span data-i18n="btn_enlarge">Phóng lớn</span>
                                 </button>
-                                <a id="showreelDriveLink" href="https://drive.google.com/file/d/1evI6b_CqB9yDYDx-jxj75RpcoBhN-Y9h/view" target="_blank" rel="noopener noreferrer"
+                                <a id="showreelDriveLink" href="https://drive.google.com/file/d/11XDDYgdgKRlFDXox7jXbQOTtG5vcpqxG/view" target="_blank" rel="noopener noreferrer"
                                     class="px-2.5 py-1 rounded-lg bg-dark-card hover:bg-brand/20 border border-dark-border text-[11px] font-medium text-gray-300 hover:text-brand transition-colors">
                                     <span data-i18n="btn_open_drive">Mở Drive</span>
                                 </a>
@@ -456,7 +456,7 @@
 
                         <div id="showreelBox" class="video-box">
                             <div id="showreelCover" onclick="playShowreelInline()" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-6 text-center z-10">
-                                <img src="https://drive.google.com/thumbnail?id=1evI6b_CqB9yDYDx-jxj75RpcoBhN-Y9h&sz=w1280"
+                                <img id="showreelThumbImg" src="https://drive.google.com/thumbnail?id=11XDDYgdgKRlFDXox7jXbQOTtG5vcpqxG&sz=w1280"
                                     alt="The Metropole Thủ Thiêm — Luxury Apartment Tour"
                                     onerror="this.style.display='none'"
                                     class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
@@ -476,7 +476,7 @@
         </div>
     </section>
 
-    <!-- 3. KHO DỰ ÁN VIDEO GOOGLE DRIVE (98 VIDEO - 12 TIÊU BIỂU Ở ĐẦU) -->
+    <!-- 3. VIDEO PORTFOLIO ARCHIVE -->
     <section id="portfolio" class="py-16 sm:py-24 border-t border-dark-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
@@ -488,7 +488,7 @@
                     </p>
                 </div>
 
-                <!-- Thanh tìm kiếm & Đồng bộ Drive -->
+                <!-- Search & Drive Mirror Sync -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <div class="relative min-w-[240px] sm:min-w-[280px]">
                         <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -507,21 +507,21 @@
                 </div>
             </div>
 
-            <!-- Thanh lọc chuyên mục -->
+            <!-- Category Filter Bar -->
             <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
                 <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2"></div>
                 <div id="projectCountBadge" class="text-xs font-mono text-gray-400"></div>
             </div>
 
-            <!-- Lưới thẻ dự án (1 -> 2 -> 3 cột chuẩn mực) -->
+            <!-- Projects Grid -->
             <div id="projectsGrid" class="projects-grid"></div>
 
-            <!-- Nút Xem thêm / Thu gọn toàn bộ video từ Drive -->
+            <!-- Expand / Collapse Archive Toggle -->
             <div id="expandToggleContainer" class="mt-10 text-center"></div>
         </div>
     </section>
 
-    <!-- 4. KỸ NĂNG & CÔNG CỤ AI CREATIVE -->
+    <!-- 4. SKILLS & AI CREATIVE PIPELINE -->
     <section id="skills" class="py-16 sm:py-24 border-t border-dark-border bg-dark-surface/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl mb-12">
@@ -592,7 +592,7 @@
         </div>
     </section>
 
-    <!-- 5. BẢNG BÁO GIÁ & QUY TẮC HỢP TÁC + THANH TOÁN ĐẶT CỌC & QR TECHCOMBANK -->
+    <!-- 5. RATE CARD & COLLABORATION POLICY + TECHCOMBANK VIETQR -->
     <section id="pricing" class="py-16 sm:py-24 border-t border-dark-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
@@ -612,14 +612,12 @@
                 </a>
             </div>
 
-            <!-- PHẦN 1: BẢNG BÁO GIÁ DỊCH VỤ (6 GÓI TIÊU CHUẨN) -->
             <div class="mb-6 flex items-center gap-2.5">
                 <span class="w-2 h-2 rounded-full bg-brand"></span>
                 <h3 data-i18n="rate_card_heading" class="text-sm sm:text-base font-bold uppercase tracking-wider text-white">1. Bảng Báo Giá Dịch Vụ Sản Xuất Video (Rate Card)</h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Gói 1: Dựng Video Cơ Bản -->
                 <div class="p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/45 transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -628,7 +626,7 @@
                         </div>
                         <h4 data-i18n="pkg1_title" class="text-lg font-bold text-white mb-2">Dựng Video Cơ Bản (CapCut)</h4>
                         <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-border mb-4">
-                            <div data-i18n="pkg1_price" class="text-xl sm:text-2xl font-extrabold text-brand">300.000 – 600.000đ</div>
+                            <div data-i18n="pkg1_price" class="text-xl sm:text-2xl font-extrabold font-mono text-brand">300.000 – 600.000đ</div>
                             <div data-i18n="pkg1_subprice" class="text-[11px] font-mono text-gray-400 mt-1">Phát sinh: +200k–300k/phút • Quốc tế: $40–$80 (&lt;60s)</div>
                         </div>
                         <p data-i18n="pkg1_desc" class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5">
@@ -641,7 +639,6 @@
                     </button>
                 </div>
 
-                <!-- Gói 2: Dựng Video Chuyên Nghiệp -->
                 <div class="p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/45 transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -650,7 +647,7 @@
                         </div>
                         <h4 data-i18n="pkg2_title" class="text-lg font-bold text-white mb-2">Dựng Video Chuyên Nghiệp</h4>
                         <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-border mb-4">
-                            <div data-i18n="pkg2_price" class="text-xl sm:text-2xl font-extrabold text-brand">800.000 – 3.000.000đ</div>
+                            <div data-i18n="pkg2_price" class="text-xl sm:text-2xl font-extrabold font-mono text-brand">800.000 – 3.000.000đ</div>
                             <div data-i18n="pkg2_subprice" class="text-[11px] font-mono text-gray-400 mt-1">2p: 800k–1.2tr • 5p: 1.2–2tr • 10p: 2.5–3tr (500–600k/p)</div>
                         </div>
                         <p data-i18n="pkg2_desc" class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5">
@@ -663,7 +660,6 @@
                     </button>
                 </div>
 
-                <!-- Gói 3: Motion Graphics & Animation -->
                 <div class="p-6 rounded-2xl bg-dark-card border border-brand/45 shadow-lg shadow-brand/10 flex flex-col justify-between relative">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -672,7 +668,7 @@
                         </div>
                         <h4 data-i18n="pkg3_title" class="text-lg font-bold text-white mb-2">Motion Graphics &amp; Animation</h4>
                         <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-border mb-4">
-                            <div data-i18n="pkg3_price" class="text-xl sm:text-2xl font-extrabold text-brand">800.000 – 2.000.000đ</div>
+                            <div data-i18n="pkg3_price" class="text-xl sm:text-2xl font-extrabold font-mono text-brand">800.000 – 2.000.000đ</div>
                             <div data-i18n="pkg3_subprice" class="text-[11px] font-mono text-gray-400 mt-1">Explainer Quốc tế 30–45s: $300–$450 (có VO) • $500–$700 (trọn gói)</div>
                         </div>
                         <p data-i18n="pkg3_desc" class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5">
@@ -685,7 +681,6 @@
                     </button>
                 </div>
 
-                <!-- Gói 4: TVC & Video Doanh Nghiệp -->
                 <div class="p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/45 transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -694,7 +689,7 @@
                         </div>
                         <h4 data-i18n="pkg4_title" class="text-lg font-bold text-white mb-2">TVC &amp; Video Doanh Nghiệp</h4>
                         <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-border mb-4">
-                            <div data-i18n="pkg4_price" class="text-xl sm:text-2xl font-extrabold text-brand">1.200.000 – 3.000.000đ</div>
+                            <div data-i18n="pkg4_price" class="text-xl sm:text-2xl font-extrabold font-mono text-brand">1.200.000 – 3.000.000đ</div>
                             <div data-i18n="pkg4_subprice" class="text-[11px] font-mono text-gray-400 mt-1">Tiêu chuẩn: Giá dựng Premiere Pro + 200k/phút</div>
                         </div>
                         <p data-i18n="pkg4_desc" class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5">
@@ -707,7 +702,6 @@
                     </button>
                 </div>
 
-                <!-- Gói 5: Dịch Vụ Quay Phim -->
                 <div class="p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/45 transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -716,7 +710,7 @@
                         </div>
                         <h4 data-i18n="pkg5_title" class="text-lg font-bold text-white mb-2">Dịch Vụ Quay Phim (Bàn giao source)</h4>
                         <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-border mb-4">
-                            <div data-i18n="pkg5_price" class="text-xl sm:text-2xl font-extrabold text-brand">2.000.000 – 3.000.000đ</div>
+                            <div data-i18n="pkg5_price" class="text-xl sm:text-2xl font-extrabold font-mono text-brand">2.000.000 – 3.000.000đ</div>
                             <div data-i18n="pkg5_subprice" class="text-[11px] font-mono text-gray-400 mt-1">Tùy thiết bị &amp; bối cảnh (chưa gồm chi phí ngoại tỉnh)</div>
                         </div>
                         <p data-i18n="pkg5_desc" class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5">
@@ -729,7 +723,6 @@
                     </button>
                 </div>
 
-                <!-- Gói 6: Sản Xuất Trọn Gói -->
                 <div class="p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/45 transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -738,7 +731,7 @@
                         </div>
                         <h4 data-i18n="pkg6_title" class="text-lg font-bold text-white mb-2">Sản Xuất Trọn Gói (Quay + Hậu kỳ)</h4>
                         <div class="p-3.5 rounded-xl bg-dark-surface border border-dark-border mb-4">
-                            <div data-i18n="pkg6_price" class="text-xl sm:text-2xl font-extrabold text-brand">3.000.000 – 8.000.000đ</div>
+                            <div data-i18n="pkg6_price" class="text-xl sm:text-2xl font-extrabold font-mono text-brand">3.000.000 – 8.000.000đ</div>
                             <div data-i18n="pkg6_subprice" class="text-[11px] font-mono text-gray-400 mt-1">Tùy quy mô kịch bản, thiết bị &amp; tiến độ bàn giao</div>
                         </div>
                         <p data-i18n="pkg6_desc" class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5">
@@ -761,13 +754,12 @@
                 </p>
             </div>
 
-            <!-- PHẦN 2: QUY TẮC HỢP TÁC & CHÍNH SÁCH THANH TOÁN -->
             <div class="mt-14 mb-6 flex items-center gap-2.5">
                 <span class="w-2 h-2 rounded-full bg-brand"></span>
                 <h3 data-i18n="rules_heading" class="text-sm sm:text-base font-bold uppercase tracking-wider text-white">2. Quy Tắc Hợp Tác &amp; Chính Sách Thanh Toán</h3>
             </div>
 
-            <!-- TẦNG 1: THẺ NỔI BẬT FULL-WIDTH — THANH TOÁN & ĐẶT CỌC 50% / 50% + MÃ QR TECHCOMBANK -->
+            <!-- TIER 1: 50% / 50% PAYMENT CARD + TECHCOMBANK VIETQR -->
             <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-brand/20 via-amber-500/10 to-dark-card border-2 border-brand shadow-2xl shadow-brand/25 relative overflow-hidden mb-6">
                 <div class="absolute -right-16 -top-16 w-64 h-64 bg-brand/20 blur-3xl rounded-full pointer-events-none"></div>
 
@@ -806,7 +798,7 @@
                                 <div class="p-3.5 rounded-xl bg-dark-surface/90 border border-brand/40">
                                     <div class="flex items-center justify-between mb-1">
                                         <span data-i18n="rule5_step1_tag" class="text-[11px] font-mono font-bold uppercase text-brand">Mốc 01 • Khởi động</span>
-                                        <span class="text-base font-extrabold text-brand">50%</span>
+                                        <span class="text-base font-extrabold font-mono text-brand">50%</span>
                                     </div>
                                     <p data-i18n="rule5_step1_desc" class="text-xs text-gray-200 leading-relaxed">
                                         Tạm ứng ngay khi xác nhận triển khai dự án &amp; chốt lịch sản xuất.
@@ -815,7 +807,7 @@
                                 <div class="p-3.5 rounded-xl bg-dark-surface/90 border border-amber-500/40">
                                     <div class="flex items-center justify-between mb-1">
                                         <span data-i18n="rule5_step2_tag" class="text-[11px] font-mono font-bold uppercase text-amber-500">Mốc 02 • Nghiệm thu</span>
-                                        <span class="text-base font-extrabold text-amber-500">50%</span>
+                                        <span class="text-base font-extrabold font-mono text-amber-500">50%</span>
                                     </div>
                                     <p data-i18n="rule5_step2_desc" class="text-xs text-gray-200 leading-relaxed">
                                         Thanh toán phần còn lại trước khi bàn giao file Master Full HD / 4K.
@@ -846,7 +838,6 @@
                         </div>
                     </div>
 
-                    <!-- CỘT PHẢI: THẺ MÃ QR TECHCOMBANK VIETQR -->
                     <div class="lg:col-span-5 flex flex-col items-center justify-center">
                         <div class="w-full max-w-[272px] rounded-2xl bg-white p-4 shadow-2xl border border-brand/30 text-center">
                             <p data-i18n="qr_scan_caption" class="text-[11px] font-semibold text-zinc-600 mb-2.5">
@@ -883,7 +874,7 @@
                 </div>
             </div>
 
-            <!-- TẦNG 2: LƯỚI 2x2 CÂN ĐỐI 4 QUY TẮC SẢN XUẤT VIDEO -->
+            <!-- TIER 2: 2x2 POLICY CARDS -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div class="p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/40 transition-colors flex flex-col justify-between">
                     <div>
@@ -940,7 +931,7 @@
         </div>
     </section>
 
-    <!-- 6. QUY TRÌNH LÀM VIỆC TỪ XA (3 BƯỚC CÂN ĐỐI) -->
+    <!-- 6. REMOTE WORKFLOW -->
     <section id="workflow" class="py-16 sm:py-24 border-t border-dark-border bg-dark-surface/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl mb-12">
@@ -971,7 +962,7 @@
         </div>
     </section>
 
-    <!-- 7. KÊNH KẾT NỐI TRỰC TIẾP & FOOTER -->
+    <!-- 7. CONTACT & FOOTER -->
     <footer id="contact" class="py-16 sm:py-24 border-t border-dark-border">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span data-i18n="contact_tag" class="text-xs font-mono uppercase tracking-widest text-brand font-semibold">Let's Collaborate</span>
@@ -981,7 +972,6 @@
             </p>
 
             <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
-                <!-- Kênh 1: Gmail Trực Tiếp -->
                 <div class="p-5 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/50 transition-all flex items-center justify-between gap-3">
                     <a id="contactEmailLink" href="mailto:vohuy.motiongraphic@gmail.com" class="flex items-center gap-3.5 min-w-0">
                         <div class="w-11 h-11 rounded-xl bg-brand/15 border border-brand/30 flex items-center justify-center text-brand shrink-0">
@@ -991,7 +981,7 @@
                         </div>
                         <div class="min-w-0">
                             <span data-i18n="contact_gmail_label" class="text-[11px] font-mono uppercase tracking-wider text-gray-400 block">Gmail Trực Tiếp</span>
-                            <span id="contactEmailText" class="text-xs sm:text-sm font-semibold text-white truncate block">vohuy.motiongraphic@gmail.com</span>
+                            <span id="contactEmailText" class="text-xs sm:text-sm font-mono font-semibold text-white truncate block">vohuy.motiongraphic@gmail.com</span>
                         </div>
                     </a>
                     <button type="button" onclick="copyEmailAddress()" title="Copy Email"
@@ -1002,7 +992,6 @@
                     </button>
                 </div>
 
-                <!-- Kênh 2: Facebook Cá Nhân -->
                 <a id="contactFacebookLink" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
                     class="p-5 rounded-2xl bg-dark-card border border-dark-border hover:border-brand/50 transition-all flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3.5 min-w-0">
@@ -1157,9 +1146,9 @@
                     </button>
                     <button type="button" onclick="closeManagerModal()"
                         class="p-2 rounded-xl bg-dark-card hover:bg-red-500/20 border border-dark-border text-gray-300 hover:text-red-400 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -1359,7 +1348,6 @@
 
                 <!-- TAB 3: TỰ ĐỘNG ĐỒNG BỘ HAI CHIỀU GOOGLE DRIVE -->
                 <div id="mgrTabPanelSync" class="hidden space-y-5">
-                    <!-- Thanh trạng thái đồng bộ trực tiếp -->
                     <div class="p-4 rounded-2xl bg-dark-surface border border-brand/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-start gap-3">
                             <span id="syncLiveIndicator" class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1 shrink-0"></span>
@@ -1374,7 +1362,6 @@
                         </button>
                     </div>
 
-                    <!-- Cơ chế 1: Google Apps Script Web App -->
                     <div class="p-4 sm:p-5 rounded-2xl bg-dark-surface border border-dark-border space-y-3">
                         <h4 data-i18n="sync_gas_title" class="text-xs sm:text-sm font-bold text-brand">1. Kết nối Google Apps Script Web App (Đồng Bộ Hai Chiều 100% Tự Động)</h4>
                         <p data-i18n="sync_gas_desc" class="text-xs text-gray-400 leading-relaxed">
@@ -1397,7 +1384,6 @@
                         </div>
                     </div>
 
-                    <!-- Cơ chế 2: Google Drive API Key v3 -->
                     <div class="p-4 sm:p-5 rounded-2xl bg-dark-surface border border-dark-border space-y-3">
                         <h4 data-i18n="sync_apikey_title" class="text-xs sm:text-sm font-bold text-white">2. Dự phòng: Google Drive API Key v3 (Quét trực tiếp thư mục công khai)</h4>
                         <p data-i18n="sync_apikey_desc" class="text-xs text-gray-400 leading-relaxed">
@@ -1413,7 +1399,6 @@
                         </div>
                     </div>
 
-                    <!-- Cơ chế 3: Dán nhanh hàng loạt link Drive -->
                     <div class="p-4 sm:p-5 rounded-2xl bg-dark-surface border border-dark-border space-y-3">
                         <h4 data-i18n="sync_bulk_title" class="text-xs sm:text-sm font-bold text-white">3. Dán nhanh hàng loạt link Google Drive (Bulk Import)</h4>
                         <textarea id="bulkDriveLinksInput" rows="3" placeholder="Mỗi dòng 1 link Drive (có thể kèm | Tên dự án):&#10;https://drive.google.com/file/d/1xxxx/view | TVC Dự Án Mới 2026"
@@ -1539,7 +1524,7 @@ function classifyDriveVideo(fileName, folderPath) {
             driveApiKey: "",
             folderId: "1jTCINr8Zs1PJKkRW75y2SNMnidhPsvqk",
             lastSyncedAt: "",
-            lastDriveCount: 103,
+            lastDriveCount: 98,
             lastAddedCount: 0,
             lastRemovedCount: 0
         };
@@ -2266,4 +2251,2299 @@ function classifyDriveVideo(fileName, folderPath) {
                 category: "flycam", updatedAt: "2026-10-25T11:30:00.000Z",
                 title: "Flycam Tuyến Kết Nối Hạ Tầng Trọng Điểm (0038)",
                 title_en: "Strategic Infrastructure Link Aerial Footage (0038)",
-                desc: "Quay flycam theo trục tuyến đường chiến lược kết nối trung tâm thành phố với
+                desc: "Quay flycam theo trục tuyến đường chiến lược kết nối trung tâm thành phố với các khu đô thị vệ tinh.",
+                desc_en: "Tracking drone shot along strategic highway corridors linking downtown with satellite urban zones.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Infrastructure"]
+            },
+            {
+                id: "fly-09", featured: false, driveId: "17CxhCbJMTQVTmHvCL_f5ZBG4tT33A9lb",
+                category: "flycam", updatedAt: "2026-10-20T08:50:00.000Z",
+                title: "Flycam Toàn Cảnh Cảnh Quan Đô Thị (0024)",
+                title_en: "Cityscape & Landscape Panorama Drone (0024)",
+                desc: "Cảnh quay flycam mượt mà thể hiện sự giao hòa giữa không gian xanh và hạ tầng đô thị hiện đại.",
+                desc_en: "Smooth aerial panorama capturing the harmony between green spaces and modern urban infrastructure.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Cityscape"]
+            },
+            {
+                id: "fly-10", featured: false, driveId: "1YRbS142uqI2boUm_XVCtG8qhcNE19wAZ",
+                category: "flycam", updatedAt: "2026-10-14T14:10:00.000Z",
+                title: "Flycam Góc Cao Trục Đại Lộ Kết Nối (0035)",
+                title_en: "High-Altitude Boulevard Corridor Drone (0035)",
+                desc: "Tư liệu flycam bay dọc trục đại lộ lớn phục vụ chèn nhãn đồ họa thông số quy hoạch trong After Effects.",
+                desc_en: "High-altitude drone flight along major boulevards prepared for After Effects callout tracking.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Aerial B-Roll"]
+            },
+            {
+                id: "fly-11", featured: false, driveId: "13leCmFj4QA-PY8Qv4fySVow-3HRnqS4e",
+                category: "flycam", updatedAt: "2026-10-09T16:25:00.000Z",
+                title: "Flycam Trục Đô Thị & Ven Sông Hàn (0876)",
+                title_en: "Han Riverfront & Urban Axis Drone (0876)",
+                desc: "Góc máy flycam ghi lại cảnh quan kiến trúc dọc bờ sông Hàn và các tuyến phố trung tâm Đà Nẵng.",
+                desc_en: "Aerial cinematography capturing riverfront architecture and downtown avenues along the Han River.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Han River"]
+            },
+            {
+                id: "fly-12", featured: false, driveId: "1SYO-0lisZquBUFQ9NaqtUOzob3WXex4j",
+                category: "flycam", updatedAt: "2026-10-03T17:00:00.000Z",
+                title: "Flycam Bờ Sông & Trung Tâm Thành Phố (0901)",
+                title_en: "Riverbank & Downtown Skyline Drone (0901)",
+                desc: "Cảnh quay flycam bao quát đường chân trời trung tâm thành phố Đà Nẵng nhìn từ hướng sông Hàn.",
+                desc_en: "Sweeping drone shot framing Da Nang's central skyline from over the Han River.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Skyline"]
+            },
+            {
+                id: "fly-13", featured: false, driveId: "1LdfvpvkzMYZ9OGRKbjEo08Bd92c87_53",
+                category: "flycam", updatedAt: "2026-09-28T09:35:00.000Z",
+                title: "Flycam Toàn Cảnh Bến Du Thuyền & Ven Sông (0934)",
+                title_en: "Marina & Waterfront Panorama Drone (0934)",
+                desc: "Tư liệu flycam ghi hình khu vực bến du thuyền và cảnh quan mặt nước ven sông phục vụ TVC bất động sản.",
+                desc_en: "Aerial footage showcasing the riverfront marina and waterfront promenade for luxury real estate TVCs.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Marina Aerial"]
+            },
+            {
+                id: "fly-14", featured: false, driveId: "1hYRx-mGYAnW09SJ_e7qnaBaotWvio1we",
+                category: "flycam", updatedAt: "2026-09-22T15:45:00.000Z",
+                title: "Flycam Cảnh Quan Ven Biển & Đô Thị (0935)",
+                title_en: "Coastal & Urban Landscape Drone (0935)",
+                desc: "Góc quay flycam chuyển tiếp từ không gian mặt nước ra toàn cảnh khu đô thị hiện đại.",
+                desc_en: "Transitional drone movement gliding from open waterfront views toward the modern urban skyline.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Aerial Footage"]
+            },
+            {
+                id: "fly-15", featured: false, driveId: "1yT44qrYaQF3RFJUMSzI7SoRqrBB3Oxv9",
+                category: "flycam", updatedAt: "2026-09-17T10:15:00.000Z",
+                title: "Flycam Panorama Trung Tâm Đà Nẵng (0936)",
+                title_en: "Downtown Da Nang 4K Panorama Drone (0936)",
+                desc: "Cảnh quay panorama 4K sắc nét phục vụ intro mở đầu cho các video giới thiệu dự án tại Đà Nẵng.",
+                desc_en: "Crisp 4K panoramic aerial shot ideal for opening sequences of Da Nang property showcase films.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Panorama"]
+            },
+            {
+                id: "fly-16", featured: false, driveId: "1Vpca1qrw-nxxOXe4KDgZOMRRAg41SKxv",
+                category: "flycam", updatedAt: "2026-09-11T08:30:00.000Z",
+                title: "Flycam Khảo Sát Mặt Bằng Dự Án (0856)",
+                title_en: "Project Site Footprint Survey Drone (0856)",
+                desc: "Ghi hình flycam góc thẳng và góc nghiêng phục vụ báo cáo tiến độ và đo đạc mặt bằng dự án.",
+                desc_en: "Top-down and oblique drone documentation for project progress reporting and site footprint review.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Site Progress"]
+            },
+            {
+                id: "fly-17", featured: false, driveId: "1tcA8aCO81nWkbbSw6AKnuLSlVYsMVgZw",
+                category: "flycam", updatedAt: "2026-09-05T14:20:00.000Z",
+                title: "Flycam Toàn Cảnh Hạ Tầng Kết Nối (0857)",
+                title_en: "Connecting Infrastructure Overview Drone (0857)",
+                desc: "Tư liệu flycam thể hiện rõ bán kính kết nối từ vị trí dự án ra các tuyến đường chính và sông Hàn.",
+                desc_en: "Aerial footage illustrating proximity radii from the project site to main arteries and the Han River.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Connectivity"]
+            },
+            {
+                id: "fly-18", featured: false, driveId: "1H7iwW5pKdsv2K5zQyc5dVU5ZeuXdXEWL",
+                category: "flycam", updatedAt: "2026-08-29T20:10:00.000Z",
+                title: "Flycam Đêm Thành Phố & Ánh Sáng Đô Thị",
+                title_en: "Night City Lights & Urban Glow — 4K Drone",
+                desc: "Cảnh quay flycam ban đêm ghi lại vẻ đẹp lung linh của hệ thống đèn đường, cầu và tòa nhà cao tầng.",
+                desc_en: "Low-light 4K night drone cinematography capturing glowing city bridges, avenues, and high-rises.",
+                client: "VQH Media", tags: ["Night Drone", "4K Aerial"]
+            },
+            {
+                id: "fly-19", featured: false, driveId: "1pCVX51vMMhZSkcc8xhhkmmQhz7Rqf0k9",
+                category: "flycam", updatedAt: "2026-08-24T09:05:00.000Z",
+                title: "Flycam Khảo Sát Thực Địa Dự Án (0637)",
+                title_en: "On-Site Real Estate Field Survey Drone (0637)",
+                desc: "Tư liệu flycam thực địa phục vụ kiểm tra cảnh quan xung quanh và hướng view thực tế của dự án.",
+                desc_en: "Field survey aerial footage verifying surrounding landscapes and real-world sightlines for the project.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Field Survey"]
+            },
+            {
+                id: "fly-20", featured: false, driveId: "1AZYfd5B8OdSQlXg-IKfxyVqibSchsPuQ",
+                category: "flycam", updatedAt: "2026-08-18T11:40:00.000Z",
+                title: "Flycam Toàn Cảnh Quỹ Đất Phát Triển (0633)",
+                title_en: "Development Land Parcel Overview Drone (0633)",
+                desc: "Góc quay flycam bao quát toàn bộ diện tích khu đất phát triển và khu dân cư hiện hữu lân cận.",
+                desc_en: "Comprehensive aerial overview framing the entire development parcel and adjacent neighborhoods.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Land Survey"]
+            },
+            {
+                id: "fly-21", featured: false, driveId: "1N1ypHLGXIGgdntB5E-E0nU4O1LamwTr1",
+                category: "flycam", updatedAt: "2026-08-12T15:30:00.000Z",
+                title: "Flycam Cảnh Quan Ven Biển Miền Trung (0245)",
+                title_en: "Central Vietnam Coastal Scenery Drone (0245)",
+                desc: "Thước phim flycam dải bờ biển xanh trong và bãi cát trắng đặc trưng của du lịch miền Trung.",
+                desc_en: "Scenic aerial footage highlighting turquoise waters and white sandy beaches along Central Vietnam's coast.",
+                client: "VQH Media", tags: ["DJI 4K", "Beach Aerial"]
+            },
+            {
+                id: "fly-22", featured: false, driveId: "1khFEOEUslQ3ptxZXZhwOnTda0ylXnuW0",
+                category: "flycam", updatedAt: "2026-08-06T10:00:00.000Z",
+                title: "Flycam Tổng Thể Khu Đô Thị Ven Biển (0240)",
+                title_en: "Coastal Urban Resort Master Overview Drone (0240)",
+                desc: "Cảnh quay tổng thể quy hoạch kiến trúc khu đô thị nghỉ dưỡng ven biển nhìn từ trên cao.",
+                desc_en: "High-altitude master overview capturing the architectural layout of a coastal resort community.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Resort Aerial"]
+            },
+            {
+                id: "fly-23", featured: false, driveId: "1-iFFFXrw9M5FRKGpJw55Yfz6bcfApqtM",
+                category: "flycam", updatedAt: "2026-07-31T16:15:00.000Z",
+                title: "Flycam Góc Cao Toàn Cảnh Dự Án (0250)",
+                title_en: "High-Altitude Project Panorama Drone (0250)",
+                desc: "Góc máy flycam bay lùi mở rộng khung hình toàn cảnh dự án và cảnh quan thiên nhiên xung quanh.",
+                desc_en: "Pull-back aerial reveal expanding from the project core to the surrounding natural landscape.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Reveal Shot"]
+            },
+            {
+                id: "fly-24", featured: false, driveId: "1ppZpCRKvNnib4atTihV7kaF6xRHAzCRc",
+                category: "flycam", updatedAt: "2026-07-25T14:50:00.000Z",
+                title: "Flycam Đường Bờ Biển & Hạ Tầng (0248)",
+                title_en: "Shoreline & Coastal Roadway Drone (0248)",
+                desc: "Quay flycam dọc tuyến đường ven biển kết nối chuỗi khu nghỉ dưỡng cao cấp.",
+                desc_en: "Aerial tracking along the coastal highway connecting luxury beachfront resorts.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Coastal Road"]
+            },
+            {
+                id: "fly-25", featured: false, driveId: "1TqHP59b8IslLTudUbQQoOmRupsOQjVWg",
+                category: "flycam", updatedAt: "2026-07-19T09:25:00.000Z",
+                title: "Flycam Toàn Cảnh Khu Nghỉ Dưỡng (0247)",
+                title_en: "Luxury Resort Complex Aerial View (0247)",
+                desc: "Tư liệu flycam ghi lại kiến trúc biệt thự, hồ bơi và cảnh quan nội khu nghỉ dưỡng.",
+                desc_en: "Aerial B-roll showcasing resort villas, infinity pools, and landscaped courtyards.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Villa Aerial"]
+            },
+            {
+                id: "fly-26", featured: false, driveId: "1klgxMX2HP0NFloRTx5jq2MI35rxJ42uu",
+                category: "flycam", updatedAt: "2026-07-14T11:10:00.000Z",
+                title: "Flycam Khảo Sát Quy Hoạch Tổng Thể (0241)",
+                title_en: "Masterplan Zoning Survey Drone (0241)",
+                desc: "Cảnh quay flycam phục vụ phân tích phân khu chức năng và hạ tầng nội khu dự án.",
+                desc_en: "Aerial footage supporting functional zoning breakdown and internal infrastructure presentation.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Masterplan"]
+            },
+            {
+                id: "fly-27", featured: false, driveId: "1lFC80TkpicG1RxtpzXM6EKnI0Ie5jOVG",
+                category: "flycam", updatedAt: "2026-07-08T15:05:00.000Z",
+                title: "Flycam Góc Rộng Cảnh Quan Đô Thị (0242)",
+                title_en: "Wide Urban Landscape Aerial Footage (0242)",
+                desc: "Tư liệu flycam góc rộng độ nét cao sẵn sàng cho chỉnh màu điện ảnh và dựng TVC.",
+                desc_en: "High-definition wide aerial footage ready for cinematic color grading and commercial editing.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "B-Roll"]
+            },
+            {
+                id: "fly-28", featured: false, driveId: "1YwPvyGRWFG22fKaDsEwFpEstKFuYskdw",
+                category: "flycam", updatedAt: "2026-07-02T10:40:00.000Z",
+                title: "Flycam Kết Nối Tuyến Ven Biển (0249)",
+                title_en: "Coastal Corridor Connectivity Drone (0249)",
+                desc: "Ghi hình flycam trục kết nối giao thông ven biển giữa Đà Nẵng và các điểm đến du lịch.",
+                desc_en: "Aerial coverage of coastal transit routes linking Da Nang with key tourism destinations.",
+                client: "Đất Xanh Miền Trung", tags: ["DJI 4K", "Corridor"]
+            },
+            {
+                id: "fly-29", featured: false, driveId: "1jdXhbtDDUonzjd1PBll8SXbFfOLe7834",
+                category: "flycam", updatedAt: "2026-06-28T17:45:00.000Z",
+                title: "Flycam Hoàng Hôn Vịnh Biển & Sơn Trà (0574)",
+                title_en: "Son Tra Peninsula & Bay Sunset Drone (0574)",
+                desc: "Khoảnh khắc hoàng hôn rực rỡ trên vịnh Đà Nẵng và bán đảo Sơn Trà ghi lại từ flycam 4K.",
+                desc_en: "Golden sunset glow over Da Nang Bay and Son Tra Peninsula captured in 4K drone footage.",
+                client: "VQH Media", tags: ["Golden Hour", "Son Tra", "4K Drone"]
+            },
+            {
+                id: "fly-30", featured: false, driveId: "1nNjuXg46iAahg3RheR9kJvySJO1qbmIy",
+                category: "flycam", updatedAt: "2026-06-26T17:30:00.000Z",
+                title: "Flycam Toàn Cảnh Bán Đảo Sơn Trà (0575)",
+                title_en: "Son Tra Peninsula Panoramic Drone (0575)",
+                desc: "Góc máy flycam hướng về bán đảo Sơn Trà và đường cong bãi biển Mỹ Khê – Nguyễn Tất Thành.",
+                desc_en: "Sweeping aerial view framing Son Tra Peninsula and the sweeping curve of Da Nang's coastline.",
+                client: "VQH Media", tags: ["DJI 4K", "Son Tra"]
+            },
+            {
+                id: "fly-31", featured: false, driveId: "1rqqQqqZMyrP9FNNWPPcClcvE8hRiI35p",
+                category: "flycam", updatedAt: "2026-06-24T17:15:00.000Z",
+                title: "Flycam Đường Bờ Biển Hoàng Hôn (0587)",
+                title_en: "Sunset Shoreline Aerial Cruise (0587)",
+                desc: "Cảnh quay flycam ánh nắng chiều tà phản chiếu trên mặt biển êm ả và dải đô thị ven vịnh.",
+                desc_en: "Late-afternoon sunlight reflecting across calm bay waters and the coastal skyline.",
+                client: "VQH Media", tags: ["Sunset Aerial", "4K Drone"]
+            },
+            {
+                id: "fly-32", featured: false, driveId: "1t6GoR18WwuYBsM8kDUSs5i0huU1D3gDS",
+                category: "flycam", updatedAt: "2026-06-22T16:55:00.000Z",
+                title: "Flycam Nắng Vàng Trên Vịnh Đà Nẵng (0580)",
+                title_en: "Golden Sunlight Over Da Nang Bay Drone (0580)",
+                desc: "Tư liệu flycam ánh sáng giờ vàng lý tưởng cho các phân cảnh mở đầu hoặc kết thúc phim thương hiệu.",
+                desc_en: "Golden-hour aerial footage ideal for emotive opening or closing sequences in brand films.",
+                client: "VQH Media", tags: ["Golden Hour", "DJI 4K"]
+            },
+            {
+                id: "fly-33", featured: false, driveId: "1OOhMNojKnByKCGY_-tEtECj5hAYASVpa",
+                category: "flycam", updatedAt: "2026-06-21T16:40:00.000Z",
+                title: "Flycam Toàn Cảnh Đô Thị Biển (0590)",
+                title_en: "Coastal Metropolis Overview Drone (0590)",
+                desc: "Góc quay flycam bao quát sự phát triển sôi động của đô thị biển Đà Nẵng trong ánh chiều.",
+                desc_en: "High-altitude drone shot capturing the vibrant coastal metropolis of Da Nang in late afternoon light.",
+                client: "VQH Media", tags: ["DJI 4K", "Coastal City"]
+            },
+            {
+                id: "fly-34", featured: false, driveId: "1RkzPoPU46dMXazddPzCudmkCnDECHVt2",
+                category: "flycam", updatedAt: "2026-06-20T17:50:00.000Z",
+                title: "Flycam Chiều Hoàng Hôn Sông & Biển (0613)",
+                title_en: "River & Ocean Dusk Panorama Drone (0613)",
+                desc: "Cảnh quay flycam kết nối tầm nhìn từ cửa sông Hàn vươn ra biển lớn lúc hoàng hôn.",
+                desc_en: "Panoramic dusk drone shot bridging views from the Han River estuary out toward the open sea.",
+                client: "VQH Media", tags: ["Dusk Aerial", "4K Drone"]
+            }
+        ];
+
+        /* ==========================================================================
+           2. TỪ ĐIỂN SONG NGỮ TOÀN DIỆN (VI / EN)
+           ========================================================================== */
+        const I18N = {
+            vi: {
+                nav_projects: "Dự án",
+                nav_skills: "Kỹ năng & AI",
+                nav_pricing: "Báo giá & Quy tắc",
+                nav_workflow: "Quy trình",
+                nav_contact: "Kết nối",
+                btn_manage: "Quản lý",
+                btn_change_avatar: "Đổi ảnh",
+                hero_badge: "Sẵn sàng nhận dự án Remote / Freelance",
+                hero_title_main: "Video Editor, 2D Motion Designer",
+                hero_title_sub: "& AI Video Director",
+                hero_bio: 'Chuyên viên Media tại <strong class="text-gray-100 font-semibold">Đất Xanh Miền Trung</strong> &amp; Freelance Motion Designer tại Đà Nẵng. Chuyên sản xuất TVC Bất động sản 3D/Quy hoạch hạ tầng, 2D Motion Graphics, SaaS Animation, thiết kế hình ảnh màn hình LED/DOOH và quy trình <strong class="text-gray-100 font-semibold">Premiere Pro, DaVinci Resolve, After Effects, GEOlayers 3, Blender 3D, Google Flow/Veo, Grok, Muse, Kling AI, Higgsfield, ElevenLabs</strong> với hình thức nhận brief bất đồng bộ từ xa tinh gọn.',
+                stat_videos: "Dự án Google Drive",
+                stat_exp: "Năm kinh nghiệm",
+                stat_format: "Đa chuẩn xuất bản",
+                cta_explore: "Khám phá kho dự án ({count} video)",
+                cta_quote: "Bảng báo giá & Quy tắc",
+                showreel_badge: "SHOWREEL NỔI BẬT • THE METROPOLE THỦ THIÊM",
+                showreel_click_hint: "Bấm để phát Showreel trực tiếp ngay tại đây",
+                btn_enlarge: "Phóng lớn",
+                btn_open_drive: "Mở Drive",
+                btn_play_inline: "Phát trực tiếp",
+                btn_pause_video: "Tạm dừng",
+                btn_resume_video: "Phát tiếp",
+                btn_collapse_video: "Thu gọn video",
+                sec_portfolio_tag: "Portfolio & Google Drive Archive",
+                sec_portfolio_title: "Dự Án Video Tiêu Biểu & Kho Lưu Trữ",
+                sec_portfolio_desc: "12 dự án tiêu biểu mới nhất được ưu tiên ở đầu danh sách, đồng thời mỗi nhóm chuyên mục tự động sắp xếp video mới cập nhật lên đầu trang. Bấm trực tiếp vào thẻ dự án để phát ngay tại chỗ.",
+                search_placeholder: "Tìm tên dự án, khách hàng, công cụ...",
+                cat_all: "Tất cả",
+                cat_map: {
+                    "realestate": "Bất động sản & Quy hoạch",
+                    "motion": "Motion Graphics & SaaS",
+                    "ai": "AI Creative & TVC",
+                    "led": "LED Sự kiện & DOOH",
+                    "flycam": "Flycam & Tư liệu 4K"
+                },
+                badge_featured: "★ TIÊU BIỂU",
+                badge_new: "MỚI",
+                count_showing: "Đang hiển thị {shown} / {total} video (Mới nhất lên đầu)",
+                btn_expand_more: "Xem thêm toàn bộ dự án (+{more} video từ Drive)",
+                btn_collapse_featured: "Thu gọn về 12 dự án tiêu biểu",
+                empty_search: "Không tìm thấy video phù hợp với từ khóa của bạn.",
+                sec_skills_tag: "Production Stack & AI Pipeline",
+                sec_skills_title: "Công Cụ Hậu Kỳ & Quy Trình AI Creative",
+                sec_skills_desc: "Kết hợp nền tảng dựng phim, đồ họa chuyển động truyền thống cùng hệ sinh thái AI tạo sinh thế hệ mới giúp rút ngắn 50% thời gian sản xuất TVC.",
+                skill_card1_title: "Dựng Phim & Chỉnh Màu Điện Ảnh",
+                skill_card1_desc: "Xử lý TVC bất động sản, phim doanh nghiệp, recap sự kiện, flycam 4K và đồng bộ màu sắc điện ảnh.",
+                skill_card2_title: "Motion Graphics & Bản Đồ & Màn Hình LED",
+                skill_card2_desc: "Thiết kế bản đồ quy hoạch hạ tầng vệ tinh, diễn họa 3D phối cảnh dự án, SaaS UI animation và visual LED sự kiện.",
+                skill_card3_title: "Quy Trình AI Creative Thế Hệ Mới",
+                skill_card3_desc: "Biến ảnh render kiến trúc thành video TVC sống động, sản xuất phim storytelling AI và giọng đọc đa ngôn ngữ.",
+                sec_pricing_tag: "Rate Card & Production Policy",
+                sec_pricing_title: "Bảng Báo Giá & Quy Tắc Hợp Tác",
+                sec_pricing_desc: "Bảng giá tiêu chuẩn minh bạch theo từng hạng mục sản xuất cùng các quy tắc phối hợp rõ ràng giúp tối ưu tiến độ và chất lượng thành phẩm.",
+                btn_request_quote: "Gửi yêu cầu báo giá theo hạng mục",
+                btn_select_package: "Chọn hạng mục & Nhận tư vấn",
+                rate_card_heading: "1. Bảng Báo Giá Dịch Vụ Sản Xuất Video (Rate Card)",
+                pkg1_badge: "Social / Short-form",
+                pkg1_scale: "1 – 1,5 phút",
+                pkg1_title: "Dựng Video Cơ Bản (CapCut)",
+                pkg1_price: "300.000 – 600.000đ",
+                pkg1_subprice: "Phát sinh: +200k–300k/phút • Quốc tế: $40–$80 (<60s)",
+                pkg1_desc: "Cắt ghép từ source điện thoại, xử lý nhịp điệu, chèn nhạc nền, text nhấn mạnh, hiệu ứng chuyển cảnh và sound effects.",
+                pkg2_badge: "Premiere / DaVinci",
+                pkg2_scale: "2 – 10 phút",
+                pkg2_title: "Dựng Video Chuyên Nghiệp",
+                pkg2_price: "800.000 – 3.000.000đ",
+                pkg2_subprice: "2p: 800k–1.2tr • 5p: 1.2–2tr • 10p: 2.5–3tr (500–600k/p)",
+                pkg2_desc: "Xử lý source máy ảnh chất lượng cao, lọc source, dựng cấu trúc nội dung, cân chỉnh & đổ màu (Color Grading), xử lý âm thanh.",
+                pkg3_badge: "After Effects / GEOlayers 3",
+                pkg3_scale: "30 – 60 giây",
+                pkg3_title: "Motion Graphics & Animation",
+                pkg3_price: "800.000 – 2.000.000đ",
+                pkg3_subprice: "Explainer Quốc tế 30–45s: $300–$450 (có VO) • $500–$700 (trọn gói)",
+                pkg3_desc: "Thiết kế chuyển động đồ họa thuần túy, keyframe phức tạp, bản đồ quy hoạch động, infographic động hoặc hiệu ứng hình ảnh đặc thù theo kịch bản.",
+                pkg4_badge: "Premiere + After Effects",
+                pkg4_scale: "2 – 3 phút",
+                pkg4_title: "TVC & Video Doanh Nghiệp",
+                pkg4_price: "1.200.000 – 3.000.000đ",
+                pkg4_subprice: "Tiêu chuẩn: Giá dựng Premiere Pro + 200k/phút",
+                pkg4_desc: "Dựng phim giới thiệu doanh nghiệp/sản phẩm chuẩn chuyên nghiệp kết hợp các phân cảnh slide, template đồ họa thương hiệu.",
+                pkg5_badge: "Raw Source Only",
+                pkg5_scale: "01 ngày quay",
+                pkg5_title: "Dịch Vụ Quay Phim (Bàn giao source)",
+                pkg5_price: "2.000.000 – 3.000.000đ",
+                pkg5_subprice: "Tùy thiết bị & bối cảnh (chưa gồm chi phí ngoại tỉnh)",
+                pkg5_desc: "Quay hình theo kịch bản/storyboard với thiết bị chuyên dụng (chưa bao gồm chi phí di chuyển ngoại tỉnh hoặc thuê bối cảnh).",
+                pkg6_badge: "Full Production",
+                pkg6_scale: "01 dự án",
+                pkg6_title: "Sản Xuất Trọn Gói (Quay + Hậu kỳ)",
+                pkg6_price: "3.000.000 – 8.000.000đ",
+                pkg6_subprice: "Tùy quy mô kịch bản, thiết bị & tiến độ bàn giao",
+                pkg6_desc: "Trọn gói từ khâu ghi hình tại hiện trường đến dựng phim, chỉnh màu, âm thanh và xuất bản phẩm hoàn chỉnh.",
+                rate_card_note: "Mức giá trên mang tính chất tiêu chuẩn theo thị trường và có thể điều chỉnh linh hoạt dựa trên độ phức tạp thực tế của kịch bản, số lượng video đặt hàng theo tháng (retainer) hoặc yêu cầu bản quyền âm nhạc/giọng đọc riêng.",
+                rules_heading: "2. Quy Tắc Hợp Tác & Chính Sách Thanh Toán",
+                rule1_title: "02 Vòng Chỉnh Sửa Miễn Phí (Bảo Hành)",
+                rule1_desc: 'Bao gồm tối đa <strong class="text-gray-200">02 vòng chỉnh sửa nhỏ</strong> (minor tweaks) trên bản dựng đã thống nhất (khách hàng tổng hợp toàn bộ ghi chú theo mốc thời gian cụ thể). Từ lần thứ 3 phát sinh phí <strong class="text-brand">150.000 – 300.000đ/lần</strong>.',
+                rule2_title: "Thay Đổi Kịch Bản & Cấu Trúc",
+                rule2_desc: "Trường hợp thay đổi giọng đọc (voice-over), đổi kịch bản mới, yêu cầu làm lại animation từ đầu hoặc bổ sung lượng lớn source quay sau khi đã dựng khớp nhịp sẽ được tính phí như hạng mục phát sinh mới.",
+                rule3_title: "Tiến Độ Bàn Giao & Phụ Phí Gấp (+30%–50%)",
+                rule3_desc: 'Video Social bàn giao trong <strong class="text-gray-200">24–48h</strong>; Explainer/Motion Graphics 30–45s bàn giao trong <strong class="text-gray-200">5–7 ngày làm việc</strong>. Yêu cầu hỏa tốc trong ngày / ngoài giờ / ngày lễ áp dụng phụ thu <strong class="text-brand">30% – 50%</strong> tổng giá trị đơn hàng.',
+                rule5_badge: "QUAN TRỌNG",
+                rule5_title: "Thanh Toán & Đặt Cọc (Điều Khoản Bắt Buộc)",
+                rule5_bar_left: "ĐỢT 1: 50% TẠM ỨNG",
+                rule5_bar_right: "ĐỢT 2: 50% BÀN GIAO",
+                rule5_step1_tag: "Mốc 01 • Khởi động",
+                rule5_step1_desc: "Tạm ứng ngay khi xác nhận triển khai dự án & chốt lịch sản xuất.",
+                rule5_step2_tag: "Mốc 02 • Nghiệm thu",
+                rule5_step2_desc: "Thanh toán phần còn lại trước khi bàn giao file Master Full HD / 4K.",
+                bank_acc_label: "Số tài khoản:",
+                btn_copy_stk: "Sao chép STK",
+                qr_scan_caption: "Quét mã VietQR để chuyển khoản nhanh",
+                btn_zoom_qr: "Phóng lớn QR",
+                btn_download_qr: "Tải mã QR",
+                toast_stk_copied: "Đã sao chép STK Techcombank: 9949442798 (VO QUOC HUY)",
+                rule6_title: "Bản Quyền & File Project Gốc",
+                rule6_desc: 'Bàn giao đầy đủ file thành phẩm theo định dạng đã thống nhất (16:9, 9:16, 1:1, LED). Không bao gồm bàn giao file project gốc (<code class="text-brand">.prproj, .aep, .drp, .blend</code>) trừ khi có thỏa thuận thương quyền riêng.',
+                sec_wf_tag: "Remote & Asynchronous Workflow",
+                sec_wf_title: "Quy Trình Hợp Tác Từ Xa Tinh Gọn",
+                sec_wf_desc: "Tối ưu hóa giao tiếp qua Google Drive, Gmail và Facebook giúp tiết kiệm thời gian họp hành và đảm bảo đúng tiến độ bàn giao.",
+                wf_step1_title: "Nhận Đề Bài & Tư Liệu",
+                wf_step1_desc: "Trao đổi mục tiêu video, phong cách tham khảo (reference), chốt báo giá tạm ứng 50% và nhận footage/render qua Google Drive.",
+                wf_step2_title: "Dựng Phim, Motion & Cảnh AI",
+                wf_step2_desc: "Xây dựng cấu trúc nhịp điệu, tạo cảnh chuyển động bằng Veo, Grok, Muse, hoàn thiện bản đồ GEOlayers 3 và 02 vòng tinh chỉnh.",
+                wf_step3_title: "Nghiệm Thu & Bàn Giao 4K",
+                wf_step3_desc: "Thanh toán 50% còn lại và nhận file thành phẩm đa tỷ lệ (16:9, 9:16, 1:1, LED) chất lượng cao trên Google Drive.",
+                contact_tag: "Let's Collaborate",
+                contact_title: "Bắt Đầu Dự Án Video Tiếp Theo Của Bạn",
+                contact_desc: 'Liên hệ trực tiếp với <strong class="text-gray-200">Võ Quốc Huy (VQH Media)</strong> qua Gmail hoặc Facebook Cá Nhân để nhận tư vấn kịch bản, báo giá và lịch sản xuất nhanh chóng.',
+                contact_gmail_label: "Gmail Trực Tiếp",
+                contact_fb_label: "Facebook Cá Nhân",
+                toast_email_copied: "Đã sao chép email: ",
+                toast_lang_switched: "Đã chuyển sang Tiếng Việt (VI)",
+                toast_video_added: "Đã thêm video mới lên đầu nhóm chuyên mục!",
+                toast_profile_saved: "Đã lưu thông tin hồ sơ!",
+                toast_exported: "Đã tải về file index.html hoàn chỉnh!",
+                theme_auto_day: "Tự động • Sáng",
+                theme_auto_night: "Tự động • Tối",
+                theme_light: "Chế độ Sáng",
+                theme_dark: "Chế độ Tối",
+                mgr_title: "Quản Lý Kho Video & Đồng Bộ Google Drive",
+                mgr_subtitle: "Thêm dự án song ngữ VI/EN, gắn sao Tiêu biểu, tự động đồng bộ Drive và xuất file index.html hoàn chỉnh.",
+                mgr_tab_list: "Danh sách Video",
+                mgr_tab_profile: "Hồ sơ, Avatar & Mã QR",
+                mgr_tab_sync: "Tự động đồng bộ Drive",
+                mgr_add_heading: "+ Thêm Video Mới từ Google Drive (Hỗ trợ Song Ngữ VI & EN)",
+                mgr_featured_check: "Đưa lên nhóm Dự án Tiêu biểu (★) ở đầu trang",
+                mgr_btn_add: "Thêm vào Portfolio",
+                mgr_btn_reset: "Khôi phục 98 video gốc",
+                mgr_btn_export: "Tải về file index.html hoàn chỉnh",
+                sync_btn_now: "Đồng bộ ngay bây giờ",
+                sync_gas_title: "1. Kết nối Google Apps Script Web App (Đồng Bộ Hai Chiều 100% Tự Động)",
+                sync_gas_desc: 'Dán URL Web App từ Google Apps Script gắn với thư mục Portfolio (<code class="text-brand">1jTCINr8Zs1PJKkRW75y2SNMnidhPsvqk</code>). Mỗi khi bạn thêm hoặc xóa video trong Drive, trang web tự động cập nhật, xóa video đã mất và thay thế video mới nhất lên đầu nhóm.',
+                sync_btn_save: "Lưu & Đồng bộ ngay",
+                sync_apikey_title: "2. Dự phòng: Google Drive API Key v3 (Quét trực tiếp thư mục công khai)",
+                sync_apikey_desc: 'Nếu chưa dùng Apps Script, bạn có thể dán Google Cloud Drive API Key (v3) để trang tự động đối chiếu trực tiếp thư mục Portfolio ID <code class="text-brand">1jTCINr8Zs1PJKkRW75y2SNMnidhPsvqk</code>.',
+                sync_btn_save_key: "Lưu API Key & Đồng bộ",
+                sync_bulk_title: "3. Dán nhanh hàng loạt link Google Drive (Bulk Import)",
+                sync_btn_bulk: "Nhập danh sách link",
+                auth_modal_title: "Xác Thực Quản Trị Viên",
+                auth_modal_desc: "Nhập mật khẩu quản trị để mở bảng điều khiển kho video, thay đổi avatar/QR và cấu hình đồng bộ Google Drive.",
+                auth_btn_cancel: "Hủy",
+                auth_btn_unlock: "Mở khóa Quản lý",
+                auth_err_wrong: "Mật khẩu không chính xác. Vui lòng thử lại!",
+                mgr_btn_lock: "Khóa lại",
+                toast_admin_locked: "Đã khóa phiên quản trị!",
+                pwd_sec_title: "🔒 Đổi Mật Khẩu Bảo Vệ Nút Quản Lý",
+                pwd_sec_desc: "Sau khi đổi mật khẩu mới, hãy bấm Tải về file index.html hoàn chỉnh ở góc dưới và cập nhật lên GitHub để áp dụng mật khẩu mới cho toàn bộ người truy cập.",
+                pwd_new_label: "Mật khẩu mới (tối thiểu 4 ký tự)",
+                pwd_confirm_label: "Xác nhận mật khẩu mới",
+                pwd_btn_update: "Cập nhật mật khẩu mới",
+                toast_pwd_short: "Mật khẩu mới cần có ít nhất 4 ký tự!",
+                toast_pwd_mismatch: "Mật khẩu xác nhận chưa khớp!",
+                toast_pwd_updated: "Đã đổi mật khẩu! Hãy xuất file index.html để lưu lên GitHub."
+            },
+            en: {
+                nav_projects: "Projects",
+                nav_skills: "Skills & AI",
+                nav_pricing: "Rates & Policy",
+                nav_workflow: "Workflow",
+                nav_contact: "Contact",
+                btn_manage: "Manage",
+                btn_change_avatar: "Change Photo",
+                hero_badge: "Available for Remote / Freelance",
+                hero_title_main: "Video Editor, 2D Motion Designer",
+                hero_title_sub: "& AI Video Director",
+                hero_bio: 'Media Specialist at <strong class="text-gray-100 font-semibold">Dat Xanh Mien Trung</strong> &amp; Freelance Motion Designer based in Da Nang, Vietnam. Specializing in 3D Real Estate TVCs, Infrastructure Masterplan Mapping, 2D Motion Graphics, SaaS Animations, Stage LED/DOOH visuals, and <strong class="text-gray-100 font-semibold">Premiere Pro, DaVinci Resolve, After Effects, GEOlayers 3, Blender 3D, Google Flow/Veo, Grok, Muse, Kling AI, Higgsfield, ElevenLabs</strong> workflows with streamlined asynchronous remote briefs.',
+                stat_videos: "Google Drive Projects",
+                stat_exp: "Years Experience",
+                stat_format: "Multi-Ratio Delivery",
+                cta_explore: "Explore Archive ({count} Videos)",
+                cta_quote: "Rates & Policy",
+                showreel_badge: "FEATURED SHOWREEL • THE METROPOLE THU THIEM",
+                showreel_click_hint: "Click to play Showreel directly inline",
+                btn_enlarge: "Enlarge",
+                btn_open_drive: "Open Drive",
+                btn_play_inline: "Play Inline",
+                btn_pause_video: "Pause",
+                btn_resume_video: "Resume",
+                btn_collapse_video: "Close Player",
+                sec_portfolio_tag: "Portfolio & Google Drive Archive",
+                sec_portfolio_title: "Featured Works & Full Video Archive",
+                sec_portfolio_desc: "12 latest flagship projects are pinned at the top, and every category tab automatically places newly updated videos first. Click any project card to stream directly inline.",
+                search_placeholder: "Search projects, clients, tools...",
+                cat_all: "All Projects",
+                cat_map: {
+                    "realestate": "Real Estate & Planning",
+                    "motion": "Motion Graphics & SaaS",
+                    "ai": "AI Creative & TVC",
+                    "led": "Event LED & DOOH",
+                    "flycam": "Flycam & 4K Aerial"
+                },
+                badge_featured: "★ FEATURED",
+                badge_new: "NEW",
+                count_showing: "Showing {shown} / {total} videos (Newest first)",
+                btn_expand_more: "Show all projects (+{more} more videos from Drive)",
+                btn_collapse_featured: "Collapse to 12 featured projects",
+                empty_search: "No videos matched your search query.",
+                sec_skills_tag: "Production Stack & AI Pipeline",
+                sec_skills_title: "Post-Production Stack & AI Creative Pipeline",
+                sec_skills_desc: "Combining industry-standard editing and motion tools with next-gen generative AI workflows to cut commercial production turnaround by 50%.",
+                skill_card1_title: "Video Editing & Cinematic Color Grading",
+                skill_card1_desc: "Real estate commercials, corporate films, event recaps, 4K drone footage, and cinematic color grading.",
+                skill_card2_title: "Motion Graphics, 3D Maps & Stage LED",
+                skill_card2_desc: "Satellite infrastructure masterplan maps, 3D architectural visualization, SaaS UI animation, and event LED visuals.",
+                skill_card3_title: "Next-Gen AI Creative Pipeline",
+                skill_card3_desc: "Transforming static architectural renders into dynamic TVCs, AI storytelling films, and multilingual voiceovers.",
+                sec_pricing_tag: "Rate Card & Production Policy",
+                sec_pricing_title: "Service Rate Card & Production Policy",
+                sec_pricing_desc: "Transparent standard pricing across production tiers paired with clear collaboration rules to ensure smooth turnaround and top quality.",
+                btn_request_quote: "Request Custom Quote",
+                btn_select_package: "Select Package & Inquire",
+                rate_card_heading: "1. Video Production Rate Card",
+                pkg1_badge: "Social / Short-form",
+                pkg1_scale: "1 – 1.5 mins",
+                pkg1_title: "Basic Video Editing (CapCut)",
+                pkg1_price: "300,000 – 600,000 VND",
+                pkg1_subprice: "Extra: +200k–300k/min • Global: $40–$80 (<60s)",
+                pkg1_desc: "Smartphone footage assembly, rhythm pacing, background music, kinetic text callouts, transitions, and sound effects.",
+                pkg2_badge: "Premiere / DaVinci",
+                pkg2_scale: "2 – 10 mins",
+                pkg2_title: "Professional Video Editing",
+                pkg2_price: "800,000 – 3,000,000 VND",
+                pkg2_subprice: "2m: 800k–1.2M • 5m: 1.2–2M • 10m: 2.5–3M (500–600k/m)",
+                pkg2_desc: "High-bitrate camera footage selection, narrative structuring, cinematic Color Grading, and clean audio mixing.",
+                pkg3_badge: "After Effects / GEOlayers 3",
+                pkg3_scale: "30 – 60 secs",
+                pkg3_title: "Motion Graphics & Animation",
+                pkg3_price: "800,000 – 2,000,000 VND",
+                pkg3_subprice: "Global Explainer 30–45s: $300–$450 (w/ VO) • $500–$700 (Full)",
+                pkg3_desc: "Pure motion graphic design, complex keyframes, animated masterplan maps, dynamic infographics, and bespoke visual effects.",
+                pkg4_badge: "Premiere + After Effects",
+                pkg4_scale: "2 – 3 mins",
+                pkg4_title: "Corporate Film & Product TVC",
+                pkg4_price: "1,200,000 – 3,000,000 VND",
+                pkg4_subprice: "Standard: Premiere Pro edit rate + 200k VND/min",
+                pkg4_desc: "Corporate and product showcase films blending live footage with branded graphic slides and motion templates.",
+                pkg5_badge: "Raw Source Only",
+                pkg5_scale: "01 Shoot Day",
+                pkg5_title: "On-Site Filming (Raw Handover)",
+                pkg5_price: "2,000,000 – 3,000,000 VND",
+                pkg5_subprice: "Depends on gear & location (excludes out-of-province travel)",
+                pkg5_desc: "Scripted filming with professional camera gear (excluding inter-provincial travel or paid studio/location rentals).",
+                pkg6_badge: "Full Production",
+                pkg6_scale: "01 Project",
+                pkg6_title: "Full-Service Production (Shoot + Post)",
+                pkg6_price: "3,000,000 – 8,000,000 VND",
+                pkg6_subprice: "Depends on script scale, gear & delivery timeline",
+                pkg6_desc: "End-to-end production from on-site filming to editing, color grading, sound design, and final master export.",
+                rate_card_note: "Rates above reflect standard market benchmarks and can be tailored based on script complexity, monthly retainer volume, or licensed music/voice-over requirements.",
+                rules_heading: "2. Collaboration Rules & Payment Policy",
+                rule1_title: "02 Complimentary Revisions",
+                rule1_desc: 'Includes up to <strong class="text-gray-200">02 rounds of minor tweaks</strong> on the agreed cut (consolidated with exact timestamps). Round 3 onwards incurs <strong class="text-brand">150,000 – 300,000 VND/round</strong>.',
+                rule2_title: "Script & Structure Changes",
+                rule2_desc: "Changing voice-over tracks, rewriting scripts, rebuilding animations from scratch, or adding major new footage after rhythmic lock will be billed as new scope.",
+                rule3_title: "Turnaround & Rush Surcharge (+30%–50%)",
+                rule3_desc: 'Social edits deliver within <strong class="text-gray-200">24–48h</strong>; 30–45s Explainer/Motion Graphics deliver within <strong class="text-gray-200">5–7 business days</strong>. Same-day, weekend, or holiday express requests incur a <strong class="text-brand">30% – 50%</strong> rush surcharge.',
+                rule5_badge: "IMPORTANT",
+                rule5_title: "Payment & Deposit Terms (Mandatory Policy)",
+                rule5_bar_left: "STAGE 1: 50% DEPOSIT",
+                rule5_bar_right: "STAGE 2: 50% DELIVERY",
+                rule5_step1_tag: "Milestone 01 • Kickoff",
+                rule5_step1_desc: "50% upfront deposit upon project confirmation & schedule lock.",
+                rule5_step2_tag: "Milestone 02 • Handover",
+                rule5_step2_desc: "Remaining 50% balance due prior to Full HD / 4K master delivery.",
+                bank_acc_label: "Account No.:",
+                btn_copy_stk: "Copy Account",
+                qr_scan_caption: "Scan VietQR for instant bank transfer",
+                btn_zoom_qr: "Zoom QR",
+                btn_download_qr: "Save QR",
+                toast_stk_copied: "Copied Techcombank Account: 9949442798 (VO QUOC HUY)",
+                rule6_title: "Copyright & Project Source Files",
+                rule6_desc: 'Full master exports delivered in agreed aspect ratios (16:9, 9:16, 1:1, LED). Raw project files (<code class="text-brand">.prproj, .aep, .drp, .blend</code>) are excluded unless licensed separately.',
+                sec_wf_tag: "Remote & Asynchronous Workflow",
+                sec_wf_title: "Streamlined Remote Collaboration Workflow",
+                sec_wf_desc: "Asynchronous communication via Google Drive, Gmail, and Facebook eliminates unnecessary meetings while guaranteeing on-time delivery.",
+                wf_step1_title: "Brief & Asset Handover",
+                wf_step1_desc: "Align on video goals, visual references, confirm 50% kickoff deposit, and share raw footage or 3D renders via Google Drive.",
+                wf_step2_title: "Edit, Motion & AI Scenes",
+                wf_step2_desc: "Establish pacing, generate AI motion scenes with Veo, Grok, and Muse, craft GEOlayers 3 maps, and complete 02 revision rounds.",
+                wf_step3_title: "Sign-off & 4K Master Delivery",
+                wf_step3_desc: "Settle remaining 50% balance and receive high-bitrate masters across multi-aspect ratios (16:9, 9:16, 1:1, LED) on Google Drive.",
+                contact_tag: "Let's Collaborate",
+                contact_title: "Start Your Next Video Project",
+                contact_desc: 'Reach out directly to <strong class="text-gray-200">Võ Quốc Huy (VQH Media)</strong> via Gmail or Facebook for creative consultation, quotes, and production scheduling.',
+                contact_gmail_label: "Direct Gmail",
+                contact_fb_label: "Personal Facebook",
+                toast_email_copied: "Email copied: ",
+                toast_lang_switched: "Switched to English (EN)",
+                toast_video_added: "New video pinned to top of category!",
+                toast_profile_saved: "Profile settings saved!",
+                toast_exported: "Standalone index.html downloaded!",
+                theme_auto_day: "Auto • Day",
+                theme_auto_night: "Auto • Night",
+                theme_light: "Light Studio",
+                theme_dark: "Dark Cinema",
+                mgr_title: "Video Library & Google Drive Auto-Sync Manager",
+                mgr_subtitle: "Add bilingual VI/EN projects, pin Featured items, auto-sync Google Drive, and export a standalone index.html file.",
+                mgr_tab_list: "Video List",
+                mgr_tab_profile: "Profile, Avatar & QR",
+                mgr_tab_sync: "Drive Auto-Sync",
+                mgr_add_heading: "+ Add New Google Drive Video (Bilingual VI & EN Supported)",
+                mgr_featured_check: "Pin to Featured Projects (★) at top of page",
+                mgr_btn_add: "Add to Portfolio",
+                mgr_btn_reset: "Reset to 98 Default Videos",
+                mgr_btn_export: "Download standalone index.html",
+                sync_btn_now: "Sync Now",
+                sync_gas_title: "1. Connect Google Apps Script Web App (100% Serverless Two-Way Mirror Sync)",
+                sync_gas_desc: 'Paste your Google Apps Script Web App URL linked to your Portfolio folder (<code class="text-brand">1jTCINr8Zs1PJKkRW75y2SNMnidhPsvqk</code>). Adding or deleting videos in Drive automatically updates the page, removes deleted videos, and promotes the newest replacement.',
+                sync_btn_save: "Save & Sync Now",
+                sync_apikey_title: "2. Fallback: Google Drive API Key v3 (Direct Public Folder Scan)",
+                sync_apikey_desc: 'Alternatively, paste a Google Cloud Drive API Key (v3) to mirror Portfolio folder ID <code class="text-brand">1jTCINr8Zs1PJKkRW75y2SNMnidhPsvqk</code> directly.',
+                sync_btn_save_key: "Save API Key & Sync",
+                sync_bulk_title: "3. Bulk Paste Google Drive Links",
+                sync_btn_bulk: "Import Drive Links",
+                auth_modal_title: "Admin Authentication",
+                auth_modal_desc: "Enter your admin password to unlock video management, avatar/QR updates, and Google Drive auto-sync settings.",
+                auth_btn_cancel: "Cancel",
+                auth_btn_unlock: "Unlock Manager",
+                auth_err_wrong: "Incorrect password. Please try again!",
+                mgr_btn_lock: "Lock",
+                toast_admin_locked: "Admin session locked!",
+                pwd_sec_title: "🔒 Change Admin Manager Password",
+                pwd_sec_desc: "After changing your password, click Download standalone index.html below and upload it to GitHub so the new password applies to all visitors.",
+                pwd_new_label: "New password (min 4 characters)",
+                pwd_confirm_label: "Confirm new password",
+                pwd_btn_update: "Update Password",
+                toast_pwd_short: "Password must be at least 4 characters!",
+                toast_pwd_mismatch: "Confirmation password does not match!",
+                toast_pwd_updated: "Password updated! Export index.html to save on GitHub."
+            }
+        };
+
+        /* ==========================================================================
+           3. QUẢN LÝ TRẠNG THÁI (STATE) & LOCALSTORAGE V10 (CẬP NHẬT 07/12/2026)
+           ========================================================================== */
+        const STORAGE_KEYS = {
+            LANG: "vqh_portfolio_lang_v10",
+            THEME: "vqh_portfolio_theme_v10",
+            VIDEOS: "vqh_videos_v10",
+            PROFILE: "vqh_portfolio_profile_v10",
+            SYNC: "vqh_portfolio_sync_v10",
+            ADMIN_HASH: "vqh_portfolio_admin_hash_v10"
+        };
+
+        let currentLang = DEFAULT_LANG;
+        let currentThemeMode = DEFAULT_THEME_MODE;
+        let adminPasscodeHash = DEFAULT_ADMIN_PASSCODE_HASH;
+        let isAdminUnlocked = false;
+        let pendingManagerTab = "list";
+        let videosData = JSON.parse(JSON.stringify(DEFAULT_VIDEOS));
+        let profileData = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+        let syncConfig = JSON.parse(JSON.stringify(DEFAULT_SYNC_CONFIG));
+
+        let selectedCategory = "ALL";
+        let searchQuery = "";
+        let isArchiveExpanded = false;
+        let activeInlineProjectId = null;
+        let isInlineVideoPaused = false;
+        let isShowreelPlaying = false;
+        let isShowreelPaused = false;
+
+        function getTimestampMs(v) {
+            const raw = v && (v.updatedAt || v.createdAt);
+            const ms = raw ? Date.parse(raw) : 0;
+            return Number.isFinite(ms) ? ms : 0;
+        }
+
+        function compareVideosNewestFirst(a, b) {
+            return getTimestampMs(b) - getTimestampMs(a);
+        }
+
+        function isRecentVideo(v) {
+            const ms = getTimestampMs(v);
+            if (!ms) return false;
+            const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+            return (Date.now() - ms) <= sevenDaysMs && (Date.now() - ms) >= -86400000;
+        }
+
+        function formatVideoDateLabel(v) {
+            const ms = getTimestampMs(v);
+            if (!ms) return "";
+            const d = new Date(ms);
+            const dd = String(d.getDate()).padStart(2, "0");
+            const mm = String(d.getMonth() + 1).padStart(2, "0");
+            const yyyy = d.getFullYear();
+            return `${dd}/${mm}/${yyyy}`;
+        }
+
+        function initStoredState() {
+            try {
+                const sLang = localStorage.getItem(STORAGE_KEYS.LANG);
+                if (sLang === "vi" || sLang === "en") currentLang = sLang;
+
+                const sTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+                if (sTheme === "auto" || sTheme === "light" || sTheme === "dark") currentThemeMode = sTheme;
+
+                const sVideos = localStorage.getItem(STORAGE_KEYS.VIDEOS);
+                if (sVideos) {
+                    const parsed = JSON.parse(sVideos);
+                    if (Array.isArray(parsed) && parsed.length > 0) videosData = parsed;
+                }
+
+                const sProfile = localStorage.getItem(STORAGE_KEYS.PROFILE);
+                if (sProfile) {
+                    const parsedProf = JSON.parse(sProfile);
+                    if (parsedProf && typeof parsedProf === "object") {
+                        profileData = Object.assign({}, DEFAULT_PROFILE, parsedProf);
+                    }
+                }
+
+                const sSync = localStorage.getItem(STORAGE_KEYS.SYNC);
+                if (sSync) {
+                    const parsedSync = JSON.parse(sSync);
+                    if (parsedSync && typeof parsedSync === "object") {
+                        syncConfig = Object.assign({}, DEFAULT_SYNC_CONFIG, parsedSync);
+                    }
+                }
+
+                const sHash = localStorage.getItem(STORAGE_KEYS.ADMIN_HASH);
+                if (sHash && /^[a-f0-9]{64}$/i.test(sHash)) {
+                    adminPasscodeHash = sHash.toLowerCase();
+                }
+
+                if (sessionStorage.getItem("vqh_admin_unlocked_v10") === adminPasscodeHash) {
+                    isAdminUnlocked = true;
+                }
+            } catch (e) {}
+            videosData.sort(compareVideosNewestFirst);
+        }
+
+        function saveState() {
+            try {
+                videosData.sort(compareVideosNewestFirst);
+                localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
+                localStorage.setItem(STORAGE_KEYS.THEME, currentThemeMode);
+                localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(videosData));
+                localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profileData));
+                localStorage.setItem(STORAGE_KEYS.SYNC, JSON.stringify(syncConfig));
+                localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, adminPasscodeHash);
+            } catch (e) {}
+        }
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
+        }
+
+        function getLocalizedCategory(rawCat) {
+            const map = I18N[currentLang] && I18N[currentLang].cat_map;
+            return (map && map[rawCat]) ? map[rawCat] : rawCat;
+        }
+
+        function getVideoTitle(v) {
+            if (currentLang === "en" && v.title_en && v.title_en.trim()) return v.title_en;
+            return v.title || v.title_en || "Untitled Video";
+        }
+
+        function getVideoDesc(v) {
+            if (currentLang === "en" && v.desc_en && v.desc_en.trim()) return v.desc_en;
+            return v.desc || v.desc_en || "";
+        }
+
+        /* ==========================================================================
+           4. GIAO DIỆN TỰ ĐỘNG SÁNG / TỐI THEO THỜI GIAN THỰC & SONG NGỮ VI / EN
+           ========================================================================== */
+        function applyTheme() {
+            const now = new Date();
+            const hour = now.getHours();
+            const hh = String(hour).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            const timeStr = `${hh}:${mm}`;
+
+            let isDark = true;
+            if (currentThemeMode === "light") isDark = false;
+            else if (currentThemeMode === "dark") isDark = true;
+            else isDark = !(hour >= 6 && hour < 18);
+
+            document.documentElement.classList.toggle("dark", isDark);
+
+            const statusEl = document.getElementById("themeStatusLabel");
+            if (statusEl) {
+                if (currentThemeMode === "auto") {
+                    statusEl.textContent = `${isDark ? t("theme_auto_night") : t("theme_auto_day")} (${timeStr})`;
+                } else if (currentThemeMode === "light") {
+                    statusEl.textContent = `${t("theme_light")} (${timeStr})`;
+                } else {
+                    statusEl.textContent = `${t("theme_dark")} (${timeStr})`;
+                }
+            }
+
+            const btnLight = document.getElementById("btnThemeLight");
+            const btnDark = document.getElementById("btnThemeDark");
+            if (btnLight && btnDark) {
+                btnLight.classList.toggle("bg-brand", currentThemeMode === "light");
+                btnLight.classList.toggle("text-white", currentThemeMode === "light");
+                btnLight.classList.toggle("keep-white", currentThemeMode === "light");
+                btnDark.classList.toggle("bg-brand", currentThemeMode === "dark");
+                btnDark.classList.toggle("text-white", currentThemeMode === "dark");
+                btnDark.classList.toggle("keep-white", currentThemeMode === "dark");
+            }
+        }
+
+        function setThemeMode(mode) {
+            currentThemeMode = mode;
+            saveState();
+            applyTheme();
+        }
+
+        function cycleThemeMode() {
+            const order = ["auto", "light", "dark"];
+            const next = order[(order.indexOf(currentThemeMode) + 1) % order.length];
+            setThemeMode(next);
+        }
+
+        function applyLanguageUI() {
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                const val = t(key);
+                if (val.includes("<strong") || val.includes("<code")) el.innerHTML = val;
+                else el.textContent = val;
+            });
+
+            document.getElementById("heroBadgeText").textContent = t("hero_badge");
+            document.getElementById("heroTitleMain").textContent = t("hero_title_main");
+            document.getElementById("heroTitleSub").textContent = t("hero_title_sub");
+            document.getElementById("heroBioText").innerHTML = t("hero_bio");
+            document.getElementById("showreelBadgeLabel").textContent = t("showreel_badge");
+            document.getElementById("contactDescText").innerHTML = t("contact_desc");
+
+            const totalCount = videosData.length;
+            const statNumEl = document.getElementById("statVideosNumber");
+            if (statNumEl) statNumEl.textContent = `${totalCount}+`;
+            document.getElementById("ctaExploreLabel").textContent = t("cta_explore").replace("{count}", totalCount);
+
+            document.getElementById("searchInput").placeholder = t("search_placeholder");
+
+            document.getElementById("navBrandName").textContent = profileData.name;
+            document.getElementById("heroAuthorName").textContent = profileData.name;
+            document.getElementById("heroRoleLine").textContent = currentLang === "en" ? profileData.roleLineEn : profileData.roleLineVi;
+            document.getElementById("contactEmailText").textContent = profileData.email;
+            document.getElementById("contactEmailLink").href = `mailto:${profileData.email}`;
+            document.getElementById("contactFacebookLink").href = profileData.facebook || "https://www.facebook.com";
+            document.getElementById("contactFbName").textContent = profileData.name;
+            document.getElementById("showreelDriveLink").href = `https://drive.google.com/file/d/${encodeURIComponent(profileData.showreelId)}/view`;
+
+            const quickQuoteBtn = document.getElementById("pricingQuickQuoteBtn");
+            if (quickQuoteBtn) {
+                const qSubj = currentLang === "en"
+                    ? "[VQH Media] Video Production Rate Card & Quote Inquiry"
+                    : "[VQH Media] Yêu cầu báo giá sản xuất video";
+                quickQuoteBtn.href = `mailto:${profileData.email}?subject=${encodeURIComponent(qSubj)}`;
+            }
+
+            applyAvatarImages();
+
+            const btnVi = document.getElementById("btnLangVi");
+            const btnEn = document.getElementById("btnLangEn");
+            if (currentLang === "vi") {
+                btnVi.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide bg-brand text-white keep-white shadow-sm transition-all";
+                btnEn.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide text-gray-400 hover:text-white transition-all";
+            } else {
+                btnEn.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide bg-brand text-white keep-white shadow-sm transition-all";
+                btnVi.className = "px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide text-gray-400 hover:text-white transition-all";
+            }
+        }
+
+        function setLanguage(lang) {
+            if (lang !== "vi" && lang !== "en") return;
+            currentLang = lang;
+            saveState();
+            applyLanguageUI();
+            applyTheme();
+            updateSyncStatusUI(false);
+            renderCategoryFilters();
+            renderProjects();
+            if (!document.getElementById("managerModal").classList.contains("hidden")) {
+                renderManagerList();
+            }
+            showToast(t("toast_lang_switched"));
+        }
+
+        function requestPackageQuote(pkgNameVi, pkgNameEn) {
+            const pkgLabel = currentLang === "en" ? pkgNameEn : pkgNameVi;
+            const subject = currentLang === "en"
+                ? `[VQH Media] Quote Inquiry: ${pkgLabel}`
+                : `[VQH Media] Yêu cầu tư vấn & báo giá: ${pkgLabel}`;
+            const body = currentLang === "en"
+                ? `Hi Huy,\n\nI would like to inquire about the "${pkgLabel}" package.\n- Expected duration / quantity:\n- Target delivery date:\n- Reference links / brief notes:\n\nThank you!`
+                : `Chào Huy,\n\nMình muốn nhận tư vấn & báo giá cho hạng mục "${pkgLabel}".\n- Thời lượng / số lượng dự kiến:\n- Thời gian mong muốn nhận video:\n- Link tham khảo / ghi chú kịch bản:\n\nCảm ơn bạn!`;
+            window.location.href = `mailto:${profileData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function copyBankAccount() {
+            const temp = document.createElement("textarea");
+            temp.value = "9949442798";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast(t("toast_stk_copied"));
+        }
+
+        function openQrZoomModal() {
+            const modal = document.getElementById("qrZoomModal");
+            if (!modal) return;
+            applyQrImages();
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeQrZoomModal() {
+            const modal = document.getElementById("qrZoomModal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function downloadPaymentQr() {
+            const src = EMBEDDED_QR_DATA || FALLBACK_VIETQR_URL;
+            const a = document.createElement("a");
+            a.href = src;
+            a.download = "Techcombank_VietQR_VO_QUOC_HUY_9949442798.png";
+            a.target = "_blank";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        /* ==========================================================================
+           5. XỬ LÝ AVATAR & MÃ QR TECHCOMBANK (BASE64 + FALLBACK CHÍNH THỨC)
+           ========================================================================== */
+        function getAvatarSourceCandidates(rawUrl) {
+            const val = String(rawUrl || "").trim();
+            if (!val) return [DEFAULT_AVATAR_FILE];
+            if (val.startsWith("data:image/")) return [val];
+
+            const driveId = extractDriveFileId(val);
+            if (driveId && /drive\.google\.com|docs\.google\.com|googleusercontent\.com/i.test(val)) {
+                return [
+                    `https://lh3.googleusercontent.com/d/${encodeURIComponent(driveId)}=w600`,
+                    `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w600`
+                ];
+            }
+            return [val];
+        }
+
+        function normalizeAvatarUrl(rawUrl) {
+            return getAvatarSourceCandidates(rawUrl)[0];
+        }
+
+        function captureAvatarToBase64(imgEl) {
+            try {
+                if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+                if (imgEl.dataset.fallbackDone === "1") return;
+                if (profileData.avatar && profileData.avatar.startsWith("data:image/")) return;
+
+                const canvas = document.createElement("canvas");
+                canvas.width = 320;
+                canvas.height = 320;
+                const ctx = canvas.getContext("2d");
+                const size = Math.min(imgEl.naturalWidth, imgEl.naturalHeight);
+                const sx = (imgEl.naturalWidth - size) / 2;
+                const sy = Math.max(0, (imgEl.naturalHeight - size) * 0.16);
+                ctx.drawImage(imgEl, sx, sy, size, size, 0, 0, 320, 320);
+
+                const base64Data = canvas.toDataURL("image/jpeg", 0.9);
+                if (base64Data && base64Data.length > 200) {
+                    profileData.avatar = base64Data;
+                    saveState();
+                }
+            } catch (e) {}
+        }
+
+        function handleAvatarError(imgEl) {
+            if (!imgEl) return;
+
+            const candidates = getAvatarSourceCandidates(profileData.avatar);
+            const currentStep = parseInt(imgEl.dataset.candidateStep || "0", 10);
+            if (currentStep + 1 < candidates.length) {
+                imgEl.dataset.candidateStep = String(currentStep + 1);
+                imgEl.src = candidates[currentStep + 1];
+                return;
+            }
+
+            if (imgEl.dataset.fallbackDone === "1") return;
+            imgEl.dataset.fallbackDone = "1";
+
+            const portraitSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
+                <defs>
+                    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#22232B"/>
+                        <stop offset="100%" stop-color="#131419"/>
+                    </linearGradient>
+                    <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1D4E89"/>
+                        <stop offset="100%" stop-color="#102C52"/>
+                    </linearGradient>
+                </defs>
+                <rect width="280" height="280" fill="url(#bgGrad)"/>
+                <circle cx="140" cy="110" r="95" fill="#EB6413" opacity="0.10"/>
+                <path d="M116 146 L164 146 L172 195 L108 195 Z" fill="#E8B99A"/>
+                <path d="M96 178 L140 245 L184 178 L164 166 L140 198 L116 166 Z" fill="#F8FAFC"/>
+                <path d="M134 182 L146 182 L150 238 L140 250 L130 238 Z" fill="#0B2545"/>
+                <path d="M46 280 C52 214 82 178 116 168 L140 236 L164 168 C198 178 228 214 234 280 Z" fill="url(#suitGrad)"/>
+                <path d="M116 168 L138 232 L114 222 L102 184 Z" fill="#163E70"/>
+                <path d="M164 168 L142 232 L166 222 L178 184 Z" fill="#163E70"/>
+                <polygon points="175,198 185,212 167,212" fill="#EB6413" stroke="#FFFFFF" stroke-width="1.2"/>
+                <ellipse cx="140" cy="108" rx="42" ry="50" fill="#F1C5A8"/>
+                <path d="M96 102 C94 60 116 44 144 44 C172 44 188 62 184 102 C180 78 166 68 142 68 C118 68 102 78 96 102 Z" fill="#181920"/>
+                <rect x="106" y="96" width="28" height="20" rx="5" fill="rgba(255,255,255,0.08)" stroke="#2B2D38" stroke-width="2.5"/>
+                <rect x="146" y="96" width="28" height="20" rx="5" fill="rgba(255,255,255,0.08)" stroke="#2B2D38" stroke-width="2.5"/>
+                <line x1="134" y1="104" x2="146" y2="104" stroke="#2B2D38" stroke-width="2.5"/>
+                <circle cx="120" cy="106" r="2.8" fill="#181920"/>
+                <circle cx="160" cy="106" r="2.8" fill="#181920"/>
+                <path d="M128 131 Q140 139 152 131" fill="none" stroke="#B87A62" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+            imgEl.src = "data:image/svg+xml;utf8," + encodeURIComponent(portraitSvg);
+        }
+
+        function applyAvatarImages() {
+            const rawSrc = (profileData.avatar && profileData.avatar.trim()) ? profileData.avatar.trim() : DEFAULT_AVATAR_FILE;
+            const candidates = getAvatarSourceCandidates(rawSrc);
+            const primarySrc = candidates[0];
+
+            ["navAvatar", "heroAvatar", "profAvatarPreview", "profAvatarCirclePreview"].forEach(id => {
+                const img = document.getElementById(id);
+                if (img) {
+                    delete img.dataset.fallbackDone;
+                    img.dataset.candidateStep = "0";
+                    img.src = primarySrc;
+                }
+            });
+            applyQrImages();
+        }
+
+        function captureQrToBase64(imgEl) {
+            try {
+                if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+                if (imgEl.dataset.qrCaptured === "1") return;
+                imgEl.dataset.qrCaptured = "1";
+
+                const w = imgEl.naturalWidth;
+                const h = imgEl.naturalHeight;
+
+                if (h > w * 1.25) {
+                    const sx = Math.round(w * 0.20);
+                    const sw = Math.round(w * 0.60);
+                    const sy = Math.round(h * 0.26);
+                    const sh = Math.round(h * 0.36);
+                    const outSize = Math.max(sw, sh, 480);
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = outSize;
+                    canvas.height = outSize;
+                    const ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.fillRect(0, 0, outSize, outSize);
+
+                    const scale = Math.min((outSize - 24) / sw, (outSize - 24) / sh);
+                    const dw = Math.round(sw * scale);
+                    const dh = Math.round(sh * scale);
+                    const dx = Math.round((outSize - dw) / 2);
+                    const dy = Math.round((outSize - dh) / 2);
+
+                    ctx.drawImage(imgEl, sx, sy, sw, sh, dx, dy, dw, dh);
+                    const dataUrl = canvas.toDataURL("image/png");
+                    if (dataUrl && dataUrl.length > 200) {
+                        EMBEDDED_QR_DATA = dataUrl;
+                        applyQrImages();
+                    }
+                } else {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(imgEl, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL("image/png");
+                    if (dataUrl && dataUrl.length > 200) {
+                        EMBEDDED_QR_DATA = dataUrl;
+                        applyQrImages();
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function handleQrImageError(imgEl) {
+            if (!imgEl || imgEl.dataset.qrFallbackDone === "1") return;
+            imgEl.dataset.qrFallbackDone = "1";
+            imgEl.src = FALLBACK_VIETQR_URL;
+        }
+
+        function applyQrImages() {
+            const targetSrc = EMBEDDED_QR_DATA || DEFAULT_QR_FILE;
+            ["paymentQrImg", "qrZoomImg", "profQrPreview"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.src !== targetSrc) {
+                    el.src = targetSrc;
+                }
+            });
+        }
+
+        function handleQrUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById("qrUploadStatus");
+            if (statusEl) statusEl.textContent = "Đang xử lý...";
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    try {
+                        const maxSide = 720;
+                        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const targetW = Math.round(img.width * scale);
+                        const targetH = Math.round(img.height * scale);
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = targetW;
+                        canvas.height = targetH;
+                        const ctx = canvas.getContext("2d");
+                        ctx.fillStyle = "#FFFFFF";
+                        ctx.fillRect(0, 0, targetW, targetH);
+                        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                        EMBEDDED_QR_DATA = canvas.toDataURL("image/png");
+                        applyQrImages();
+                        if (statusEl) statusEl.textContent = "✓ Đã cập nhật QR (giữ tỷ lệ gốc)";
+                        showToast("Đã cập nhật mã QR thanh toán!");
+                    } catch (err) {
+                        if (statusEl) statusEl.textContent = "Lỗi xử lý ảnh QR";
+                    }
+                };
+                img.onerror = function() {
+                    if (statusEl) statusEl.textContent = "Tệp ảnh không hợp lệ";
+                };
+                img.src = e.target.result;
+            };
+            reader.onerror = function() {
+                if (statusEl) statusEl.textContent = "Không đọc được tệp";
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        function triggerAvatarFilePicker() {
+            const input = document.getElementById("avatarFileInput");
+            if (input) {
+                input.value = "";
+                input.click();
+            }
+        }
+
+        function triggerQrFilePicker() {
+            const input = document.getElementById("qrFileInput");
+            if (input) {
+                input.value = "";
+                input.click();
+            }
+        }
+
+        /* ==========================================================================
+           6. BỘ LỌC CHUYÊN MỤC & LƯỚI DỰ ÁN (12 TIÊU BIỂU Ở ĐẦU + MỚI NHẤT LÊN ĐẦU)
+           ========================================================================== */
+        function renderCategoryFilters() {
+            const bar = document.getElementById("categoryFilterBar");
+            if (!bar) return;
+
+            const categories = ["ALL", "realestate", "motion", "ai", "led", "flycam"];
+            bar.innerHTML = categories.map(cat => {
+                const count = cat === "ALL"
+                    ? videosData.length
+                    : videosData.filter(v => v.category === cat).length;
+                const label = cat === "ALL" ? t("cat_all") : getLocalizedCategory(cat);
+                const active = selectedCategory === cat;
+                return `<button type="button" onclick="selectCategoryFilter('${cat}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${active
+                        ? "bg-brand text-white keep-white border-brand shadow-md shadow-brand/25"
+                        : "bg-dark-surface hover:bg-brand/15 text-gray-300 border-dark-border hover:border-brand/40"}">
+                    ${escapeHtml(label)} <span class="font-mono text-[11px] opacity-80">(${count})</span>
+                </button>`;
+            }).join("");
+        }
+
+        function selectCategoryFilter(cat) {
+            selectedCategory = cat;
+            activeInlineProjectId = null;
+            renderCategoryFilters();
+            renderProjects();
+        }
+
+        function handleSearchInput(val) {
+            searchQuery = String(val || "").trim().toLowerCase();
+            activeInlineProjectId = null;
+            renderProjects();
+        }
+
+        function toggleExpandArchive() {
+            isArchiveExpanded = !isArchiveExpanded;
+            renderProjects();
+            if (!isArchiveExpanded) {
+                const sec = document.getElementById("portfolio");
+                if (sec) sec.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function getFilteredVideos() {
+            const matches = videosData.filter(v => {
+                const matchCat = selectedCategory === "ALL" || v.category === selectedCategory;
+                if (!matchCat) return false;
+                if (!searchQuery) return true;
+                const hay = [
+                    v.title, v.title_en, v.desc, v.desc_en,
+                    v.client, v.category, getLocalizedCategory(v.category),
+                    ...(v.tags || [])
+                ].join(" ").toLowerCase();
+                return hay.includes(searchQuery);
+            });
+
+            if (selectedCategory === "ALL") {
+                const featuredGroup = matches.filter(v => v.featured === true).sort(compareVideosNewestFirst);
+                const standardGroup = matches.filter(v => v.featured !== true).sort(compareVideosNewestFirst);
+                return [...featuredGroup, ...standardGroup];
+            }
+
+            return matches.sort(compareVideosNewestFirst);
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById("projectsGrid");
+            const expandContainer = document.getElementById("expandToggleContainer");
+            const countBadge = document.getElementById("projectCountBadge");
+
+            const filtered = getFilteredVideos();
+            const isFiltering = selectedCategory !== "ALL" || searchQuery.length > 0;
+
+            let visibleList = filtered;
+            let hiddenMoreCount = 0;
+
+            if (!isFiltering && !isArchiveExpanded) {
+                const featuredOnly = filtered.filter(v => v.featured);
+                visibleList = featuredOnly.length > 0 ? featuredOnly : filtered.slice(0, 12);
+                hiddenMoreCount = Math.max(0, filtered.length - visibleList.length);
+            }
+
+            countBadge.textContent = t("count_showing")
+                .replace("{shown}", visibleList.length)
+                .replace("{total}", filtered.length);
+
+            if (visibleList.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-16 text-center rounded-2xl bg-dark-card border border-dark-border text-sm text-gray-400">${escapeHtml(t("empty_search"))}</div>`;
+                expandContainer.innerHTML = "";
+                return;
+            }
+
+            grid.innerHTML = visibleList.map(v => {
+                const isPlaying = activeInlineProjectId === v.id;
+                const isPaused = isPlaying && isInlineVideoPaused;
+                const displayTitle = getVideoTitle(v);
+                const displayDesc = getVideoDesc(v);
+                const displayCat = getLocalizedCategory(v.category);
+                const isNew = isRecentVideo(v);
+                const dateLabel = formatVideoDateLabel(v);
+                const thumbUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(v.driveId)}&sz=w1280`;
+                const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/preview?autoplay=1`;
+                const driveViewUrl = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/view`;
+
+                const topBadges = [];
+                if (v.featured) {
+                    topBadges.push(`<span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">${escapeHtml(t("badge_featured"))}</span>`);
+                }
+                if (isNew) {
+                    topBadges.push(`<span class="px-2 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">${escapeHtml(t("badge_new"))}</span>`);
+                }
+
+                const coverMarkup = isPlaying ? "" : `<div id="cover-${escapeHtml(v.id)}" onclick="playProjectInline('${escapeHtml(v.id)}')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
+                    <img src="${thumbUrl}" alt="${escapeHtml(displayTitle)}" loading="lazy"
+                        onerror="this.style.display='none'"
+                        class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
+                    ${topBadges.length ? `<div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">${topBadges.join("")}</div>` : ""}
+                    ${dateLabel ? `<span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">${escapeHtml(dateLabel)}</span>` : ""}
+                    <div class="relative z-10 w-12 h-12 rounded-full bg-brand/95 group-hover:bg-brand group-hover:scale-110 flex items-center justify-center shadow-xl shadow-brand/40 transition-all duration-300 ring-4 ring-brand/25">
+                        <svg class="w-5 h-5 text-white keep-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                    </div>
+                </div>`;
+
+                const playingControlsMarkup = isPlaying ? `<div class="inline-player-bar">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="event.stopPropagation(); toggleInlinePlayback('${escapeHtml(v.id)}')"
+                            class="inline-player-btn is-active">
+                            ${isPaused
+                                ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
+                                : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`}
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); collapseInlineProject()"
+                            class="inline-player-btn">
+                            <span>${escapeHtml(t("btn_collapse_video"))}</span>
+                        </button>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); openProjectLightbox('${escapeHtml(v.id)}')"
+                        title="${escapeHtml(t("btn_enlarge"))}"
+                        class="inline-player-btn">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                        <span>${escapeHtml(t("btn_enlarge"))}</span>
+                    </button>
+                </div>` : "";
+
+                const mediaHtml = isPlaying
+                    ? `<iframe id="iframe-${escapeHtml(v.id)}" src="${previewUrl}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>${playingControlsMarkup}`
+                    : coverMarkup;
+
+                return `<article class="project-card ${isPlaying ? "is-playing" : ""} rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
+                    <div class="video-box">${mediaHtml}</div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-mono font-semibold text-brand truncate">${escapeHtml(displayCat)}</span>
+                                ${v.client ? `<span class="text-[11px] font-mono text-gray-400 shrink-0">${escapeHtml(v.client)}</span>` : ""}
+                            </div>
+                            <h3 class="text-base font-bold text-white leading-snug line-clamp-2 mb-2">${escapeHtml(displayTitle)}</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed line-clamp-2 mb-4">${escapeHtml(displayDesc)}</p>
+                        </div>
+                        <div class="pt-3 border-t border-dark-border flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5 min-w-0">
+                                ${(v.tags || []).slice(0, 2).map(tag => `<span class="px-2 py-0.5 rounded-md bg-dark-surface border border-dark-border text-[10px] font-mono text-gray-300">${escapeHtml(tag)}</span>`).join("")}
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="playProjectInline('${escapeHtml(v.id)}')"
+                                    class="px-2.5 py-1.5 rounded-lg ${isPlaying ? "bg-red-500/20 text-red-400 border border-red-500/40" : "bg-brand/15 hover:bg-brand text-brand hover:text-white border border-brand/35"} text-[11px] font-semibold transition-colors">
+                                    ${escapeHtml(isPlaying ? t("btn_collapse_video") : t("btn_play_inline"))}
+                                </button>
+                                <button type="button" onclick="openProjectLightbox('${escapeHtml(v.id)}')"
+                                    title="${escapeHtml(t("btn_enlarge"))}"
+                                    class="p-1.5 rounded-lg bg-dark-surface hover:bg-brand/20 border border-dark-border text-gray-300 hover:text-brand transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                                    </svg>
+                                </button>
+                                <a href="${driveViewUrl}" target="_blank" rel="noopener noreferrer"
+                                    title="${escapeHtml(t("btn_open_drive"))}"
+                                    class="p-1.5 rounded-lg bg-dark-surface hover:bg-brand/20 border border-dark-border text-gray-300 hover:text-brand transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("");
+
+            if (isFiltering) {
+                expandContainer.innerHTML = "";
+            } else if (!isArchiveExpanded && hiddenMoreCount > 0) {
+                expandContainer.innerHTML = `<button type="button" onclick="toggleExpandArchive()"
+                    class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-dark-surface hover:bg-brand border border-dark-border hover:border-brand text-sm font-semibold text-gray-100 hover:text-white shadow-lg transition-all">
+                    <span>${escapeHtml(t("btn_expand_more").replace("{more}", hiddenMoreCount))}</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>`;
+            } else if (isArchiveExpanded && filtered.length > 12) {
+                expandContainer.innerHTML = `<button type="button" onclick="toggleExpandArchive()"
+                    class="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-dark-surface hover:bg-brand/15 border border-dark-border text-xs sm:text-sm font-semibold text-gray-300 transition-all">
+                    <span>${escapeHtml(t("btn_collapse_featured"))}</span>
+                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>`;
+            } else {
+                expandContainer.innerHTML = "";
+            }
+        }
+
+        function fadeOutCover(coverId) {
+            const el = document.getElementById(coverId);
+            if (el) el.classList.add("fade-cover-out");
+        }
+
+        /* ==========================================================================
+           7. TRÌNH PHÁT GOOGLE DRIVE TRỰC TIẾP & LIGHTBOX CINEMA MODE
+           ========================================================================== */
+        function renderShowreelPlayerHtml(paused = false) {
+            const id = encodeURIComponent(profileData.showreelId || DEFAULT_PROFILE.showreelId);
+            const iframeSrc = paused
+                ? `https://drive.google.com/file/d/${id}/preview`
+                : `https://drive.google.com/file/d/${id}/preview?autoplay=1`;
+            return `<iframe id="showreelIframe" src="${iframeSrc}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+                <div class="inline-player-bar">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="event.stopPropagation(); toggleShowreelPlayback()"
+                            class="inline-player-btn is-active">
+                            ${paused
+                                ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
+                                : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`}
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); resetShowreelCover()"
+                            class="inline-player-btn">
+                            <span>${escapeHtml(t("btn_collapse_video"))}</span>
+                        </button>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); openShowreelLightbox()"
+                        class="inline-player-btn">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                        <span>${escapeHtml(t("btn_enlarge"))}</span>
+                    </button>
+                </div>`;
+        }
+
+        function playShowreelInline() {
+            if (activeInlineProjectId !== null) {
+                activeInlineProjectId = null;
+                isInlineVideoPaused = false;
+                renderProjects();
+            }
+
+            isShowreelPlaying = true;
+            isShowreelPaused = false;
+            const box = document.getElementById("showreelBox");
+            box.innerHTML = renderShowreelPlayerHtml(false);
+            setTimeout(() => {
+                const iframe = document.getElementById("showreelIframe");
+                if (iframe && typeof iframe.focus === "function") {
+                    try { iframe.focus({ preventScroll: true }); } catch (e) {}
+                }
+            }, 80);
+        }
+
+        function toggleShowreelPlayback() {
+            if (!isShowreelPlaying) {
+                playShowreelInline();
+                return;
+            }
+            isShowreelPaused = !isShowreelPaused;
+            const box = document.getElementById("showreelBox");
+            if (box) {
+                box.innerHTML = renderShowreelPlayerHtml(isShowreelPaused);
+            }
+        }
+
+        function resetShowreelCover() {
+            if (!isShowreelPlaying) return;
+            isShowreelPlaying = false;
+            isShowreelPaused = false;
+            const id = encodeURIComponent(profileData.showreelId || DEFAULT_PROFILE.showreelId);
+            const box = document.getElementById("showreelBox");
+            box.innerHTML = `<div id="showreelCover" onclick="playShowreelInline()" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-6 text-center z-10">
+                <img src="https://drive.google.com/thumbnail?id=${id}&sz=w1280" alt="Showreel" onerror="this.style.display='none'"
+                    class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand/95 group-hover:bg-brand group-hover:scale-110 flex items-center justify-center shadow-2xl shadow-brand/50 transition-all duration-300 ring-8 ring-brand/20">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white keep-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                    </div>
+                    <p class="mt-4 text-base sm:text-xl font-bold text-white keep-white tracking-tight drop-shadow">The Metropole Thủ Thiêm — Luxury Apartment Tour</p>
+                    <span class="mt-1.5 text-xs font-medium text-gray-200 keep-white bg-black/55 px-3 py-1 rounded-full border border-white/15 backdrop-blur-sm">${escapeHtml(t("showreel_click_hint"))}</span>
+                </div>
+            </div>`;
+        }
+
+        function playProjectInline(projectId) {
+            if (isShowreelPlaying) {
+                resetShowreelCover();
+            }
+            if (activeInlineProjectId === projectId) {
+                activeInlineProjectId = null;
+                isInlineVideoPaused = false;
+            } else {
+                activeInlineProjectId = projectId;
+                isInlineVideoPaused = false;
+            }
+            renderProjects();
+            setTimeout(() => {
+                const iframe = document.getElementById("iframe-" + projectId);
+                if (iframe && typeof iframe.focus === "function") {
+                    try { iframe.focus({ preventScroll: true }); } catch (e) {}
+                }
+            }, 80);
+        }
+
+        function toggleInlinePlayback(projectId) {
+            if (activeInlineProjectId !== projectId) {
+                activeInlineProjectId = projectId;
+                isInlineVideoPaused = false;
+                renderProjects();
+                return;
+            }
+            isInlineVideoPaused = !isInlineVideoPaused;
+            const v = videosData.find(item => item.id === projectId);
+            const iframeEl = document.getElementById("iframe-" + projectId);
+            if (v && iframeEl) {
+                const base = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/preview`;
+                iframeEl.src = isInlineVideoPaused ? base : `${base}?autoplay=1`;
+            }
+            renderProjects();
+        }
+
+        function collapseInlineProject() {
+            activeInlineProjectId = null;
+            isInlineVideoPaused = false;
+            renderProjects();
+        }
+
+        function openShowreelLightbox() {
+            if (isShowreelPlaying) resetShowreelCover();
+            activeInlineProjectId = null;
+            renderProjects();
+            openLightboxWithDriveId(
+                profileData.showreelId || DEFAULT_PROFILE.showreelId,
+                "The Metropole Thủ Thiêm — Luxury Apartment Tour",
+                "SHOWREEL"
+            );
+        }
+
+        function openProjectLightbox(projectId) {
+            const v = videosData.find(item => item.id === projectId);
+            if (!v) return;
+            if (isShowreelPlaying) resetShowreelCover();
+            activeInlineProjectId = null;
+            renderProjects();
+            openLightboxWithDriveId(v.driveId, getVideoTitle(v), getLocalizedCategory(v.category));
+        }
+
+        function openLightboxWithDriveId(driveId, title, categoryLabel) {
+            const modal = document.getElementById("lightboxModal");
+            document.getElementById("lightboxTitle").textContent = title;
+            document.getElementById("lightboxCategory").textContent = categoryLabel;
+            document.getElementById("lightboxDriveExternal").href = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`;
+            document.getElementById("lightboxPlayerContainer").innerHTML =
+                `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById("lightboxModal");
+            document.getElementById("lightboxPlayerContainer").innerHTML = "";
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /* ==========================================================================
+           8. QUẢN LÝ KHO VIDEO, AVATAR, ĐỒNG BỘ GOOGLE DRIVE & XUẤT FILE HTML
+           ========================================================================== */
+        function extractDriveFileId(input) {
+            const str = String(input || "").trim();
+            if (!str) return "";
+            const m1 = str.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/);
+            if (m1) return m1[1];
+            const m2 = str.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+            if (m2) return m2[1];
+            if (/^[a-zA-Z0-9_-]{15,}$/.test(str)) return str;
+            return "";
+        }
+
+        async function sha256Hex(str) {
+            const text = String(str || "");
+            if (window.crypto && window.crypto.subtle) {
+                const buf = new TextEncoder().encode(text);
+                const digest = await window.crypto.subtle.digest("SHA-256", buf);
+                return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+            }
+            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(64, "0");
+        }
+
+        function openAdminAuthModal(targetTab = "list") {
+            pendingManagerTab = targetTab;
+            const authModal = document.getElementById("adminAuthModal");
+            const input = document.getElementById("adminPasswordInput");
+            const errEl = document.getElementById("adminAuthErrorMsg");
+            if (input) {
+                input.value = "";
+                input.type = "password";
+            }
+            if (errEl) {
+                errEl.textContent = "";
+                errEl.classList.add("hidden");
+            }
+            if (authModal) {
+                authModal.classList.remove("hidden");
+                authModal.classList.add("flex");
+                setTimeout(() => { if (input) input.focus(); }, 60);
+            }
+        }
+
+        function closeAdminAuthModal() {
+            const authModal = document.getElementById("adminAuthModal");
+            if (authModal) {
+                authModal.classList.add("hidden");
+                authModal.classList.remove("flex");
+            }
+        }
+
+        function toggleAdminPasswordVisibility() {
+            const input = document.getElementById("adminPasswordInput");
+            if (!input) return;
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        async function submitAdminPassword(event) {
+            event.preventDefault();
+            const input = document.getElementById("adminPasswordInput");
+            const errEl = document.getElementById("adminAuthErrorMsg");
+            const rawPwd = input ? input.value : "";
+            const hashed = await sha256Hex(rawPwd);
+
+            if (hashed === adminPasscodeHash) {
+                isAdminUnlocked = true;
+                try { sessionStorage.setItem("vqh_admin_unlocked_v10", adminPasscodeHash); } catch (e) {}
+                closeAdminAuthModal();
+                openManagerModal(pendingManagerTab || "list");
+            } else {
+                if (errEl) {
+                    errEl.textContent = t("auth_err_wrong");
+                    errEl.classList.remove("hidden");
+                }
+                if (input) {
+                    input.focus();
+                    input.select();
+                }
+            }
+        }
+
+        function lockAdminSession() {
+            isAdminUnlocked = false;
+            try { sessionStorage.removeItem("vqh_admin_unlocked_v10"); } catch (e) {}
+            closeManagerModal();
+            showToast(t("toast_admin_locked"));
+        }
+
+        async function updateAdminPassword() {
+            const p1 = (document.getElementById("newAdminPwdInput")?.value || "").trim();
+            const p2 = (document.getElementById("confirmAdminPwdInput")?.value || "").trim();
+            if (p1.length < 4) {
+                showToast(t("toast_pwd_short"));
+                return;
+            }
+            if (p1 !== p2) {
+                showToast(t("toast_pwd_mismatch"));
+                return;
+            }
+            adminPasscodeHash = await sha256Hex(p1);
+            isAdminUnlocked = true;
+            try { sessionStorage.setItem("vqh_admin_unlocked_v10", adminPasscodeHash); } catch (e) {}
+            saveState();
+            document.getElementById("newAdminPwdInput").value = "";
+            document.getElementById("confirmAdminPwdInput").value = "";
+            showToast(t("toast_pwd_updated"));
+        }
+
+        function openManagerModal(defaultTab = "list") {
+            if (!isAdminUnlocked) {
+                openAdminAuthModal(defaultTab);
+                return;
+            }
+            const modal = document.getElementById("managerModal");
+            const gasEl = document.getElementById("gasWebhookInput");
+            if (gasEl) gasEl.value = syncConfig.gasWebhookUrl || "";
+            const apiKeyInput = document.getElementById("driveApiKeyInput");
+            if (apiKeyInput) apiKeyInput.value = syncConfig.driveApiKey || "";
+            const nameEl = document.getElementById("profNameInput");
+            if (nameEl) nameEl.value = profileData.name || "";
+            const roleEl = document.getElementById("profRoleInput");
+            if (roleEl) roleEl.value = currentLang === "en" ? profileData.roleLineEn : profileData.roleLineVi;
+            const avatarInputEl = document.getElementById("profAvatarUrlInput");
+            if (avatarInputEl) {
+                avatarInputEl.value = (profileData.avatar && !profileData.avatar.startsWith("data:image/"))
+                    ? profileData.avatar
+                    : "";
+            }
+            const srInputEl = document.getElementById("profShowreelIdInput");
+            if (srInputEl) srInputEl.value = profileData.showreelId || "";
+            const fbInputEl = document.getElementById("profFacebookInput");
+            if (fbInputEl) fbInputEl.value = profileData.facebook || "";
+            const avStatus = document.getElementById("avatarUploadStatus");
+            if (avStatus) avStatus.textContent = "";
+            const qrStatus = document.getElementById("qrUploadStatus");
+            if (qrStatus) qrStatus.textContent = "";
+
+            updateSyncStatusUI(false);
+            applyAvatarImages();
+            renderManagerList();
+            switchManagerTab(defaultTab);
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeManagerModal() {
+            const modal = document.getElementById("managerModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function switchManagerTab(tab) {
+            ["list", "profile", "sync"].forEach(tName => {
+                const panel = document.getElementById("mgrTabPanel" + tName.charAt(0).toUpperCase() + tName.slice(1));
+                const btn = document.getElementById("tabBtn" + tName.charAt(0).toUpperCase() + tName.slice(1));
+                const active = tName === tab;
+                if (panel) panel.classList.toggle("hidden", !active);
+                if (btn) {
+                    btn.classList.toggle("border-brand", active);
+                    btn.classList.toggle("text-brand", active);
+                    btn.classList.toggle("border-transparent", !active);
+                    btn.classList.toggle("text-gray-400", !active);
+                }
+            });
+        }
+
+        function renderManagerList() {
+            document.getElementById("mgrCountLabel").textContent = videosData.length;
+            const sortedMgrList = [...videosData].sort(compareVideosNewestFirst);
+            const container = document.getElementById("managerVideoList");
+            container.innerHTML = sortedMgrList.map((v, idx) => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-dark-surface border border-dark-border">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-mono text-gray-500">#${idx + 1}</span>
+                            <span class="text-[10px] font-mono text-brand">${escapeHtml(getLocalizedCategory(v.category))}</span>
+                            ${formatVideoDateLabel(v) ? `<span class="text-[10px] font-mono text-gray-400">• ${escapeHtml(formatVideoDateLabel(v))}</span>` : ""}
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-white truncate mt-0.5">${escapeHtml(getVideoTitle(v))}</p>
+                        <p class="text-[11px] font-mono text-gray-500 truncate">${escapeHtml(v.driveId)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="toggleVideoFeatured('${escapeHtml(v.id)}')" title="Featured ★"
+                            class="p-2 rounded-lg border ${v.featured ? "bg-brand/20 border-brand text-brand" : "bg-dark-card border-dark-border text-gray-500"}">
+                            ★
+                        </button>
+                        <button type="button" onclick="deleteVideoItem('${escapeHtml(v.id)}')" title="Delete"
+                            class="p-2 rounded-lg bg-dark-card hover:bg-red-500/20 border border-dark-border text-gray-400 hover:text-red-400">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function handleAddVideo(e) {
+            e.preventDefault();
+            const driveId = extractDriveFileId(document.getElementById("newVidDriveUrl").value);
+            if (!driveId) return;
+
+            const titleVi = document.getElementById("newVidTitleVi").value.trim();
+            const titleEn = document.getElementById("newVidTitleEn").value.trim() || titleVi;
+            const descVi = document.getElementById("newVidDescVi").value.trim();
+            const descEn = document.getElementById("newVidDescEn").value.trim() || descVi;
+            const category = document.getElementById("newVidCategory").value;
+            const featured = document.getElementById("newVidFeatured").checked;
+            const nowIso = new Date().toISOString();
+
+            videosData.unshift({
+                id: "proj-" + Date.now(),
+                featured: featured,
+                driveId: driveId,
+                category: category,
+                updatedAt: nowIso,
+                title: titleVi,
+                title_en: titleEn,
+                desc: descVi,
+                desc_en: descEn,
+                client: "VQH Media",
+                tags: ["Premiere Pro", "After Effects"]
+            });
+
+            saveState();
+            e.target.reset();
+            applyLanguageUI();
+            renderCategoryFilters();
+            renderProjects();
+            renderManagerList();
+            showToast(t("toast_video_added"));
+        }
+
+        function toggleVideoFeatured(id) {
+            const v = videosData.find(item => item.id === id);
+            if (!v) return;
+            v.featured = !v.featured;
+            saveState();
+            renderProjects();
+            renderManagerList();
+        }
+
+        function deleteVideoItem(id) {
+            videosData = videosData.filter(item => item.id !== id);
+            saveState();
+            applyLanguageUI();
+            renderCategoryFilters();
+            renderProjects();
+            renderManagerList();
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById("avatarUploadStatus");
+            if (statusEl) statusEl.textContent = "Đang nén ảnh...";
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    try {
+                        const canvas = document.createElement("canvas");
+                        canvas.width = 320;
+                        canvas.height = 320;
+                        const ctx = canvas.getContext("2d");
+                        const size = Math.min(img.width, img.height);
+                        const sx = (img.width - size) / 2;
+                        const sy = Math.max(0, (img.height - size) * 0.16);
+                        ctx.drawImage(img, sx, sy, size, size, 0, 0, 320, 320);
+
+                        const compactDataUrl = canvas.toDataURL("image/jpeg", 0.9);
+                        profileData.avatar = compactDataUrl;
+                        saveState();
+                        applyAvatarImages();
+
+                        const urlInput = document.getElementById("profAvatarUrlInput");
+                        if (urlInput) urlInput.value = "";
+                        if (statusEl) statusEl.textContent = "✓ Đã cập nhật & lưu ảnh đại diện";
+                        showToast("Đã cập nhật ảnh đại diện mới!");
+                    } catch (err) {
+                        if (statusEl) statusEl.textContent = "Lỗi xử lý ảnh";
+                        showToast("Không thể xử lý ảnh này, vui lòng thử ảnh khác.");
+                    }
+                };
+                img.onerror = function() {
+                    if (statusEl) statusEl.textContent = "Tệp ảnh không hợp lệ";
+                    showToast("Tệp chọn không phải hình ảnh hợp lệ.");
+                };
+                img.src = e.target.result;
+            };
+            reader.onerror = function() {
+                if (statusEl) statusEl.textContent = "Không đọc được tệp";
+                showToast("Không thể đọc tệp từ thiết bị.");
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        function applyAvatarUrlNow() {
+            const input = document.getElementById("profAvatarUrlInput");
+            const statusEl = document.getElementById("avatarUploadStatus");
+            const rawVal = input ? input.value.trim() : "";
+            if (!rawVal) {
+                showToast("Vui lòng dán link ảnh hoặc Google Drive URL.");
+                return;
+            }
+            profileData.avatar = normalizeAvatarUrl(rawVal);
+            saveState();
+            applyAvatarImages();
+            if (statusEl) statusEl.textContent = "✓ Đã áp dụng link ảnh mới";
+            showToast("Đã cập nhật ảnh đại diện từ link!");
+        }
+
+        function resetAvatarToDefault() {
+            profileData.avatar = DEFAULT_AVATAR_FILE;
+            saveState();
+            applyAvatarImages();
+            const input = document.getElementById("profAvatarUrlInput");
+            if (input) input.value = "";
+            const statusEl = document.getElementById("avatarUploadStatus");
+            if (statusEl) statusEl.textContent = "✓ Đã khôi phục ảnh mặc định";
+            showToast("Đã khôi phục ảnh đại diện mặc định!");
+        }
+
+        function saveProfileSettings() {
+            const nameEl = document.getElementById("profNameInput");
+            if (nameEl) profileData.name = nameEl.value.trim() || DEFAULT_PROFILE.name;
+
+            const roleEl = document.getElementById("profRoleInput");
+            const roleVal = roleEl ? roleEl.value.trim() : "";
+            if (roleVal) {
+                if (currentLang === "en") profileData.roleLineEn = roleVal;
+                else profileData.roleLineVi = roleVal;
+            }
+
+            const avatarInputEl = document.getElementById("profAvatarUrlInput");
+            const avatarInput = avatarInputEl ? avatarInputEl.value.trim() : "";
+            if (avatarInput) {
+                profileData.avatar = normalizeAvatarUrl(avatarInput);
+            } else if (!profileData.avatar) {
+                profileData.avatar = DEFAULT_AVATAR_FILE;
+            }
+
+            const srEl = document.getElementById("profShowreelIdInput");
+            const srId = srEl ? extractDriveFileId(srEl.value) : "";
+            if (srId) profileData.showreelId = srId;
+
+            const fbEl = document.getElementById("profFacebookInput");
+            const fb = fbEl ? fbEl.value.trim() : "";
+            if (fb) profileData.facebook = fb;
+
+            saveState();
+            applyLanguageUI();
+            if (!isShowreelPlaying) {
+                isShowreelPlaying = true;
+                resetShowreelCover();
+            }
+            showToast(t("toast_profile_saved"));
+        }
+
+        function detectCategoryFromMeta(name, folderPath) {
+            const hay = (String(name || "") + " " + String(folderPath || "")).toLowerCase();
+            if (/02_led|04_qc|led_|qc_sanbay|dooh|solunight|pano_pdn/.test(hay)) return "led";
+            if (/flycam|dji_|dji hyperframes|fpv|flcam|drone/.test(hay)) return "flycam";
+            if (/saas|motion|vnpt|claude|gemini|home credit|ha noi go|hà nội go|fwin|banner|minievent|low-e/.test(hay)) return "motion";
+            if (/ai|veo|grok|muse|kling|meritz|hai au|hải âu|la thu|lá thư/.test(hay)) return "ai";
+            return "realestate";
+        }
+
+        function ensureTwelveFeaturedSlots() {
+            const TARGET_FEATURED = 12;
+            const featuredCount = videosData.filter(v => v.featured === true).length;
+            if (featuredCount >= TARGET_FEATURED || videosData.length === 0) return 0;
+
+            const needed = Math.min(TARGET_FEATURED - featuredCount, videosData.length - featuredCount);
+            const candidates = videosData
+                .filter(v => v.featured !== true)
+                .sort(compareVideosNewestFirst);
+
+            let promoted = 0;
+            for (let i = 0; i < needed && i < candidates.length; i++) {
+                candidates[i].featured = true;
+                promoted++;
+            }
+            return promoted;
+        }
+
+        function updateSyncStatusUI(isSyncing = false, errorMsg = "") {
+            const dot = document.getElementById("driveSyncDot");
+            const badge = document.getElementById("driveSyncHeaderBadge");
+            const liveDot = document.getElementById("syncLiveIndicator");
+            const headline = document.getElementById("syncStatusHeadline");
+            const subtext = document.getElementById("syncStatusSubtext");
+
+            const hasSource = Boolean((syncConfig.gasWebhookUrl || "").trim() || (syncConfig.driveApiKey || "").trim());
+            const timeLabel = syncConfig.lastSyncedAt
+                ? new Date(syncConfig.lastSyncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+                : "";
+
+            if (isSyncing) {
+                if (dot) dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
+                if (badge) badge.textContent = currentLang === "en" ? "Syncing Drive..." : "Đang quét Drive...";
+                if (liveDot) liveDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
+                if (headline) headline.textContent = currentLang === "en" ? "Mirroring Google Drive Portfolio..." : "Đang đối chiếu thư mục Google Drive Portfolio...";
+                return;
+            }
+
+            if (errorMsg) {
+                if (dot) dot.className = "w-2 h-2 rounded-full bg-red-400";
+                if (badge) badge.textContent = currentLang === "en" ? "Sync Error" : "Lỗi đồng bộ";
+                if (liveDot) liveDot.className = "w-2 h-2 rounded-full bg-red-400";
+                if (headline) headline.textContent = errorMsg;
+                return;
+            }
+
+            if (hasSource) {
+                if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                if (badge) badge.textContent = timeLabel ? `Drive Sync • ${timeLabel}` : "Drive Mirror Sync";
+                if (liveDot) liveDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                if (headline) {
+                    headline.textContent = currentLang === "en"
+                        ? `Two-Way Mirror Active (${videosData.length} videos synced${timeLabel ? " at " + timeLabel : ""})`
+                        : `Đồng Bộ Gương Hai Chiều Đang Bật (${videosData.length} video${timeLabel ? " • Cập nhật lúc " + timeLabel : ""})`;
+                }
+                if (subtext) {
+                    subtext.textContent = currentLang === "en"
+                        ? `Last scan: ${syncConfig.lastDriveCount || videosData.length} on Drive (+${syncConfig.lastAddedCount || 0} added, -${syncConfig.lastRemovedCount || 0} removed & auto-replaced).`
+                        : `Lần quét gần nhất: ${syncConfig.lastDriveCount || videosData.length} video trên Drive (+${syncConfig.lastAddedCount || 0} thêm mới, -${syncConfig.lastRemovedCount || 0} đã xóa & tự động thay thế).`;
+                }
+            } else {
+                if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                if (badge) badge.textContent = "Drive Auto-Sync";
+            }
+        }
+
+        async function fetchDriveItemsViaApiKey(apiKey, rootFolderId) {
+            const collected = [];
+            const queue = [{ id: rootFolderId, path: "" }];
+            const visited = new Set();
+
+            while (queue.length > 0) {
+                const current = queue.shift();
+                if (!current.id || visited.has(current.id)) continue;
+                visited.add(current.id);
+
+                let pageToken = "";
+                do {
+                    const q = encodeURIComponent(`'${current.id}' in parents and trashed = false`);
+                    const fields = encodeURIComponent("nextPageToken,files(id,name,mimeType,createdTime,modifiedTime)");
+                    const endpoint = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&pageSize=200&key=${encodeURIComponent(apiKey)}${pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""}`;
+                    const resp = await fetch(endpoint);
+                    if (!resp.ok) throw new Error("Drive API HTTP " + resp.status);
+                    const json = await resp.json();
+                    const files = Array.isArray(json.files) ? json.files : [];
+
+                    files.forEach(f => {
+                        if (f.mimeType === "application/vnd.google-apps.folder") {
+                            const nextPath = current.path ? `${current.path} / ${f.name}` : f.name;
+                            queue.push({ id: f.id, path: nextPath });
+                        } else if (f.mimeType && f.mimeType.indexOf("video/") === 0) {
+                            collected.push({
+                                driveId: f.id,
+                                name: f.name,
+                                folderPath: current.path,
+                                createdAt: f.createdTime,
+                                updatedAt: f.modifiedTime || f.createdTime
+                            });
+                        }
+                    });
+                    pageToken = json.nextPageToken || "";
+                } while (pageToken);
+            }
+            return collected;
+        }
+
+        let isSyncInProgress = false;
+        async function runDriveAutoSync(silent = false) {
+            const gasUrl = (syncConfig.gasWebhookUrl || "").trim();
+            const apiKey = (syncConfig.driveApiKey || "").trim();
+            if (!gasUrl && !apiKey) {
+                if (!silent) {
+                    showToast(currentLang === "en"
+                        ? "Please paste your Google Apps Script URL or Drive API Key first."
+                        : "Vui lòng dán URL Google Apps Script hoặc Drive API Key trước.");
+                }
+                return;
+            }
+            if (isSyncInProgress) return;
+            isSyncInProgress = true;
+            updateSyncStatusUI(true);
+
+            try {
+                let remoteVideos = null;
+
+                if (gasUrl) {
+                    const sep = gasUrl.includes("?") ? "&" : "?";
+                    const res = await fetch(`${gasUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
+                    const data = await res.json();
+                    if (data && Array.isArray(data.videos)) {
+                        remoteVideos = data.videos;
+                    }
+                } else if (apiKey) {
+                    remoteVideos = await fetchDriveItemsViaApiKey(apiKey, syncConfig.folderId || DEFAULT_SYNC_CONFIG.folderId);
+                }
+
+                if (!Array.isArray(remoteVideos)) {
+                    throw new Error(currentLang === "en" ? "Invalid Drive response" : "Dữ liệu phản hồi từ Drive không hợp lệ");
+                }
+
+                const remoteMap = new Map();
+                remoteVideos.forEach(item => {
+                    if (item && item.driveId) remoteMap.set(item.driveId, item);
+                });
+
+                const beforeIds = new Set(videosData.map(v => v.driveId));
+                let removedCount = 0;
+
+                if (remoteMap.size > 0) {
+                    const keptVideos = videosData.filter(v => remoteMap.has(v.driveId));
+                    removedCount = videosData.length - keptVideos.length;
+                    videosData = keptVideos;
+                }
+
+                const existingMap = new Map(videosData.map(v => [v.driveId, v]));
+                let addedCount = 0;
+                let updatedCount = 0;
+
+                remoteMap.forEach((item, driveId) => {
+                    const remoteTime = item.updatedAt || item.createdAt || new Date().toISOString();
+                    const cleanName = String(item.name || "New Drive Video").replace(/\.[^.]+$/, "");
+                    const autoCat = item.categoryHint || detectCategoryFromMeta(cleanName, item.folderPath);
+
+                    if (existingMap.has(driveId)) {
+                        const existing = existingMap.get(driveId);
+                        const oldMs = getTimestampMs(existing);
+                        const newMs = Date.parse(remoteTime) || 0;
+                        if (newMs > oldMs) {
+                            existing.updatedAt = remoteTime;
+                            existing.category = autoCat;
+                            if (/\[featured\]|★/i.test(cleanName)) existing.featured = true;
+                            updatedCount++;
+                        }
+                    } else if (!beforeIds.has(driveId)) {
+                        const newItem = {
+                            id: "drive-" + driveId.slice(0, 10),
+                            featured: /\[featured\]|★/i.test(cleanName),
+                            driveId: driveId,
+                            category: autoCat,
+                            updatedAt: remoteTime,
+                            title: cleanName,
+                            title_en: cleanName,
+                            desc: "Video được đồng bộ tự động từ thư mục Google Drive Portfolio.",
+                            desc_en: "Automatically synced from the Google Drive Portfolio folder.",
+                            client: item.folderPath || "Drive Auto-Sync",
+                            tags: ["Drive Auto-Sync"]
+                        };
+                        videosData.unshift(newItem);
+                        existingMap.set(driveId, newItem);
+                        addedCount++;
+                    }
+                });
+
+                videosData.sort(compareVideosNewestFirst);
+                const promotedCount = ensureTwelveFeaturedSlots();
+
+                if (videosData.length > 0 && !remoteMap.has(profileData.showreelId)) {
+                    profileData.showreelId = videosData[0].driveId;
+                    if (!isShowreelPlaying) {
+                        isShowreelPlaying = true;
+                        resetShowreelCover();
+                    }
+                }
+
+                syncConfig.lastSyncedAt = new Date().toISOString();
+                syncConfig.lastDriveCount = remoteMap.size;
+                syncConfig.lastAddedCount = addedCount;
+                syncConfig.lastRemovedCount = removedCount;
+                saveState();
+                updateSyncStatusUI(false);
+
+                if (addedCount > 0 || removedCount > 0 || updatedCount > 0 || promotedCount > 0) {
+                    applyLanguageUI();
+                    renderCategoryFilters();
+                    renderProjects();
+                    if (!document.getElementById("managerModal").classList.contains("hidden")) {
+                        renderManagerList();
+                    }
+                    if (!silent) {
+                        const msg = currentLang === "en"
+                            ? `Drive Mirror Sync: +${addedCount} added, -${removedCount} removed & replaced!`
+                            : `Đồng bộ Drive: +${addedCount} video mới, -${removedCount} video đã xóa & tự động thay thế!`;
+                        showToast(msg);
+                    }
+                } else if (!silent) {
+                    showToast(currentLang === "en"
+                        ? `Drive Mirror Sync: All ${remoteMap.size} videos are up to date!`
+                        : `Đồng bộ Drive: Toàn bộ ${remoteMap.size} video đã khớp 100%!`);
+                }
+            } catch (err) {
+                updateSyncStatusUI(false, currentLang === "en" ? "Drive sync connection error" : "Không thể kết nối nguồn đồng bộ Drive");
+                if (!silent) {
+                    showToast(currentLang === "en"
+                        ? "Could not reach Google Drive endpoint. Please check Web App URL / permissions."
+                        : "Không thể kết nối Google Drive. Vui lòng kiểm tra lại URL Web App hoặc quyền truy cập.");
+                }
+            } finally {
+                isSyncInProgress = false;
+            }
+        }
+
+        function saveAndRunDriveSync() {
+            syncConfig.gasWebhookUrl = (document.getElementById("gasWebhookInput").value || "").trim();
+            const keyEl = document.getElementById("driveApiKeyInput");
+            if (keyEl) syncConfig.driveApiKey = (keyEl.value || "").trim();
+            saveState();
+            runDriveAutoSync(false);
+        }
+
+        function importBulkDriveLinks() {
+            const lines = document.getElementById("bulkDriveLinksInput").value.split(/\r?\n/);
+            const existingIds = new Set(videosData.map(v => v.driveId));
+            let added = 0;
+            lines.forEach((line, idx) => {
+                const parts = line.split("|");
+                const driveId = extractDriveFileId(parts[0]);
+                if (driveId && !existingIds.has(driveId)) {
+                    const customTitle = (parts[1] || "").trim() || ("Dự án Video Drive #" + (videosData.length + 1));
+                    const autoCat = detectCategoryFromMeta(customTitle, "");
+                    const stamp = new Date(Date.now() - idx * 1000).toISOString();
+                    videosData.unshift({
+                        id: "bulk-" + driveId.slice(0, 8),
+                        featured: /\[featured\]|★/i.test(customTitle),
+                        driveId: driveId,
+                        category: autoCat,
+                        updatedAt: stamp,
+                        title: customTitle,
+                        title_en: customTitle,
+                        desc: "Dự án video được nhập từ Google Drive.",
+                        desc_en: "Video project imported from Google Drive.",
+                        client: "VQH Media",
+                        tags: ["Google Drive"]
+                    });
+                    existingIds.add(driveId);
+                    added++;
+                }
+            });
+            if (added > 0) {
+                saveState();
+                document.getElementById("bulkDriveLinksInput").value = "";
+                applyLanguageUI();
+                renderCategoryFilters();
+                renderProjects();
+                renderManagerList();
+                showToast(`+${added} video mới đã lên đầu nhóm chuyên mục!`);
+            }
+        }
+
+        function copyGasScript() {
+            const ta = document.getElementById("gasTemplateSource");
+            ta.hidden = false;
+            ta.select();
+            document.execCommand("copy");
+            ta.hidden = true;
+            showToast("Apps Script copied!");
+        }
+
+        function resetToDefaultData() {
+            videosData = JSON.parse(JSON.stringify(DEFAULT_VIDEOS));
+            saveState();
+            applyLanguageUI();
+            renderCategoryFilters();
+            renderProjects();
+            renderManagerList();
+        }
+
+        function exportStandaloneHtml() {
+            closeLightbox();
+            closeManagerModal();
+            closeQrZoomModal();
+            if (isShowreelPlaying) resetShowreelCover();
+            activeInlineProjectId = null;
+            renderProjects();
+
+            let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            html = html.replace(/const DEFAULT_LANG = ".*?";/, `const DEFAULT_LANG = ${JSON.stringify(currentLang)};`);
+            html = html.replace(/const DEFAULT_THEME_MODE = ".*?";/, `const DEFAULT_THEME_MODE = ${JSON.stringify(currentThemeMode)};`);
+            html = html.replace(/const DEFAULT_ADMIN_PASSCODE_HASH = ".*?";/, `const DEFAULT_ADMIN_PASSCODE_HASH = ${JSON.stringify(adminPasscodeHash)};`);
+            if (EMBEDDED_QR_DATA) {
+                html = html.replace(/let EMBEDDED_QR_DATA = ".*?";/, `let EMBEDDED_QR_DATA = ${JSON.stringify(EMBEDDED_QR_DATA)};`);
+            }
+            html = html.replace(/const DEFAULT_PROFILE = \{[\s\S]*?\};/, `const DEFAULT_PROFILE = ${JSON.stringify(profileData, null, 4)};`);
+            html = html.replace(/const DEFAULT_SYNC_CONFIG = \{[\s\S]*?\};/, `const DEFAULT_SYNC_CONFIG = ${JSON.stringify(syncConfig, null, 4)};`);
+            html = html.replace(/const DEFAULT_VIDEOS = \[[\s\S]*?\n        \];/, `const DEFAULT_VIDEOS = ${JSON.stringify(videosData, null, 4)};`);
+
+            const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(t("toast_exported"));
+        }
+
+        /* ==========================================================================
+           9. TIỆN ÍCH CHUNG & KHỞI TẠO AN TOÀN
+           ========================================================================== */
+        function copyEmailAddress() {
+            const temp = document.createElement("textarea");
+            temp.value = profileData.email;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast(t("toast_email_copied") + profileData.email);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toastNotification");
+            document.getElementById("toastMessage").textContent = msg;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeLightbox();
+                closeManagerModal();
+                closeAdminAuthModal();
+                closeQrZoomModal();
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            try {
+                initStoredState();
+                ensureTwelveFeaturedSlots();
+                applyLanguageUI();
+                applyTheme();
+                updateSyncStatusUI(false);
+                renderCategoryFilters();
+                renderProjects();
+                setInterval(applyTheme, 15000);
+                if (syncConfig.gasWebhookUrl || syncConfig.driveApiKey) {
+                    runDriveAutoSync(true);
+                }
+                setInterval(() => {
+                    if (syncConfig.gasWebhookUrl || syncConfig.driveApiKey) {
+                        runDriveAutoSync(true);
+                    }
+                }, 60000);
+            } catch (err) {
+                console.error("Portfolio init error:", err);
+            }
+        });
+    </script>
+</body>
+</html>

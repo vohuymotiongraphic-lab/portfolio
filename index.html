@@ -3180,7 +3180,7 @@
                         <h4 data-i18n="sync_gas_title" class="text-xs sm:text-sm font-bold text-brand">1. Kết nối Google Apps Script Web App (Đồng Bộ Hai Chiều 100% Tự Động)</h4>
                         <p data-i18n="sync_gas_desc" class="text-xs text-gray-400 leading-relaxed">Dán URL Web App từ Google Apps Script gắn với thư mục Portfolio (<code class="text-brand">1jTCINr8Zs1PJKkRW75y2SNMnidhPsvqk</code>). Mỗi khi bạn thêm hoặc xóa video trong Drive, trang web tự động cập nhật, xóa video đã mất và thay thế video mới nhất lên đầu nhóm.</p>
                         <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="gasWebhookInput" oninput="syncGasUrlInputLive(this.value)" onchange="syncGasUrlInputLive(this.value)" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl bg-dark-card border border-dark-border text-xs font-mono text-white focus:outline-none focus:border-brand">
+                            <input type="text" id="gasWebhookInput" value="https://script.google.com/macros/s/AKfycbxDRqlAG_aHSwHy0C7r5GxAL0fsWNatZ4u1ZQUuSK_TEMgcJHZBaOCFfoplm_iHGSlI/exec" oninput="syncGasUrlInputLive(this.value)" onchange="syncGasUrlInputLive(this.value)" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl bg-dark-card border border-dark-border text-xs font-mono text-white focus:outline-none focus:border-brand">
                             <button type="button" onclick="saveAndRunDriveSync()" class="px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white keep-white text-xs font-semibold transition-colors shrink-0">
                                 <span data-i18n="sync_btn_save">Lưu &amp; Đồng bộ ngay</span>
                             </button>
@@ -3376,7 +3376,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-08T10:55:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-08T11:00:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "auto";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -3396,7 +3396,7 @@ function classifyDriveVideo(fileName, folderPath) {
 };
 
         const DEFAULT_SYNC_CONFIG = {
-    "gasWebhookUrl": "",
+    "gasWebhookUrl": "https://script.google.com/macros/s/AKfycbxDRqlAG_aHSwHy0C7r5GxAL0fsWNatZ4u1ZQUuSK_TEMgcJHZBaOCFfoplm_iHGSlI/exec",
     "driveApiKey": "",
     "folderId": "1jTCINr8Zs1PJKkRW75y2SNMnidhPsvqk",
     "lastSyncedAt": "",
@@ -7109,7 +7109,7 @@ ${name}`;
                     }
                 }
             } catch (e) {}
-            return "";
+            return "https://script.google.com/macros/s/AKfycbxDRqlAG_aHSwHy0C7r5GxAL0fsWNatZ4u1ZQUuSK_TEMgcJHZBaOCFfoplm_iHGSlI/exec";
         }
 
         async function sendDirectEmailViaApi(recipient, payload) {

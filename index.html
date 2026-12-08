@@ -1557,13 +1557,21 @@
                         <textarea id="clientMessageInput" rows="3" required placeholder="Mô tả ngắn gọn mục tiêu video, phong cách mong muốn hoặc thời gian cần bàn giao..." class="w-full px-3.5 py-2.5 rounded-xl bg-dark-surface border border-dark-border text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand transition-colors"></textarea>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <button type="button" onclick="copyClientBriefText()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-dark-surface hover:bg-brand/15 border border-dark-border hover:border-brand/40 text-xs font-semibold text-gray-300 hover:text-brand transition-colors">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                            </svg>
-                            <span data-i18n="form_btn_copy">Sao chép nội dung</span>
-                        </button>
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="copyClientBriefText()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-dark-surface hover:bg-brand/15 border border-dark-border hover:border-brand/40 text-xs font-semibold text-gray-300 hover:text-brand transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span data-i18n="form_btn_copy">Sao chép nội dung</span>
+                            </button>
+                            <button type="button" id="btnEmailSentNotify" onclick="notifyEmailSentSuccess()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-semibold text-emerald-400 transition-all">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span data-i18n="form_btn_sent_notify">Thông báo gửi thành công</span>
+                            </button>
+                        </div>
 
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="openInGmailWeb()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-dark-surface hover:bg-brand/15 border border-brand/40 text-xs font-semibold text-brand transition-all">
@@ -3315,7 +3323,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-08T10:05:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-08T10:10:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "auto";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -4796,6 +4804,8 @@ function classifyDriveVideo(fileName, folderPath) {
                 form_btn_copy: "Sao chép nội dung",
                 form_btn_gmail: "Soạn trên Gmail Web",
                 form_btn_send: "Gửi Email Ngay",
+                form_btn_sent_notify: "Thông báo gửi thành công",
+                toast_email_sent_success: "✓ Thông báo: Email đã được gửi thành công!",
                 toast_brief_copied: "Đã sao chép nội dung tin nhắn dự án!",
                 toast_email_copied: "Đã sao chép email: ",
                 toast_lang_switched: "Đã chuyển sang Tiếng Việt (VI)",
@@ -4983,6 +4993,8 @@ function classifyDriveVideo(fileName, folderPath) {
                 form_btn_copy: "Copy Brief",
                 form_btn_gmail: "Compose in Gmail Web",
                 form_btn_send: "Send Email Now",
+                form_btn_sent_notify: "Notify Sent Success",
+                toast_email_sent_success: "✓ Notification: Email sent successfully!",
                 toast_brief_copied: "Project inquiry copied to clipboard!",
                 toast_email_copied: "Email copied: ",
                 toast_lang_switched: "Switched to English (EN)",
@@ -6853,7 +6865,12 @@ ${name}`;
         function setClientInquiryFeedback(message, isSuccess = true) {
             const statusBox = document.getElementById("clientEmailFeedback");
             if (!statusBox) return;
-            statusBox.textContent = message;
+            statusBox.innerHTML = `<div class="flex items-center justify-between gap-3">
+                <span>${escapeHtml(message)}</span>
+                <button type="button" onclick="notifyEmailSentSuccess()" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[11px] font-semibold shrink-0 hover:bg-emerald-400 transition-colors">
+                    ${escapeHtml(t("form_btn_sent_notify"))}
+                </button>
+            </div>`;
             statusBox.className = isSuccess
                 ? "mt-3 px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-medium text-emerald-400"
                 : "mt-3 px-4 py-3 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-medium text-amber-400";
@@ -6861,7 +6878,18 @@ ${name}`;
             clearTimeout(clientInquiryStatusTimer);
             clientInquiryStatusTimer = setTimeout(() => {
                 statusBox.classList.add("hidden");
-            }, 6500);
+            }, 9000);
+        }
+
+        function notifyEmailSentSuccess() {
+            const recipient = (profileData && profileData.email) ? profileData.email.trim() : "vohuy.motiongraphic@gmail.com";
+            const senderName = (document.getElementById("clientNameInput")?.value || "").trim();
+            const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            const msg = currentLang === "en"
+                ? `✓ Notification: Email${senderName ? " from " + senderName : ""} to ${recipient} marked as SENT (${nowTime}).`
+                : `✓ Thông báo: Email${senderName ? " từ " + senderName : ""} tới ${recipient} đã được xác nhận GỬI THÀNH CÔNG (${nowTime}).`;
+            setClientInquiryFeedback(msg, true);
+            showToast(msg);
         }
 
         function triggerMailtoClient(recipient, subject, body) {
@@ -6875,7 +6903,7 @@ ${name}`;
             document.body.removeChild(link);
         }
 
-        function handleClientEmailSubmit(e) {
+        async function handleClientEmailSubmit(e) {
             if (e && typeof e.preventDefault === "function") e.preventDefault();
             const formEl = document.getElementById("clientEmailForm");
             if (formEl && typeof formEl.reportValidity === "function" && !formEl.reportValidity()) {
@@ -6883,7 +6911,10 @@ ${name}`;
             }
             const { subject, body } = buildClientEmailPayload();
             const recipient = (profileData && profileData.email) ? profileData.email.trim() : "vohuy.motiongraphic@gmail.com";
-            const fullText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+            const fullText = `To: ${recipient}
+Subject: ${subject}
+
+${body}`;
 
             try {
                 const temp = document.createElement("textarea");
@@ -6897,8 +6928,8 @@ ${name}`;
             triggerMailtoClient(recipient, subject, body);
 
             const feedbackMsg = currentLang === "en"
-                ? `Opening your mail app for ${recipient}. Brief also copied to clipboard in case no desktop mail app is set.`
-                : `Đang mở ứng dụng email tới ${recipient}. Nội dung cũng đã được sao chép sẵn để bạn dán nhanh nếu trình duyệt chặn mailto.`;
+                ? `Triggered mail client for ${recipient} (brief copied to clipboard). Click "Notify Sent Success" once sent.`
+                : `Đã kích hoạt gửi email tới ${recipient} (nội dung đã sao chép dự phòng). Bấm "Thông báo gửi thành công" khi hoàn tất.`;
             setClientInquiryFeedback(feedbackMsg, true);
             showToast(feedbackMsg);
         }
@@ -6912,8 +6943,8 @@ ${name}`;
                 window.location.href = gmailUrl;
             }
             const feedbackMsg = currentLang === "en"
-                ? `Opened Gmail compose window for ${recipient}.`
-                : `Đã mở cửa sổ soạn thư Gmail Web tới ${recipient}.`;
+                ? `Opened Gmail Web compose for ${recipient}. Click "Notify Sent Success" after sending.`
+                : `Đã mở Gmail Web soạn thư tới ${recipient}. Bấm "Thông báo gửi thành công" sau khi gửi.`;
             setClientInquiryFeedback(feedbackMsg, true);
             showToast(feedbackMsg);
         }
@@ -6921,7 +6952,10 @@ ${name}`;
         function copyClientBriefText() {
             const { subject, body } = buildClientEmailPayload();
             const recipient = (profileData && profileData.email) ? profileData.email.trim() : "vohuy.motiongraphic@gmail.com";
-            const fullText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+            const fullText = `To: ${recipient}
+Subject: ${subject}
+
+${body}`;
             const temp = document.createElement("textarea");
             temp.value = fullText;
             document.body.appendChild(temp);

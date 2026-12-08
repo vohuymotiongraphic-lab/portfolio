@@ -3317,7 +3317,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-08T10:15:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-08T10:16:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "auto";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -6925,6 +6925,7 @@ ${body}`;
                 document.body.removeChild(temp);
             } catch (copyErr) {}
 
+            // Trigger mail client / composer to actually send email to recipient
             triggerMailtoClient(recipient, subject, body);
 
             const feedbackMsg = currentLang === "en"

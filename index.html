@@ -390,7 +390,7 @@
 
                     <div class="grid grid-cols-3 gap-3 pt-1" bis_skin_checked="1">
                         <div class="p-3.5 rounded-2xl bg-dark-card border border-dark-border" bis_skin_checked="1">
-                            <div id="statVideosNumber" class="text-xl sm:text-2xl font-extrabold font-mono text-brand" bis_skin_checked="1">63+</div>
+                            <div id="statVideosNumber" class="text-xl sm:text-2xl font-extrabold font-mono text-brand" bis_skin_checked="1">67+</div>
                             <div data-i18n="stat_videos" class="text-[11px] font-mono text-gray-400 mt-0.5" bis_skin_checked="1">Dự án Google Drive</div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-dark-card border border-dark-border" bis_skin_checked="1">
@@ -406,7 +406,7 @@
                     <div class="flex flex-wrap items-center gap-3 pt-1" bis_skin_checked="1">
                         <a href="#portfolio" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand hover:bg-brand-hover text-white keep-white text-xs sm:text-sm font-semibold shadow-lg shadow-brand/30 transition-all">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"></path></svg>
-                            <span id="ctaExploreLabel">Khám phá kho dự án (63 video)</span>
+                            <span id="ctaExploreLabel">Khám phá kho dự án (67 video)</span>
                         </a>
                         <a href="#pricing" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-dark-surface hover:bg-brand/15 border border-dark-border hover:border-brand/50 text-xs sm:text-sm font-semibold text-gray-200 transition-all">
                             <span data-i18n="cta_quote">Bảng báo giá &amp; Quy tắc</span>
@@ -480,7 +480,7 @@
             <!-- Category Filter Bar -->
             <div class="flex flex-wrap items-center justify-between gap-4 mb-8" bis_skin_checked="1">
                 <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2" bis_skin_checked="1"><button type="button" onclick="selectCategoryFilter('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border bg-brand text-white keep-white border-brand shadow-md shadow-brand/25">
-                    Tất cả <span class="font-mono text-[11px] opacity-80">(63)</span>
+                    Tất cả <span class="font-mono text-[11px] opacity-80">(67)</span>
                 </button><button type="button" onclick="selectCategoryFilter('realestate')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border bg-dark-surface hover:bg-brand/15 text-gray-300 border-dark-border hover:border-brand/40">
                     Bất động sản &amp; Quy hoạch <span class="font-mono text-[11px] opacity-80">(27)</span>
                 </button><button type="button" onclick="selectCategoryFilter('motion')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border bg-dark-surface hover:bg-brand/15 text-gray-300 border-dark-border hover:border-brand/40">
@@ -490,9 +490,9 @@
                 </button><button type="button" onclick="selectCategoryFilter('led')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border bg-dark-surface hover:bg-brand/15 text-gray-300 border-dark-border hover:border-brand/40">
                     LED Sự kiện &amp; DOOH <span class="font-mono text-[11px] opacity-80">(14)</span>
                 </button><button type="button" onclick="selectCategoryFilter('flycam')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border bg-dark-surface hover:bg-brand/15 text-gray-300 border-dark-border hover:border-brand/40">
-                    Flycam &amp; Tư liệu 4K <span class="font-mono text-[11px] opacity-80">(0)</span>
+                    Flycam &amp; Tư liệu 4K <span class="font-mono text-[11px] opacity-80">(4)</span>
                 </button></div>
-                <div id="projectCountBadge" class="text-xs font-mono text-gray-400" bis_skin_checked="1">Đang hiển thị 15 / 63 video (Mới nhất lên đầu)</div>
+                <div id="projectCountBadge" class="text-xs font-mono text-gray-400" bis_skin_checked="1">Đang hiển thị 12 / 67 video (Mới nhất lên đầu)</div>
             </div>
 
             <!-- Projects Grid -->
@@ -3235,6 +3235,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
+        const DEFAULT_BUILD_VERSION = "2026-12-08T09:04:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "auto";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -4721,6 +4722,7 @@ function classifyDriveVideo(fileName, folderPath) {
            3. QUẢN LÝ TRẠNG THÁI (STATE) & LOCALSTORAGE V10 (CẬP NHẬT 07/12/2026)
            ========================================================================== */
         const STORAGE_KEYS = {
+            BUILD: "vqh_portfolio_build_v10",
             LANG: "vqh_portfolio_lang_v10",
             THEME: "vqh_portfolio_theme_v10",
             VIDEOS: "vqh_videos_v10",
@@ -4728,6 +4730,17 @@ function classifyDriveVideo(fileName, folderPath) {
             SYNC: "vqh_portfolio_sync_v10",
             ADMIN_HASH: "vqh_portfolio_admin_hash_v10"
         };
+
+        function normalizeCategoryKey(rawCat, titleHint = "", folderHint = "") {
+            const c = String(rawCat || "").trim().toLowerCase();
+            if (["realestate", "motion", "ai", "led", "flycam"].includes(c)) return c;
+            if (/real|bds|bất động sản|quy hoạch/.test(c)) return "realestate";
+            if (/motion|saas|2d|infographic/.test(c)) return "motion";
+            if (/ai|veo|grok|kling|tvc/.test(c)) return "ai";
+            if (/led|dooh|stage|sự kiện/.test(c)) return "led";
+            if (/flycam|drone|4k|aerial/.test(c)) return "flycam";
+            return detectCategoryFromMeta(titleHint, folderHint);
+        }
 
         let currentLang = DEFAULT_LANG;
         let currentThemeMode = DEFAULT_THEME_MODE;
@@ -4775,16 +4788,29 @@ function classifyDriveVideo(fileName, folderPath) {
 
         function initStoredState() {
             try {
+                const storedBuild = localStorage.getItem(STORAGE_KEYS.BUILD);
+                const isNewFileBuild = storedBuild !== DEFAULT_BUILD_VERSION;
+
                 const sLang = localStorage.getItem(STORAGE_KEYS.LANG);
                 if (sLang === "vi" || sLang === "en") currentLang = sLang;
 
                 const sTheme = localStorage.getItem(STORAGE_KEYS.THEME);
                 if (sTheme === "auto" || sTheme === "light" || sTheme === "dark") currentThemeMode = sTheme;
 
-                const sVideos = localStorage.getItem(STORAGE_KEYS.VIDEOS);
-                if (sVideos) {
-                    const parsed = JSON.parse(sVideos);
-                    if (Array.isArray(parsed) && parsed.length > 0) videosData = parsed;
+                if (isNewFileBuild) {
+                    videosData = JSON.parse(JSON.stringify(DEFAULT_VIDEOS));
+                    profileData = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+                    syncConfig = JSON.parse(JSON.stringify(DEFAULT_SYNC_CONFIG));
+                    localStorage.setItem(STORAGE_KEYS.BUILD, DEFAULT_BUILD_VERSION);
+                    localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(videosData));
+                    localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profileData));
+                    localStorage.setItem(STORAGE_KEYS.SYNC, JSON.stringify(syncConfig));
+                } else {
+                    const sVideos = localStorage.getItem(STORAGE_KEYS.VIDEOS);
+                    if (sVideos) {
+                        const parsed = JSON.parse(sVideos);
+                        if (Array.isArray(parsed) && parsed.length > 0) videosData = parsed;
+                    }
                 }
 
                 const sProfile = localStorage.getItem(STORAGE_KEYS.PROFILE);
@@ -4812,12 +4838,19 @@ function classifyDriveVideo(fileName, folderPath) {
                     isAdminUnlocked = true;
                 }
             } catch (e) {}
+            videosData.forEach(v => {
+                v.category = normalizeCategoryKey(v.category, v.title || v.title_en, v.client);
+            });
             videosData.sort(compareVideosNewestFirst);
         }
 
         function saveState() {
             try {
+                videosData.forEach(v => {
+                    v.category = normalizeCategoryKey(v.category, v.title || v.title_en, v.client);
+                });
                 videosData.sort(compareVideosNewestFirst);
+                localStorage.setItem(STORAGE_KEYS.BUILD, DEFAULT_BUILD_VERSION);
                 localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
                 localStorage.setItem(STORAGE_KEYS.THEME, currentThemeMode);
                 localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(videosData));
@@ -6334,7 +6367,10 @@ function classifyDriveVideo(fileName, folderPath) {
             activeInlineProjectId = null;
             renderProjects();
 
+            const nextBuildVer = new Date().toISOString();
+            try { localStorage.setItem(STORAGE_KEYS.BUILD, nextBuildVer); } catch (e) {}
             let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            html = html.replace(/const DEFAULT_BUILD_VERSION = ".*?";/, `const DEFAULT_BUILD_VERSION = ${JSON.stringify(nextBuildVer)};`);
             html = html.replace(/const DEFAULT_LANG = ".*?";/, `const DEFAULT_LANG = ${JSON.stringify(currentLang)};`);
             html = html.replace(/const DEFAULT_THEME_MODE = ".*?";/, `const DEFAULT_THEME_MODE = ${JSON.stringify(currentThemeMode)};`);
             html = html.replace(/const DEFAULT_ADMIN_PASSCODE_HASH = ".*?";/, `const DEFAULT_ADMIN_PASSCODE_HASH = ${JSON.stringify(adminPasscodeHash)};`);

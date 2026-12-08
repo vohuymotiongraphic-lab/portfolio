@@ -3134,6 +3134,20 @@ https://drive.google.com/file/d/1xxxx/view | TVC Dự Án Mới 2026" class="w-f
                 </div>
             </div>
 
+            <!-- GitHub Direct Update Bar -->
+            <div class="px-5 py-3 bg-dark-surface/80 border-t border-dark-border flex flex-wrap items-center justify-between gap-2.5" bis_skin_checked="1">
+                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+                    <span class="text-[11px] font-mono font-bold text-emerald-400 shrink-0">GitHub Auto-Push:</span>
+                    <input type="text" id="ghOwnerInput" placeholder="GitHub User/Org" class="px-2.5 py-1.5 rounded-lg bg-dark-card border border-dark-border text-xs font-mono text-white w-28 sm:w-32 focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="ghRepoInput" placeholder="Repo name" class="px-2.5 py-1.5 rounded-lg bg-dark-card border border-dark-border text-xs font-mono text-white w-28 sm:w-36 focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="ghBranchInput" value="main" placeholder="Branch" class="px-2.5 py-1.5 rounded-lg bg-dark-card border border-dark-border text-xs font-mono text-white w-20 focus:outline-none focus:border-emerald-500">
+                    <input type="password" id="ghTokenInput" placeholder="GitHub Fine-grained Token" class="px-2.5 py-1.5 rounded-lg bg-dark-card border border-dark-border text-xs font-mono text-white flex-1 min-w-[160px] focus:outline-none focus:border-emerald-500">
+                </div>
+                <button type="button" id="btnUpdateGithub" onclick="updateStandaloneHtmlToGithub()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white keep-white text-xs font-semibold shadow-md transition-all shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                    <span>Update lên GitHub</span>
+                </button>
+            </div>
             <!-- Footer Modal: Reset & Xuất file index.html hoàn chỉnh -->
             <div class="px-5 py-4 bg-dark-surface border-t border-dark-border flex flex-wrap items-center justify-between gap-3" bis_skin_checked="1">
                 <button type="button" onclick="resetToDefaultData()" class="px-3.5 py-2 rounded-xl bg-dark-card hover:bg-red-500/15 border border-dark-border text-xs font-medium text-gray-400 hover:text-red-400 transition-colors">
@@ -4943,6 +4957,7 @@ function classifyDriveVideo(fileName, folderPath) {
             saveState();
             applyLanguageUI();
             applyTheme();
+            loadSavedGithubRepoMeta();
             updateSyncStatusUI(false);
             renderCategoryFilters();
             renderProjects();
@@ -6300,7 +6315,17 @@ function classifyDriveVideo(fileName, folderPath) {
             renderManagerList();
         }
 
-        function exportStandaloneHtml() {
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = "";
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(bin);
+        }
+
+        function buildStandaloneHtmlString() {
             closeLightbox();
             closeManagerModal();
             closeQrZoomModal();
@@ -6318,7 +6343,11 @@ function classifyDriveVideo(fileName, folderPath) {
             html = html.replace(/const DEFAULT_PROFILE = \{[\s\S]*?\};/, `const DEFAULT_PROFILE = ${JSON.stringify(profileData, null, 4)};`);
             html = html.replace(/const DEFAULT_SYNC_CONFIG = \{[\s\S]*?\};/, `const DEFAULT_SYNC_CONFIG = ${JSON.stringify(syncConfig, null, 4)};`);
             html = html.replace(/const DEFAULT_VIDEOS = \[[\s\S]*?\n        \];/, `const DEFAULT_VIDEOS = ${JSON.stringify(videosData, null, 4)};`);
+            return html;
+        }
 
+        function exportStandaloneHtml() {
+            const html = buildStandaloneHtmlString();
             const blob = new Blob([html], { type: "text/html;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -6329,6 +6358,92 @@ function classifyDriveVideo(fileName, folderPath) {
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showToast(t("toast_exported"));
+        }
+
+        function loadSavedGithubRepoMeta() {
+            try {
+                const raw = localStorage.getItem("vqh_github_repo_meta_v10");
+                if (!raw) return;
+                const meta = JSON.parse(raw);
+                if (meta.owner && document.getElementById("ghOwnerInput")) document.getElementById("ghOwnerInput").value = meta.owner;
+                if (meta.repo && document.getElementById("ghRepoInput")) document.getElementById("ghRepoInput").value = meta.repo;
+                if (meta.branch && document.getElementById("ghBranchInput")) document.getElementById("ghBranchInput").value = meta.branch;
+            } catch (e) {}
+        }
+
+        async function updateStandaloneHtmlToGithub() {
+            const owner = (document.getElementById("ghOwnerInput")?.value || "").trim();
+            const repo = (document.getElementById("ghRepoInput")?.value || "").trim();
+            const branch = (document.getElementById("ghBranchInput")?.value || "main").trim() || "main";
+            const token = (document.getElementById("ghTokenInput")?.value || "").trim();
+            const path = "index.html";
+
+            if (!owner || !repo || !token) {
+                showToast(currentLang === "en"
+                    ? "Please enter GitHub Owner, Repo, and Fine-grained Token."
+                    : "Vui lòng nhập đầy đủ GitHub User/Org, Repo và Token.");
+                return;
+            }
+
+            try {
+                localStorage.setItem("vqh_github_repo_meta_v10", JSON.stringify({ owner, repo, branch }));
+            } catch (e) {}
+
+            const btn = document.getElementById("btnUpdateGithub");
+            const origHtml = btn ? btn.innerHTML : "";
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span>${currentLang === "en" ? "Pushing to GitHub..." : "Đang cập nhật lên GitHub..."}</span>`;
+            }
+
+            try {
+                const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+                const headers = {
+                    "Authorization": `Bearer ${token}`,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json"
+                };
+
+                const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers, cache: "no-store" });
+                let existingSha = undefined;
+                if (getRes.ok) {
+                    const existingFile = await getRes.json();
+                    existingSha = existingFile.sha;
+                } else if (getRes.status !== 404) {
+                    const errGet = await getRes.json().catch(() => ({}));
+                    throw new Error(errGet.message || `GitHub GET error (HTTP ${getRes.status})`);
+                }
+
+                const standaloneHtml = buildStandaloneHtmlString();
+                const putBody = {
+                    message: `Update portfolio index.html (${new Date().toISOString()})`,
+                    content: utf8ToBase64(standaloneHtml),
+                    branch: branch
+                };
+                if (existingSha) putBody.sha = existingSha;
+
+                const putRes = await fetch(apiBase, {
+                    method: "PUT",
+                    headers,
+                    body: JSON.stringify(putBody)
+                });
+
+                if (!putRes.ok) {
+                    const errJson = await putRes.json().catch(() => ({}));
+                    throw new Error(errJson.message || `GitHub PUT error (HTTP ${putRes.status})`);
+                }
+
+                showToast(currentLang === "en"
+                    ? "Successfully updated index.html on GitHub!"
+                    : "Đã cập nhật trực tiếp index.html lên GitHub thành công!");
+            } catch (err) {
+                showToast((currentLang === "en" ? "GitHub update failed: " : "Lỗi cập nhật GitHub: ") + (err.message || err));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+            }
         }
 
         /* ==========================================================================

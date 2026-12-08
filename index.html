@@ -1565,12 +1565,6 @@
                                 </svg>
                                 <span data-i18n="form_btn_copy">Sao chép nội dung</span>
                             </button>
-                            <button type="button" id="btnEmailSentNotify" onclick="notifyEmailSentSuccess()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-semibold text-emerald-400 transition-all">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                <span data-i18n="form_btn_sent_notify">Thông báo gửi thành công</span>
-                            </button>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
@@ -3323,7 +3317,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-08T10:10:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-08T10:15:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "auto";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -6862,14 +6856,20 @@ ${name}`;
 
         let clientInquiryStatusTimer = null;
 
-        function setClientInquiryFeedback(message, isSuccess = true) {
+        function setClientInquiryFeedback(message, isSuccess = true, showSentSuccessButton = false) {
             const statusBox = document.getElementById("clientEmailFeedback");
             if (!statusBox) return;
+            const actionBtnHtml = showSentSuccessButton
+                ? `<button type="button" id="btnEmailSentNotify" onclick="notifyEmailSentSuccess()" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white keep-white text-[11px] font-semibold shrink-0 hover:bg-emerald-400 transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>${escapeHtml(t("form_btn_sent_notify"))}</span>
+                </button>`
+                : "";
             statusBox.innerHTML = `<div class="flex items-center justify-between gap-3">
                 <span>${escapeHtml(message)}</span>
-                <button type="button" onclick="notifyEmailSentSuccess()" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[11px] font-semibold shrink-0 hover:bg-emerald-400 transition-colors">
-                    ${escapeHtml(t("form_btn_sent_notify"))}
-                </button>
+                ${actionBtnHtml}
             </div>`;
             statusBox.className = isSuccess
                 ? "mt-3 px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-medium text-emerald-400"
@@ -6886,9 +6886,9 @@ ${name}`;
             const senderName = (document.getElementById("clientNameInput")?.value || "").trim();
             const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             const msg = currentLang === "en"
-                ? `✓ Notification: Email${senderName ? " from " + senderName : ""} to ${recipient} marked as SENT (${nowTime}).`
-                : `✓ Thông báo: Email${senderName ? " từ " + senderName : ""} tới ${recipient} đã được xác nhận GỬI THÀNH CÔNG (${nowTime}).`;
-            setClientInquiryFeedback(msg, true);
+                ? `✓ Notification: Email${senderName ? " from " + senderName : ""} to ${recipient} sent successfully (${nowTime}).`
+                : `✓ Thông báo: Email${senderName ? " từ " + senderName : ""} tới ${recipient} đã được gửi thành công (${nowTime}).`;
+            setClientInquiryFeedback(msg, true, false);
             showToast(msg);
         }
 
@@ -6928,9 +6928,9 @@ ${body}`;
             triggerMailtoClient(recipient, subject, body);
 
             const feedbackMsg = currentLang === "en"
-                ? `Triggered mail client for ${recipient} (brief copied to clipboard). Click "Notify Sent Success" once sent.`
-                : `Đã kích hoạt gửi email tới ${recipient} (nội dung đã sao chép dự phòng). Bấm "Thông báo gửi thành công" khi hoàn tất.`;
-            setClientInquiryFeedback(feedbackMsg, true);
+                ? `Mail client triggered for ${recipient} (brief copied to clipboard).`
+                : `Đã kích hoạt gửi email tới ${recipient} (nội dung đã sao chép dự phòng).`;
+            setClientInquiryFeedback(feedbackMsg, true, true);
             showToast(feedbackMsg);
         }
 
@@ -6943,9 +6943,9 @@ ${body}`;
                 window.location.href = gmailUrl;
             }
             const feedbackMsg = currentLang === "en"
-                ? `Opened Gmail Web compose for ${recipient}. Click "Notify Sent Success" after sending.`
-                : `Đã mở Gmail Web soạn thư tới ${recipient}. Bấm "Thông báo gửi thành công" sau khi gửi.`;
-            setClientInquiryFeedback(feedbackMsg, true);
+                ? `Opened Gmail Web compose window for ${recipient}.`
+                : `Đã mở cửa sổ soạn thư Gmail Web tới ${recipient}.`;
+            setClientInquiryFeedback(feedbackMsg, true, false);
             showToast(feedbackMsg);
         }
 
@@ -6962,7 +6962,7 @@ ${body}`;
             temp.select();
             document.execCommand("copy");
             document.body.removeChild(temp);
-            setClientInquiryFeedback(t("toast_brief_copied"), true);
+            setClientInquiryFeedback(t("toast_brief_copied"), true, false);
             showToast(t("toast_brief_copied"));
         }
 

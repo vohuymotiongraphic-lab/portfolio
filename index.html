@@ -1569,7 +1569,7 @@
                             <button type="button" onclick="openInGmailWeb()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-dark-surface hover:bg-brand/15 border border-brand/40 text-xs font-semibold text-brand transition-all">
                                 <span data-i18n="form_btn_gmail">Soạn trên Gmail Web</span>
                             </button>
-                            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white keep-white text-xs sm:text-sm font-semibold shadow-lg shadow-brand/25 transition-all">
+                            <button type="submit" id="btnSendEmailNow" onclick="handleClientEmailSubmit(event)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white keep-white text-xs sm:text-sm font-semibold shadow-lg shadow-brand/25 transition-all">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
                                 </svg>
@@ -1578,6 +1578,7 @@
                         </div>
                     </div>
                 </form>
+                <div id="clientEmailFeedback" class="hidden"></div>
             </div>
 
             <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left" bis_skin_checked="1">
@@ -3314,7 +3315,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-08T09:43:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-08T10:05:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "auto";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -6847,30 +6848,87 @@ ${name}`;
             return { subject, body };
         }
 
+        let clientInquiryStatusTimer = null;
+
+        function setClientInquiryFeedback(message, isSuccess = true) {
+            const statusBox = document.getElementById("clientEmailFeedback");
+            if (!statusBox) return;
+            statusBox.textContent = message;
+            statusBox.className = isSuccess
+                ? "mt-3 px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-medium text-emerald-400"
+                : "mt-3 px-4 py-3 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-medium text-amber-400";
+            statusBox.classList.remove("hidden");
+            clearTimeout(clientInquiryStatusTimer);
+            clientInquiryStatusTimer = setTimeout(() => {
+                statusBox.classList.add("hidden");
+            }, 6500);
+        }
+
+        function triggerMailtoClient(recipient, subject, body) {
+            const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const link = document.createElement("a");
+            link.href = mailtoUrl;
+            link.rel = "noopener noreferrer";
+            link.style.display = "none";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
         function handleClientEmailSubmit(e) {
-            e.preventDefault();
+            if (e && typeof e.preventDefault === "function") e.preventDefault();
+            const formEl = document.getElementById("clientEmailForm");
+            if (formEl && typeof formEl.reportValidity === "function" && !formEl.reportValidity()) {
+                return;
+            }
             const { subject, body } = buildClientEmailPayload();
-            window.location.href = `mailto:${profileData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const recipient = (profileData && profileData.email) ? profileData.email.trim() : "vohuy.motiongraphic@gmail.com";
+            const fullText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+
+            try {
+                const temp = document.createElement("textarea");
+                temp.value = fullText;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+            } catch (copyErr) {}
+
+            triggerMailtoClient(recipient, subject, body);
+
+            const feedbackMsg = currentLang === "en"
+                ? `Opening your mail app for ${recipient}. Brief also copied to clipboard in case no desktop mail app is set.`
+                : `Đang mở ứng dụng email tới ${recipient}. Nội dung cũng đã được sao chép sẵn để bạn dán nhanh nếu trình duyệt chặn mailto.`;
+            setClientInquiryFeedback(feedbackMsg, true);
+            showToast(feedbackMsg);
         }
 
         function openInGmailWeb() {
             const { subject, body } = buildClientEmailPayload();
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profileData.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            window.open(gmailUrl, "_blank", "noopener,noreferrer");
+            const recipient = (profileData && profileData.email) ? profileData.email.trim() : "vohuy.motiongraphic@gmail.com";
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const win = window.open(gmailUrl, "_blank", "noopener,noreferrer");
+            if (!win) {
+                window.location.href = gmailUrl;
+            }
+            const feedbackMsg = currentLang === "en"
+                ? `Opened Gmail compose window for ${recipient}.`
+                : `Đã mở cửa sổ soạn thư Gmail Web tới ${recipient}.`;
+            setClientInquiryFeedback(feedbackMsg, true);
+            showToast(feedbackMsg);
         }
 
         function copyClientBriefText() {
             const { subject, body } = buildClientEmailPayload();
-            const fullText = `To: ${profileData.email}
-Subject: ${subject}
-
-${body}`;
+            const recipient = (profileData && profileData.email) ? profileData.email.trim() : "vohuy.motiongraphic@gmail.com";
+            const fullText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
             const temp = document.createElement("textarea");
             temp.value = fullText;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand("copy");
             document.body.removeChild(temp);
+            setClientInquiryFeedback(t("toast_brief_copied"), true);
             showToast(t("toast_brief_copied"));
         }
 

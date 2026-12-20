@@ -214,12 +214,12 @@
         .video-box {
             position: relative;
             width: 100%;
-            height: 0;
-            padding-top: 56.25%;
+            aspect-ratio: 16 / 9;
             background-color: #09090C;
             overflow: hidden;
         }
         .video-box > iframe,
+        .video-box > video,
         .video-box > .cover-layer {
             position: absolute;
             top: 0;
@@ -228,9 +228,27 @@
             height: 100%;
             border: 0;
         }
-        .video-box > iframe {
+        .video-box > iframe,
+        .video-box > video {
             z-index: 5;
-            background-color: #09090C;
+            background-color: #000000;
+        }
+        .video-box > video {
+            display: block;
+            object-fit: contain;
+        }
+        /* Lightbox: keep the whole player inside the viewport so the top
+           of the picture is never clipped by a black band. */
+        #lightboxModal {
+            overflow-y: auto;
+        }
+        #lightboxPlayerContainer {
+            width: min(100%, calc((100dvh - 9.5rem) * 16 / 9));
+            margin-inline: auto;
+        }
+        #lightboxPlayerContainer.is-vertical {
+            width: min(100%, calc((100dvh - 9.5rem) * 9 / 16));
+            aspect-ratio: 9 / 16;
         }
         .video-cover-thumb {
             position: absolute;
@@ -243,19 +261,17 @@
         }
         .inline-player-bar {
             position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0.5rem;
+            right: 0.5rem;
             z-index: 20;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 0.4rem;
-            padding: 0.45rem 0.6rem;
-            background: linear-gradient(to top, rgba(9, 9, 12, 0.94), rgba(9, 9, 12, 0.72) 72%, rgba(9, 9, 12, 0));
-            backdrop-filter: blur(6px);
-            opacity: 1;
+            opacity: 0.92;
             transition: opacity 0.25s ease;
+        }
+        .inline-player-bar:hover {
+            opacity: 1;
         }
         .inline-player-btn {
             display: inline-flex;
@@ -6415,7 +6431,6 @@ function classifyDriveVideo(fileName, folderPath) {
                 const isNew = isRecentVideo(v);
                 const dateLabel = formatVideoDateLabel(v);
                 const thumbUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(v.driveId)}&sz=w1280`;
-                const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/preview?autoplay=1`;
                 const driveViewUrl = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/view`;
 
                 const topBadges = [];
@@ -6440,7 +6455,7 @@ function classifyDriveVideo(fileName, folderPath) {
 
                 const playingControlsMarkup = isPlaying ? `<div class="inline-player-bar">
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="event.stopPropagation(); toggleInlinePlayback('${escapeHtml(v.id)}')"
+                        <button type="button" id="toggle-btn-${escapeHtml(v.id)}" onclick="event.stopPropagation(); toggleInlinePlayback('${escapeHtml(v.id)}')"
                             class="inline-player-btn is-active">
                             ${isPaused
                                 ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
@@ -6462,7 +6477,7 @@ function classifyDriveVideo(fileName, folderPath) {
                 </div>` : "";
 
                 const mediaHtml = isPlaying
-                    ? `<iframe id="iframe-${escapeHtml(v.id)}" src="${previewUrl}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>${playingControlsMarkup}`
+                    ? `${nativeVideoHtml("video-" + v.id, v.driveId, !isPaused)}${playingControlsMarkup}`
                     : coverMarkup;
 
                 return `<article class="project-card ${isPlaying ? "is-playing" : ""} rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
@@ -6536,15 +6551,48 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            7. TRÌNH PHÁT GOOGLE DRIVE TRỰC TIẾP & LIGHTBOX CINEMA MODE
            ========================================================================== */
+        /* Native HTML5 player streaming straight from Google Drive.
+           The Drive /preview iframe shows a black screen while it buffers
+           (autoplay is unreliable there) and its own black toolbar band
+           covers the top of the picture, so it is only kept as a fallback
+           for files the browser cannot decode. confirm=t skips Drive's
+           virus-scan warning page on large files so range streaming works. */
+        function driveStreamUrl(driveId) {
+            return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=view&authuser=0&confirm=t`;
+        }
+        function drivePreviewUrl(driveId) {
+            return `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview?autoplay=1`;
+        }
+        function nativeVideoHtml(elementId, driveId, autoplay = true) {
+            const poster = `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w1280`;
+            return `<video id="${elementId}" src="${driveStreamUrl(driveId)}" poster="${poster}"
+                data-drive-id="${escapeHtml(driveId)}" controls ${autoplay ? "autoplay" : ""}
+                playsinline preload="auto" onerror="handleNativeVideoError(this)"></video>`;
+        }
+        function handleNativeVideoError(videoEl) {
+            if (!videoEl || videoEl.dataset.fallbackApplied) return;
+            videoEl.dataset.fallbackApplied = "1";
+            const driveId = videoEl.dataset.driveId || "";
+            if (!driveId) return;
+            const iframe = document.createElement("iframe");
+            iframe.src = drivePreviewUrl(driveId);
+            iframe.allow = "autoplay; fullscreen; encrypted-media";
+            iframe.allowFullscreen = true;
+            iframe.title = "Video player";
+            videoEl.replaceWith(iframe);
+        }
+        function tryPlayVideo(videoEl) {
+            if (!videoEl || typeof videoEl.play !== "function") return;
+            const p = videoEl.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+
         function renderShowreelPlayerHtml(paused = false) {
-            const id = encodeURIComponent(profileData.showreelId || DEFAULT_PROFILE.showreelId);
-            const iframeSrc = paused
-                ? `https://drive.google.com/file/d/${id}/preview`
-                : `https://drive.google.com/file/d/${id}/preview?autoplay=1`;
-            return `<iframe id="showreelIframe" src="${iframeSrc}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+            const id = profileData.showreelId || DEFAULT_PROFILE.showreelId;
+            return `${nativeVideoHtml("showreelVideo", id, !paused)}
                 <div class="inline-player-bar">
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="event.stopPropagation(); toggleShowreelPlayback()"
+                        <button type="button" id="showreelToggleBtn" onclick="event.stopPropagation(); toggleShowreelPlayback()"
                             class="inline-player-btn is-active">
                             ${paused
                                 ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
@@ -6576,12 +6624,7 @@ function classifyDriveVideo(fileName, folderPath) {
             isShowreelPaused = false;
             const box = document.getElementById("showreelBox");
             box.innerHTML = renderShowreelPlayerHtml(false);
-            setTimeout(() => {
-                const iframe = document.getElementById("showreelIframe");
-                if (iframe && typeof iframe.focus === "function") {
-                    try { iframe.focus({ preventScroll: true }); } catch (e) {}
-                }
-            }, 80);
+            tryPlayVideo(document.getElementById("showreelVideo"));
         }
 
         function toggleShowreelPlayback() {
@@ -6590,9 +6633,15 @@ function classifyDriveVideo(fileName, folderPath) {
                 return;
             }
             isShowreelPaused = !isShowreelPaused;
-            const box = document.getElementById("showreelBox");
-            if (box) {
-                box.innerHTML = renderShowreelPlayerHtml(isShowreelPaused);
+            const videoEl = document.getElementById("showreelVideo");
+            if (videoEl) {
+                if (isShowreelPaused) videoEl.pause(); else tryPlayVideo(videoEl);
+            }
+            const btn = document.getElementById("showreelToggleBtn");
+            if (btn) {
+                btn.innerHTML = isShowreelPaused
+                    ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
+                    : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`;
             }
         }
 
@@ -6628,12 +6677,7 @@ function classifyDriveVideo(fileName, folderPath) {
                 isInlineVideoPaused = false;
             }
             renderProjects();
-            setTimeout(() => {
-                const iframe = document.getElementById("iframe-" + projectId);
-                if (iframe && typeof iframe.focus === "function") {
-                    try { iframe.focus({ preventScroll: true }); } catch (e) {}
-                }
-            }, 80);
+            tryPlayVideo(document.getElementById("video-" + projectId));
         }
 
         function toggleInlinePlayback(projectId) {
@@ -6644,13 +6688,16 @@ function classifyDriveVideo(fileName, folderPath) {
                 return;
             }
             isInlineVideoPaused = !isInlineVideoPaused;
-            const v = videosData.find(item => item.id === projectId);
-            const iframeEl = document.getElementById("iframe-" + projectId);
-            if (v && iframeEl) {
-                const base = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/preview`;
-                iframeEl.src = isInlineVideoPaused ? base : `${base}?autoplay=1`;
+            const videoEl = document.getElementById("video-" + projectId);
+            if (videoEl) {
+                if (isInlineVideoPaused) videoEl.pause(); else tryPlayVideo(videoEl);
             }
-            renderProjects();
+            const btn = document.getElementById("toggle-btn-" + projectId);
+            if (btn) {
+                btn.innerHTML = isInlineVideoPaused
+                    ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
+                    : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`;
+            }
         }
 
         function collapseInlineProject() {
@@ -6684,18 +6731,53 @@ function classifyDriveVideo(fileName, folderPath) {
             document.getElementById("lightboxTitle").textContent = title;
             document.getElementById("lightboxCategory").textContent = categoryLabel;
             document.getElementById("lightboxDriveExternal").href = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`;
-            document.getElementById("lightboxPlayerContainer").innerHTML =
-                `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            const container = document.getElementById("lightboxPlayerContainer");
+            container.classList.remove("is-vertical");
+            container.style.aspectRatio = "";
+            container.innerHTML = nativeVideoHtml("lightboxVideo", driveId, true);
+            const videoEl = document.getElementById("lightboxVideo");
+            if (videoEl) {
+                /* Adapt the frame to the real picture (16:9 or 9:16) so the
+                   video is shown in full, never cropped or covered. */
+                videoEl.addEventListener("loadedmetadata", () => {
+                    if (videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+                        container.style.aspectRatio = `${videoEl.videoWidth} / ${videoEl.videoHeight}`;
+                        container.style.width =
+                            `min(100%, calc((100dvh - 9.5rem) * ${videoEl.videoWidth} / ${videoEl.videoHeight}))`;
+                        container.classList.toggle("is-vertical", videoEl.videoHeight > videoEl.videoWidth);
+                    }
+                }, { once: true });
+                tryPlayVideo(videoEl);
+            }
             modal.classList.remove("hidden");
             modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
         }
 
         function closeLightbox() {
             const modal = document.getElementById("lightboxModal");
-            document.getElementById("lightboxPlayerContainer").innerHTML = "";
+            const container = document.getElementById("lightboxPlayerContainer");
+            const videoEl = document.getElementById("lightboxVideo");
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.removeAttribute("src");
+                videoEl.load();
+            }
+            container.innerHTML = "";
+            container.classList.remove("is-vertical");
+            container.style.aspectRatio = "";
+            container.style.width = "";
             modal.classList.add("hidden");
             modal.classList.remove("flex");
+            document.body.style.overflow = "";
         }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                const modal = document.getElementById("lightboxModal");
+                if (modal && !modal.classList.contains("hidden")) closeLightbox();
+            }
+        });
 
         /* ==========================================================================
            8. QUẢN LÝ KHO VIDEO, AVATAR, ĐỒNG BỘ GOOGLE DRIVE & XUẤT FILE HTML

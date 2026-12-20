@@ -236,6 +236,21 @@
         .video-box > video {
             display: block;
             object-fit: contain;
+            background-color: #000000;
+        }
+        .cover-layer, .inline-player-btn {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @media (hover: none) {
+            .cover-layer .group-hover\:scale-110,
+            .group:hover .group-hover\:scale-110 { transform: none !important; }
+        }
+        .video-retry-overlay {
+            position: absolute; inset: 0; z-index: 15;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+            background-size: cover; background-position: center;
+            color: #fff; cursor: pointer; touch-action: manipulation;
         }
         /* Lightbox: keep the whole player inside the viewport so the top
            of the picture is never clipped by a black band. */
@@ -244,6 +259,7 @@
         }
         #lightboxPlayerContainer {
             width: min(100%, calc((100dvh - 9.5rem) * 16 / 9));
+            max-height: calc(100dvh - 9.5rem);
             margin-inline: auto;
         }
         #lightboxPlayerContainer.is-vertical {
@@ -4115,7 +4131,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-20T04:35:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-20T05:00:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "light";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -4142,7 +4158,7 @@ function classifyDriveVideo(fileName, folderPath) {
     "lastDriveCount": 80,
     "lastAddedCount": 0,
     "lastRemovedCount": 0,
-    "autoSyncEnabled": true,
+    "autoSyncEnabled": false,
     "mirrorDeleteMissing": false,
     "excludedDriveIds": [
         "1i4QH-OB1QxDCXSuc3Dm0HDxEunDfm-iX",
@@ -6453,28 +6469,7 @@ function classifyDriveVideo(fileName, folderPath) {
                     </div>
                 </div>`;
 
-                const playingControlsMarkup = isPlaying ? `<div class="inline-player-bar">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" id="toggle-btn-${escapeHtml(v.id)}" onclick="event.stopPropagation(); toggleInlinePlayback('${escapeHtml(v.id)}')"
-                            class="inline-player-btn is-active">
-                            ${isPaused
-                                ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
-                                : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`}
-                        </button>
-                        <button type="button" onclick="event.stopPropagation(); collapseInlineProject()"
-                            class="inline-player-btn">
-                            <span>${escapeHtml(t("btn_collapse_video"))}</span>
-                        </button>
-                    </div>
-                    <button type="button" onclick="event.stopPropagation(); openProjectLightbox('${escapeHtml(v.id)}')"
-                        title="${escapeHtml(t("btn_enlarge"))}"
-                        class="inline-player-btn">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
-                        </svg>
-                        <span>${escapeHtml(t("btn_enlarge"))}</span>
-                    </button>
-                </div>` : "";
+                const playingControlsMarkup = isPlaying ? inlineControlsHtml(v.id, isPaused) : "";
 
                 const mediaHtml = isPlaying
                     ? `${nativeVideoHtml("video-" + v.id, v.driveId, !isPaused)}${playingControlsMarkup}`
@@ -6566,25 +6561,49 @@ function classifyDriveVideo(fileName, folderPath) {
         function nativeVideoHtml(elementId, driveId, autoplay = true) {
             const poster = `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w1280`;
             return `<video id="${elementId}" src="${driveStreamUrl(driveId)}" poster="${poster}"
-                data-drive-id="${escapeHtml(driveId)}" controls ${autoplay ? "autoplay" : ""}
-                playsinline preload="auto" onerror="handleNativeVideoError(this)"></video>`;
+                data-drive-id="${escapeHtml(driveId)}" controls
+                playsinline webkit-playsinline preload="metadata" onerror="handleNativeVideoError(this)"></video>`;
         }
         function handleNativeVideoError(videoEl) {
-            if (!videoEl || videoEl.dataset.fallbackApplied) return;
-            videoEl.dataset.fallbackApplied = "1";
+            if (!videoEl) return;
             const driveId = videoEl.dataset.driveId || "";
             if (!driveId) return;
-            const iframe = document.createElement("iframe");
-            iframe.src = drivePreviewUrl(driveId);
-            iframe.allow = "autoplay; fullscreen; encrypted-media";
-            iframe.allowFullscreen = true;
-            iframe.title = "Video player";
-            videoEl.replaceWith(iframe);
+            if (!videoEl.dataset.retryApplied) {
+                videoEl.dataset.retryApplied = "1";
+                videoEl.src = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}&confirm=t`;
+                videoEl.load();
+                tryPlayVideo(videoEl);
+                return;
+            }
+            if (videoEl.dataset.fallbackApplied) return;
+            videoEl.dataset.fallbackApplied = "1";
+            const poster = `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w1280`;
+            const overlay = document.createElement("div");
+            overlay.className = "video-retry-overlay";
+            overlay.style.backgroundImage = `linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("${poster}")`;
+            overlay.innerHTML = `<span style="width:3.5rem;height:3.5rem;border-radius:9999px;background:#EB6413;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg></span><span style="font-size:13px;font-weight:600">Chạm để phát lại</span>`;
+            overlay.onclick = (e) => {
+                e.stopPropagation();
+                overlay.remove();
+                delete videoEl.dataset.retryApplied;
+                delete videoEl.dataset.fallbackApplied;
+                videoEl.src = driveStreamUrl(driveId);
+                videoEl.load();
+                tryPlayVideo(videoEl);
+            };
+            videoEl.parentElement.appendChild(overlay);
         }
         function tryPlayVideo(videoEl) {
             if (!videoEl || typeof videoEl.play !== "function") return;
             const p = videoEl.play();
-            if (p && typeof p.catch === "function") p.catch(() => {});
+            if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                    videoEl.addEventListener("canplay", () => {
+                        const p2 = videoEl.play();
+                        if (p2 && typeof p2.catch === "function") p2.catch(() => {});
+                    }, { once: true });
+                });
+            }
         }
 
         function renderShowreelPlayerHtml(paused = false) {
@@ -6665,6 +6684,32 @@ function classifyDriveVideo(fileName, folderPath) {
             </div>`;
         }
 
+        function inlineControlsHtml(projectId, isPaused) {
+            const id = escapeHtml(projectId);
+            return `<div class="inline-player-bar">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="toggle-btn-${id}" onclick="event.stopPropagation(); toggleInlinePlayback('${id}')"
+                            class="inline-player-btn is-active">
+                            ${isPaused
+                                ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
+                                : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`}
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); collapseInlineProject()"
+                            class="inline-player-btn">
+                            <span>${escapeHtml(t("btn_collapse_video"))}</span>
+                        </button>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); openProjectLightbox('${id}')"
+                        title="${escapeHtml(t("btn_enlarge"))}"
+                        class="inline-player-btn">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                        <span>${escapeHtml(t("btn_enlarge"))}</span>
+                    </button>
+                </div>`;
+        }
+
         function playProjectInline(projectId) {
             if (isShowreelPlaying) {
                 resetShowreelCover();
@@ -6672,11 +6717,26 @@ function classifyDriveVideo(fileName, folderPath) {
             if (activeInlineProjectId === projectId) {
                 activeInlineProjectId = null;
                 isInlineVideoPaused = false;
-            } else {
-                activeInlineProjectId = projectId;
-                isInlineVideoPaused = false;
+                renderProjects();
+                return;
             }
-            renderProjects();
+            const v = videosData.find(item => item.id === projectId);
+            if (!v) return;
+            const hadOtherPlaying = activeInlineProjectId !== null;
+            activeInlineProjectId = projectId;
+            isInlineVideoPaused = false;
+            /* Swap only this card's player in place: re-rendering the whole
+               grid on tap loses the iOS user-gesture context and shifts the
+               card, so the first tap appeared to do nothing. */
+            const cover = document.getElementById("cover-" + projectId);
+            const box = cover ? cover.parentElement : null;
+            if (hadOtherPlaying || !box) {
+                renderProjects();
+            } else {
+                box.innerHTML = nativeVideoHtml("video-" + projectId, v.driveId, true) + inlineControlsHtml(projectId, false);
+                const card = box.closest(".project-card");
+                if (card) card.classList.add("is-playing");
+            }
             tryPlayVideo(document.getElementById("video-" + projectId));
         }
 
@@ -6734,6 +6794,10 @@ function classifyDriveVideo(fileName, folderPath) {
             const container = document.getElementById("lightboxPlayerContainer");
             container.classList.remove("is-vertical");
             container.style.aspectRatio = "";
+            container.style.width = "";
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
             container.innerHTML = nativeVideoHtml("lightboxVideo", driveId, true);
             const videoEl = document.getElementById("lightboxVideo");
             if (videoEl) {
@@ -6749,9 +6813,6 @@ function classifyDriveVideo(fileName, folderPath) {
                 }, { once: true });
                 tryPlayVideo(videoEl);
             }
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            document.body.style.overflow = "hidden";
         }
 
         function closeLightbox() {

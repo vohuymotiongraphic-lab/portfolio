@@ -271,20 +271,26 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             background-color: #09090C;
             pointer-events: none;
         }
         .inline-player-bar {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-            z-index: 20;
+            position: static;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 0.4rem;
-            opacity: 0.92;
-            transition: opacity 0.25s ease;
+            padding: 0.5rem 0.75rem;
+            background: rgba(24, 24, 29, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .video-box > iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background-color: #000000;
         }
         .inline-player-bar:hover {
             opacity: 1;
@@ -538,7 +544,7 @@ quản lý">
                         </div>
 
                         <div id="showreelBox" class="video-box"><div id="showreelCover" onclick="playShowreelInline()" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-6 text-center z-10">
-                <img src="https://drive.google.com/thumbnail?id=1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD&amp;sz=w1280" alt="Showreel" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                <img src="https://lh3.googleusercontent.com/d/1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD=w1280" alt="Showreel" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                 <div class="relative z-10 flex flex-col items-center">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand/95 group-hover:bg-brand group-hover:scale-110 flex items-center justify-center shadow-2xl shadow-brand/50 transition-all duration-300 ring-8 ring-brand/20">
@@ -599,7 +605,7 @@ quản lý">
             <!-- Projects Grid -->
             <div id="projectsGrid" class="projects-grid"><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-kcn-loc-giang" onclick="playProjectInline('re-kcn-loc-giang')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD&amp;sz=w1280" alt="TVC Giới Thiệu KCN Lộc Giang (Main Final)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD=w1280" alt="TVC Giới Thiệu KCN Lộc Giang (Main Final)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">★ TIÊU BIỂU</span><span class="px-2 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">MỚI</span></div>
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">07/12/2026</span>
@@ -639,7 +645,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-metropole-fix" onclick="playProjectInline('re-metropole-fix')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1G2bSgntoQDMXFYoMXO-EypSDhHNsWfMZ&amp;sz=w1280" alt="The Metropole Thủ Thiêm — Luxury Residence Tour (Master Fix)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1G2bSgntoQDMXFYoMXO-EypSDhHNsWfMZ=w1280" alt="The Metropole Thủ Thiêm — Luxury Residence Tour (Master Fix)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">★ TIÊU BIỂU</span><span class="px-2 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">MỚI</span></div>
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">07/12/2026</span>
@@ -679,7 +685,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-01-en" onclick="playProjectInline('re-01-en')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD&amp;sz=w1280" alt="The Metropole Thủ Thiêm (English Version)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD=w1280" alt="The Metropole Thủ Thiêm (English Version)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">★ TIÊU BIỂU</span><span class="px-2 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">MỚI</span></div>
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">07/12/2026</span>
@@ -719,7 +725,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-04" onclick="playProjectInline('re-04')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1LS7w3UzQyZTdwvy40CJ929TfvHAikCSX&amp;sz=w1280" alt="Cập Nhật Tin Tức Hạ Tầng Đà Nẵng (Op2 v3.1)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1LS7w3UzQyZTdwvy40CJ929TfvHAikCSX=w1280" alt="Cập Nhật Tin Tức Hạ Tầng Đà Nẵng (Op2 v3.1)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">★ TIÊU BIỂU</span><span class="px-2 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">MỚI</span></div>
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">06/12/2026</span>
@@ -759,7 +765,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-05-ntt" onclick="playProjectInline('re-05-ntt')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1gciASdrg3jb9xnUdgyzOYM7-V1sRctKV&amp;sz=w1280" alt="Danang Corridor — Quy Hoạch Trục Đại Lộ Nguyễn Tất Thành" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1gciASdrg3jb9xnUdgyzOYM7-V1sRctKV=w1280" alt="Danang Corridor — Quy Hoạch Trục Đại Lộ Nguyễn Tất Thành" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">★ TIÊU BIỂU</span><span class="px-2 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">MỚI</span></div>
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">06/12/2026</span>
@@ -799,7 +805,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-02" onclick="playProjectInline('re-02')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1x1L06rTmVblc-G98OXQLuO5SO35v15yF&amp;sz=w1280" alt="TVC Tổng Thể Dự Án Peninsula Private Đà Nẵng" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1x1L06rTmVblc-G98OXQLuO5SO35v15yF=w1280" alt="TVC Tổng Thể Dự Án Peninsula Private Đà Nẵng" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">★ TIÊU BIỂU</span><span class="px-2 py-1 rounded-lg bg-emerald-500 text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">MỚI</span></div>
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">04/12/2026</span>
@@ -839,7 +845,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-03" onclick="playProjectInline('re-03')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1HJvNnP2NUEL6u7Yf4r4_5khAXO1YOBqm&amp;sz=w1280" alt="Peninsula Private — 3D Orbit Visualization (Blender &amp; RAEA)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1HJvNnP2NUEL6u7Yf4r4_5khAXO1YOBqm=w1280" alt="Peninsula Private — 3D Orbit Visualization (Blender &amp; RAEA)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-brand text-white keep-white text-[10px] font-mono font-bold tracking-wider shadow-md">★ TIÊU BIỂU</span></div>
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">28/11/2026</span>
@@ -879,7 +885,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-woodboro-ca" onclick="playProjectInline('re-woodboro-ca')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1ULdVVlVXGRo86S6FbGAGYd8VIuSHaUzr&amp;sz=w1280" alt="Woodboro HB CA 92649 — California Property Showcase" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1ULdVVlVXGRo86S6FbGAGYd8VIuSHaUzr=w1280" alt="Woodboro HB CA 92649 — California Property Showcase" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">22/11/2026</span>
@@ -919,7 +925,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-05" onclick="playProjectInline('re-05')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1G_Au2kK-2N6KWWK-z3Zpd-0mrDKUsEkV&amp;sz=w1280" alt="Bản Đồ Vệ Tinh 3D GEOlayers 3 — Kết Nối Hạ Tầng" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1G_Au2kK-2N6KWWK-z3Zpd-0mrDKUsEkV=w1280" alt="Bản Đồ Vệ Tinh 3D GEOlayers 3 — Kết Nối Hạ Tầng" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">12/11/2026</span>
@@ -959,7 +965,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-06" onclick="playProjectInline('re-06')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1tf43ooBIGoBuPS5brEPUz7p-fOoheClI&amp;sz=w1280" alt="Grand Marina Đà Nẵng — Master Edit" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1tf43ooBIGoBuPS5brEPUz7p-fOoheClI=w1280" alt="Grand Marina Đà Nẵng — Master Edit" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">08/11/2026</span>
@@ -999,7 +1005,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-07" onclick="playProjectInline('re-07')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1LID3zqy3FK0nU8Nm_vgLrwGysch4IcBG&amp;sz=w1280" alt="Quy Hoạch KĐT Thương Mại Tự Do FTZ &amp; Cảng Liên Chiểu" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1LID3zqy3FK0nU8Nm_vgLrwGysch4IcBG=w1280" alt="Quy Hoạch KĐT Thương Mại Tự Do FTZ &amp; Cảng Liên Chiểu" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">02/11/2026</span>
@@ -1039,7 +1045,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-08" onclick="playProjectInline('re-08')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1gxmM_kgPUT7uv49Z9G23yuD-vXEvw8xl&amp;sz=w1280" alt="Đột Phá Hạ Tầng Đà Nẵng Q3 — 5 Chuyển Động Chiến Lược" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1gxmM_kgPUT7uv49Z9G23yuD-vXEvw8xl=w1280" alt="Đột Phá Hạ Tầng Đà Nẵng Q3 — 5 Chuyển Động Chiến Lược" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">27/10/2026</span>
@@ -1079,7 +1085,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-09" onclick="playProjectInline('re-09')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1D4RUsjLVZyh8p4k69VEMIq3akqy0N9qF&amp;sz=w1280" alt="Quy Hoạch Bờ Đông Sông Hàn &amp; Bến Du Thuyền Đà Nẵng" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1D4RUsjLVZyh8p4k69VEMIq3akqy0N9qF=w1280" alt="Quy Hoạch Bờ Đông Sông Hàn &amp; Bến Du Thuyền Đà Nẵng" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">21/10/2026</span>
@@ -1119,7 +1125,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-10" onclick="playProjectInline('re-10')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=134P5ROArU33KWYVGO4aoeMn9vP0WhWxE&amp;sz=w1280" alt="Phân Tích Chuyên Sâu Vị Trí Peninsula Private" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/134P5ROArU33KWYVGO4aoeMn9vP0WhWxE=w1280" alt="Phân Tích Chuyên Sâu Vị Trí Peninsula Private" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">15/10/2026</span>
@@ -1159,7 +1165,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-co-lu" onclick="playProjectInline('re-co-lu')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1OkxZCCZQ2y-Nkv45XVJ36gRkaJhokRR7&amp;sz=w1280" alt="Phân Tích Vị Trí Peninsula Private — 3 Mặt Tiền Sông Hàn" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1OkxZCCZQ2y-Nkv45XVJ36gRkaJhokRR7=w1280" alt="Phân Tích Vị Trí Peninsula Private — 3 Mặt Tiền Sông Hàn" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">12/10/2026</span>
@@ -1199,7 +1205,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-11" onclick="playProjectInline('re-11')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1GTYtn2X_XFWkV-3u5jEEPe7uFs4-FQt8&amp;sz=w1280" alt="Mô Hình Căn Hộ Peninsula Private — 5 Dòng Sản Phẩm" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1GTYtn2X_XFWkV-3u5jEEPe7uFs4-FQt8=w1280" alt="Mô Hình Căn Hộ Peninsula Private — 5 Dòng Sản Phẩm" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">09/10/2026</span>
@@ -1239,7 +1245,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-12" onclick="playProjectInline('re-12')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1M_ew4FYSS9-U1hBboe7KYFOVQezeNXV4&amp;sz=w1280" alt="Teaser Peninsula Private — Tâm Điểm Đà Nẵng Downtown" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1M_ew4FYSS9-U1hBboe7KYFOVQezeNXV4=w1280" alt="Teaser Peninsula Private — Tâm Điểm Đà Nẵng Downtown" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">03/10/2026</span>
@@ -1279,7 +1285,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-13" onclick="playProjectInline('re-13')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1QHwRwyq9bPxKtlHhZnGIY3O673wVbBEp&amp;sz=w1280" alt="Báo Cáo Tư Vấn CBRE Regal Complex" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1QHwRwyq9bPxKtlHhZnGIY3O673wVbBEp=w1280" alt="Báo Cáo Tư Vấn CBRE Regal Complex" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">26/09/2026</span>
@@ -1319,7 +1325,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-14" onclick="playProjectInline('re-14')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1qUNT4IYLBssgzLW9Ikv7GbawtEUAGlhw&amp;sz=w1280" alt="Halla Jade Residence — Shophouse Trung Tâm Hải Châu" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1qUNT4IYLBssgzLW9Ikv7GbawtEUAGlhw=w1280" alt="Halla Jade Residence — Shophouse Trung Tâm Hải Châu" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">19/09/2026</span>
@@ -1359,7 +1365,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-15" onclick="playProjectInline('re-15')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1hWgsmZwYdO-RKVAHg_BESRadsddKB599&amp;sz=w1280" alt="Thi Tuyển Kiến Trúc Cầu Mới Qua Sông Hàn" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1hWgsmZwYdO-RKVAHg_BESRadsddKB599=w1280" alt="Thi Tuyển Kiến Trúc Cầu Mới Qua Sông Hàn" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">13/09/2026</span>
@@ -1399,7 +1405,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-16" onclick="playProjectInline('re-16')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1wnkFHqKTtEY8lJxJbPbbbVkWg9gApNVT&amp;sz=w1280" alt="Kinh Tế &amp; Du Lịch Huế 9 Tháng — Motion Infographic" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1wnkFHqKTtEY8lJxJbPbbbVkWg9gApNVT=w1280" alt="Kinh Tế &amp; Du Lịch Huế 9 Tháng — Motion Infographic" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">07/09/2026</span>
@@ -1439,7 +1445,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-17" onclick="playProjectInline('re-17')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=132qDtH7aLDKgqn7tlSNvAMqprfx6UM7P&amp;sz=w1280" alt="Diễn Họa 3D Quy Hoạch Đường Ven Biển (9:16)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/132qDtH7aLDKgqn7tlSNvAMqprfx6UM7P=w1280" alt="Diễn Họa 3D Quy Hoạch Đường Ven Biển (9:16)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">31/08/2026</span>
@@ -1479,7 +1485,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-18" onclick="playProjectInline('re-18')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1WvcbXMXErDFAQKBU5ki68IkdQB4vqCYJ&amp;sz=w1280" alt="Sơ Đồ Vị Trí Peninsula Đà Nẵng — GEOlayers 3" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1WvcbXMXErDFAQKBU5ki68IkdQB4vqCYJ=w1280" alt="Sơ Đồ Vị Trí Peninsula Đà Nẵng — GEOlayers 3" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">25/08/2026</span>
@@ -1519,7 +1525,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-19" onclick="playProjectInline('re-19')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1bSDKYUj2txtJtI06kBeDCGXBm6_wDMKK&amp;sz=w1280" alt="Horizontal Animate Map GEOlayers 3 (16:9)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1bSDKYUj2txtJtI06kBeDCGXBm6_wDMKK=w1280" alt="Horizontal Animate Map GEOlayers 3 (16:9)" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">19/08/2026</span>
@@ -1559,7 +1565,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-20" onclick="playProjectInline('re-20')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1b_ztF1Bjd-oLmDCKaLjG6lCJSgzTg93g&amp;sz=w1280" alt="Báo Cáo Tiến Độ Huế Heritage T10 — Construction Update" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1b_ztF1Bjd-oLmDCKaLjG6lCJSgzTg93g=w1280" alt="Báo Cáo Tiến Độ Huế Heritage T10 — Construction Update" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">12/08/2026</span>
@@ -1599,7 +1605,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-21" onclick="playProjectInline('re-21')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1SRBp01nHQ43ZbAT_VK6oM-t48z58Zc9_&amp;sz=w1280" alt="Mặt Bằng Điển Hình Căn Hộ — 3D Floorplan Motion" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1SRBp01nHQ43ZbAT_VK6oM-t48z58Zc9_=w1280" alt="Mặt Bằng Điển Hình Căn Hộ — 3D Floorplan Motion" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">05/08/2026</span>
@@ -1639,7 +1645,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-22" onclick="playProjectInline('re-22')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=13_kIcoPzBEflvn3Tu4YmwW64rz5uEMXZ&amp;sz=w1280" alt="So Sánh Giá BĐS — Market Valuation Infographic" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/13_kIcoPzBEflvn3Tu4YmwW64rz5uEMXZ=w1280" alt="So Sánh Giá BĐS — Market Valuation Infographic" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">28/07/2026</span>
@@ -1679,7 +1685,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-23" onclick="playProjectInline('re-23')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1xk7ClZP3rhHAiiKLRKA-NDDs-uY78Z6b&amp;sz=w1280" alt="Chính Sách Bán Hàng Solera Quy Nhơn" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1xk7ClZP3rhHAiiKLRKA-NDDs-uY78Z6b=w1280" alt="Chính Sách Bán Hàng Solera Quy Nhơn" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">21/07/2026</span>
@@ -1719,7 +1725,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-24" onclick="playProjectInline('re-24')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1o9YYDO0qTsmfLs7GDaC-Wc06pbkWZc-9&amp;sz=w1280" alt="Chính Sách Bán Hàng Vista — Financial Explainer" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1o9YYDO0qTsmfLs7GDaC-Wc06pbkWZc-9=w1280" alt="Chính Sách Bán Hàng Vista — Financial Explainer" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">14/07/2026</span>
@@ -1759,7 +1765,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-25" onclick="playProjectInline('re-25')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1qCZkcSERBuuaZsuXXSrqHMu67tGpeTB4&amp;sz=w1280" alt="Trải Nghiệm Mùa Mưa Di Sản Tại Huế Heritage" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1qCZkcSERBuuaZsuXXSrqHMu67tGpeTB4=w1280" alt="Trải Nghiệm Mùa Mưa Di Sản Tại Huế Heritage" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">06/07/2026</span>
@@ -1799,7 +1805,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-26" onclick="playProjectInline('re-26')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1-9Wb_PM7n8lsltEJY4FYLBHfR8peujt6&amp;sz=w1280" alt="Sky Villa Huế Heritage Lifestyle — Đặc Quyền Bàn Giao Thô" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1-9Wb_PM7n8lsltEJY4FYLBHfR8peujt6=w1280" alt="Sky Villa Huế Heritage Lifestyle — Đặc Quyền Bàn Giao Thô" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">27/06/2026</span>
@@ -1839,7 +1845,7 @@ quản lý">
                     </div>
                 </article><article class="project-card  rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
                     <div class="video-box"><div id="cover-re-phuc-gia-tan" onclick="playProjectInline('re-phuc-gia-tan')" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-4 text-center z-10">
-                    <img src="https://drive.google.com/thumbnail?id=1m0fgs3jg0GP4R8pnHCeO3lTQ0LTg9yXB&amp;sz=w1280" alt="Đất Nền Phúc Gia Tân — Tiềm Năng Đón Sóng Cao Tốc" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                    <img src="https://lh3.googleusercontent.com/d/1m0fgs3jg0GP4R8pnHCeO3lTQ0LTg9yXB=w1280" alt="Đất Nền Phúc Gia Tân — Tiềm Năng Đón Sóng Cao Tốc" loading="lazy" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     
                     <span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">22/05/2026</span>
@@ -4131,7 +4137,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-20T05:00:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-20T04:52:30.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "light";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -4318,23 +4324,6 @@ function classifyDriveVideo(fileName, folderPath) {
             "Premiere Pro",
             "After Effects",
             "Luxury Tour"
-        ]
-    },
-    {
-        "id": "re-01-en",
-        "featured": true,
-        "driveId": "1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD",
-        "category": "realestate",
-        "updatedAt": "2026-12-07T06:35:31.000Z",
-        "title": "The Metropole Thủ Thiêm (English Version)",
-        "title_en": "The Metropole Thu Thiem — Luxury Apartment Tour (EN)",
-        "desc": "Phiên bản tiếng Anh quốc tế giới thiệu bất động sản hạng sang The Metropole Thủ Thiêm với nhịp dựng điện ảnh và chỉnh màu chuyên sâu.",
-        "desc_en": "International English edition showcasing luxury residences at The Metropole Thu Thiem with cinematic pacing and refined color grading.",
-        "client": "KLK Develop",
-        "tags": [
-            "Premiere Pro",
-            "After Effects",
-            "English Master"
         ]
     },
     {
@@ -6446,7 +6435,7 @@ function classifyDriveVideo(fileName, folderPath) {
                 const displayCat = getLocalizedCategory(v.category);
                 const isNew = isRecentVideo(v);
                 const dateLabel = formatVideoDateLabel(v);
-                const thumbUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(v.driveId)}&sz=w1280`;
+                const thumbUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(v.driveId)}=w1280`;
                 const driveViewUrl = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/view`;
 
                 const topBadges = [];
@@ -6469,14 +6458,14 @@ function classifyDriveVideo(fileName, folderPath) {
                     </div>
                 </div>`;
 
-                const playingControlsMarkup = isPlaying ? inlineControlsHtml(v.id, isPaused) : "";
+                const playingControlsMarkup = isPlaying ? inlineControlsHtml(v.id) : "";
 
                 const mediaHtml = isPlaying
-                    ? `${nativeVideoHtml("video-" + v.id, v.driveId, !isPaused)}${playingControlsMarkup}`
+                    ? playerHtml("video-" + v.id, v.driveId, v.id)
                     : coverMarkup;
 
                 return `<article class="project-card ${isPlaying ? "is-playing" : ""} rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex flex-col">
-                    <div class="video-box">${mediaHtml}</div>
+                    <div class="video-box">${mediaHtml}</div>${playingControlsMarkup}
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-2">
@@ -6546,82 +6535,53 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            7. TRÌNH PHÁT GOOGLE DRIVE TRỰC TIẾP & LIGHTBOX CINEMA MODE
            ========================================================================== */
-        /* Native HTML5 player streaming straight from Google Drive.
-           The Drive /preview iframe shows a black screen while it buffers
-           (autoplay is unreliable there) and its own black toolbar band
-           covers the top of the picture, so it is only kept as a fallback
-           for files the browser cannot decode. confirm=t skips Drive's
-           virus-scan warning page on large files so range streaming works. */
-        function driveStreamUrl(driveId) {
-            return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=view&authuser=0&confirm=t`;
-        }
+        /* Reliable playback architecture (verified 2026-12-20):
+           - Videos with an unlisted YouTube version embed YouTube
+             (autoplay on tap, adaptive streaming, works in webviews).
+           - All other videos use the Google Drive /preview player as the
+             MAIN player: Drive serves a transcoded stream, so playback
+             does not depend on the original file's size/bitrate/codec
+             (direct usercontent streaming of 15 Mbps / up to 746 MB
+             originals stalled and error-looped on iPhone webviews even
+             though range requests return 206 video/mp4 server-side).
+           - No fake autoplay for Drive: the tap on the cover loads the
+             player and its own play button starts playback in one tap.
+           - Control buttons sit BELOW the frame, never over the picture. */
+        const YOUTUBE_BY_PROJECT = {
+            "re-04": "ui66vMY2icI",
+            "ai-02": "x5eX-IsVYEs",
+            "ai-05": "cO2U31q5ZWM",
+            "ai-06": "Hgc6RLCK9xI"
+        };
+        const YOUTUBE_VERTICAL = { "re-04": true, "ai-02": true };
         function drivePreviewUrl(driveId) {
-            return `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview?autoplay=1`;
+            return `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
         }
-        function nativeVideoHtml(elementId, driveId, autoplay = true) {
-            const poster = `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w1280`;
-            return `<video id="${elementId}" src="${driveStreamUrl(driveId)}" poster="${poster}"
-                data-drive-id="${escapeHtml(driveId)}" controls
-                playsinline webkit-playsinline preload="metadata" onerror="handleNativeVideoError(this)"></video>`;
-        }
-        function handleNativeVideoError(videoEl) {
-            if (!videoEl) return;
-            const driveId = videoEl.dataset.driveId || "";
-            if (!driveId) return;
-            if (!videoEl.dataset.retryApplied) {
-                videoEl.dataset.retryApplied = "1";
-                videoEl.src = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}&confirm=t`;
-                videoEl.load();
-                tryPlayVideo(videoEl);
-                return;
+        function playerHtml(elementId, driveId, projectId) {
+            const yt = projectId ? YOUTUBE_BY_PROJECT[projectId] : null;
+            if (yt) {
+                return `<iframe id="${elementId}" src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1"
+                    title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
             }
-            if (videoEl.dataset.fallbackApplied) return;
-            videoEl.dataset.fallbackApplied = "1";
-            const poster = `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w1280`;
-            const overlay = document.createElement("div");
-            overlay.className = "video-retry-overlay";
-            overlay.style.backgroundImage = `linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("${poster}")`;
-            overlay.innerHTML = `<span style="width:3.5rem;height:3.5rem;border-radius:9999px;background:#EB6413;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg></span><span style="font-size:13px;font-weight:600">Chạm để phát lại</span>`;
-            overlay.onclick = (e) => {
-                e.stopPropagation();
-                overlay.remove();
-                delete videoEl.dataset.retryApplied;
-                delete videoEl.dataset.fallbackApplied;
-                videoEl.src = driveStreamUrl(driveId);
-                videoEl.load();
-                tryPlayVideo(videoEl);
-            };
-            videoEl.parentElement.appendChild(overlay);
+            return `<iframe id="${elementId}" src="${drivePreviewUrl(driveId)}"
+                title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
         }
-        function tryPlayVideo(videoEl) {
-            if (!videoEl || typeof videoEl.play !== "function") return;
-            const p = videoEl.play();
-            if (p && typeof p.catch === "function") {
-                p.catch(() => {
-                    videoEl.addEventListener("canplay", () => {
-                        const p2 = videoEl.play();
-                        if (p2 && typeof p2.catch === "function") p2.catch(() => {});
-                    }, { once: true });
-                });
-            }
+        function setPlayerBar(box, barHtml) {
+            if (!box) return;
+            const old = box.parentElement ? box.parentElement.querySelector(":scope > .inline-player-bar") : null;
+            if (old) old.remove();
+            if (barHtml) box.insertAdjacentHTML("afterend", barHtml);
         }
+        function clearPlayerBar(box) { setPlayerBar(box, ""); }
 
-        function renderShowreelPlayerHtml(paused = false) {
-            const id = profileData.showreelId || DEFAULT_PROFILE.showreelId;
-            return `${nativeVideoHtml("showreelVideo", id, !paused)}
-                <div class="inline-player-bar">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" id="showreelToggleBtn" onclick="event.stopPropagation(); toggleShowreelPlayback()"
-                            class="inline-player-btn is-active">
-                            ${paused
-                                ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
-                                : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`}
-                        </button>
-                        <button type="button" onclick="event.stopPropagation(); resetShowreelCover()"
-                            class="inline-player-btn">
-                            <span>${escapeHtml(t("btn_collapse_video"))}</span>
-                        </button>
-                    </div>
+        function renderShowreelBarHtml() {
+            return `<div class="inline-player-bar">
+                    <button type="button" onclick="event.stopPropagation(); resetShowreelCover()"
+                        class="inline-player-btn">
+                        <span>${escapeHtml(t("btn_collapse_video"))}</span>
+                    </button>
                     <button type="button" onclick="event.stopPropagation(); openShowreelLightbox()"
                         class="inline-player-btn">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -6638,30 +6598,11 @@ function classifyDriveVideo(fileName, folderPath) {
                 isInlineVideoPaused = false;
                 renderProjects();
             }
-
             isShowreelPlaying = true;
             isShowreelPaused = false;
             const box = document.getElementById("showreelBox");
-            box.innerHTML = renderShowreelPlayerHtml(false);
-            tryPlayVideo(document.getElementById("showreelVideo"));
-        }
-
-        function toggleShowreelPlayback() {
-            if (!isShowreelPlaying) {
-                playShowreelInline();
-                return;
-            }
-            isShowreelPaused = !isShowreelPaused;
-            const videoEl = document.getElementById("showreelVideo");
-            if (videoEl) {
-                if (isShowreelPaused) videoEl.pause(); else tryPlayVideo(videoEl);
-            }
-            const btn = document.getElementById("showreelToggleBtn");
-            if (btn) {
-                btn.innerHTML = isShowreelPaused
-                    ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
-                    : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`;
-            }
+            box.innerHTML = playerHtml("showreelVideo", profileData.showreelId || DEFAULT_PROFILE.showreelId, null);
+            setPlayerBar(box, renderShowreelBarHtml());
         }
 
         function resetShowreelCover() {
@@ -6670,8 +6611,9 @@ function classifyDriveVideo(fileName, folderPath) {
             isShowreelPaused = false;
             const id = encodeURIComponent(profileData.showreelId || DEFAULT_PROFILE.showreelId);
             const box = document.getElementById("showreelBox");
+            clearPlayerBar(box);
             box.innerHTML = `<div id="showreelCover" onclick="playShowreelInline()" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-6 text-center z-10">
-                <img src="https://drive.google.com/thumbnail?id=${id}&sz=w1280" alt="Showreel" onerror="this.style.display='none'"
+                <img src="https://lh3.googleusercontent.com/d/${id}=w1280" alt="Showreel" onerror="this.style.display='none'"
                     class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                 <div class="relative z-10 flex flex-col items-center">
@@ -6684,21 +6626,13 @@ function classifyDriveVideo(fileName, folderPath) {
             </div>`;
         }
 
-        function inlineControlsHtml(projectId, isPaused) {
+        function inlineControlsHtml(projectId) {
             const id = escapeHtml(projectId);
             return `<div class="inline-player-bar">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" id="toggle-btn-${id}" onclick="event.stopPropagation(); toggleInlinePlayback('${id}')"
-                            class="inline-player-btn is-active">
-                            ${isPaused
-                                ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
-                                : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`}
-                        </button>
-                        <button type="button" onclick="event.stopPropagation(); collapseInlineProject()"
-                            class="inline-player-btn">
-                            <span>${escapeHtml(t("btn_collapse_video"))}</span>
-                        </button>
-                    </div>
+                    <button type="button" onclick="event.stopPropagation(); collapseInlineProject()"
+                        class="inline-player-btn is-active">
+                        <span>${escapeHtml(t("btn_collapse_video"))}</span>
+                    </button>
                     <button type="button" onclick="event.stopPropagation(); openProjectLightbox('${id}')"
                         title="${escapeHtml(t("btn_enlarge"))}"
                         class="inline-player-btn">
@@ -6733,30 +6667,16 @@ function classifyDriveVideo(fileName, folderPath) {
             if (hadOtherPlaying || !box) {
                 renderProjects();
             } else {
-                box.innerHTML = nativeVideoHtml("video-" + projectId, v.driveId, true) + inlineControlsHtml(projectId, false);
+                box.innerHTML = playerHtml("video-" + projectId, v.driveId, projectId);
+                setPlayerBar(box, inlineControlsHtml(projectId));
                 const card = box.closest(".project-card");
                 if (card) card.classList.add("is-playing");
             }
-            tryPlayVideo(document.getElementById("video-" + projectId));
         }
 
         function toggleInlinePlayback(projectId) {
             if (activeInlineProjectId !== projectId) {
-                activeInlineProjectId = projectId;
-                isInlineVideoPaused = false;
-                renderProjects();
-                return;
-            }
-            isInlineVideoPaused = !isInlineVideoPaused;
-            const videoEl = document.getElementById("video-" + projectId);
-            if (videoEl) {
-                if (isInlineVideoPaused) videoEl.pause(); else tryPlayVideo(videoEl);
-            }
-            const btn = document.getElementById("toggle-btn-" + projectId);
-            if (btn) {
-                btn.innerHTML = isInlineVideoPaused
-                    ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>${escapeHtml(t("btn_resume_video"))}</span>`
-                    : `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${escapeHtml(t("btn_pause_video"))}</span>`;
+                playProjectInline(projectId);
             }
         }
 
@@ -6783,10 +6703,10 @@ function classifyDriveVideo(fileName, folderPath) {
             if (isShowreelPlaying) resetShowreelCover();
             activeInlineProjectId = null;
             renderProjects();
-            openLightboxWithDriveId(v.driveId, getVideoTitle(v), getLocalizedCategory(v.category));
+            openLightboxWithDriveId(v.driveId, getVideoTitle(v), getLocalizedCategory(v.category), v.id);
         }
 
-        function openLightboxWithDriveId(driveId, title, categoryLabel) {
+        function openLightboxWithDriveId(driveId, title, categoryLabel, projectId) {
             const modal = document.getElementById("lightboxModal");
             document.getElementById("lightboxTitle").textContent = title;
             document.getElementById("lightboxCategory").textContent = categoryLabel;
@@ -6798,32 +6718,17 @@ function classifyDriveVideo(fileName, folderPath) {
             modal.classList.remove("hidden");
             modal.classList.add("flex");
             document.body.style.overflow = "hidden";
-            container.innerHTML = nativeVideoHtml("lightboxVideo", driveId, true);
-            const videoEl = document.getElementById("lightboxVideo");
-            if (videoEl) {
-                /* Adapt the frame to the real picture (16:9 or 9:16) so the
-                   video is shown in full, never cropped or covered. */
-                videoEl.addEventListener("loadedmetadata", () => {
-                    if (videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
-                        container.style.aspectRatio = `${videoEl.videoWidth} / ${videoEl.videoHeight}`;
-                        container.style.width =
-                            `min(100%, calc((100dvh - 9.5rem) * ${videoEl.videoWidth} / ${videoEl.videoHeight}))`;
-                        container.classList.toggle("is-vertical", videoEl.videoHeight > videoEl.videoWidth);
-                    }
-                }, { once: true });
-                tryPlayVideo(videoEl);
+            if (projectId && YOUTUBE_VERTICAL[projectId]) {
+                container.classList.add("is-vertical");
             }
+            container.innerHTML = playerHtml("lightboxVideo", driveId, projectId || null);
         }
 
         function closeLightbox() {
             const modal = document.getElementById("lightboxModal");
             const container = document.getElementById("lightboxPlayerContainer");
             const videoEl = document.getElementById("lightboxVideo");
-            if (videoEl) {
-                videoEl.pause();
-                videoEl.removeAttribute("src");
-                videoEl.load();
-            }
+            if (videoEl) videoEl.remove();
             container.innerHTML = "";
             container.classList.remove("is-vertical");
             container.style.aspectRatio = "";

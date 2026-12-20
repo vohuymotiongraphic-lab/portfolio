@@ -246,6 +246,30 @@
             .cover-layer .group-hover\:scale-110,
             .group:hover .group-hover\:scale-110 { transform: none !important; }
         }
+        /* Mobile: tapping a card opens the native Drive/YouTube player
+           (in-app webviews block embedded players), so show a small
+           open-link hint on the cover. Hidden on desktop. */
+        .mobile-open-hint { display: none; }
+        @media (pointer: coarse), (max-width: 767px) {
+            .mobile-open-hint {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.3rem;
+                position: absolute;
+                top: 0.75rem;
+                right: 0.75rem;
+                z-index: 10;
+                padding: 0.25rem 0.55rem;
+                border-radius: 9999px;
+                background: rgba(0,0,0,0.65);
+                border: 1px solid rgba(255,255,255,0.18);
+                color: #fff;
+                font-size: 10px;
+                font-weight: 600;
+                backdrop-filter: blur(4px);
+                pointer-events: none;
+            }
+        }
         .video-retry-overlay {
             position: absolute; inset: 0; z-index: 15;
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
@@ -546,6 +570,7 @@ quản lý">
                         <div id="showreelBox" class="video-box"><div id="showreelCover" onclick="playShowreelInline()" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-6 text-center z-10">
                 <img src="https://lh3.googleusercontent.com/d/1fxM8uYevxfcPxBeqdfaDST3rHhdHMzPD=w1280" alt="Showreel" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
+                <span class="mobile-open-hint"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg><span data-i18n="mobile_open_hint">Mở video</span></span>
                 <div class="relative z-10 flex flex-col items-center">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand/95 group-hover:bg-brand group-hover:scale-110 flex items-center justify-center shadow-2xl shadow-brand/50 transition-all duration-300 ring-8 ring-brand/20">
                         <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white keep-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"></path></svg>
@@ -4137,7 +4162,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-20T04:52:30.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-20T05:05:00.000Z";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "light";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -5476,6 +5501,7 @@ function classifyDriveVideo(fileName, folderPath) {
                 showreel_click_hint: "Bấm để phát Showreel trực tiếp ngay tại đây",
                 btn_enlarge: "Phóng lớn",
                 btn_open_drive: "Mở Drive",
+                mobile_open_hint: "Mở video",
                 btn_play_inline: "Phát trực tiếp",
                 btn_pause_video: "Tạm dừng",
                 btn_resume_video: "Phát tiếp",
@@ -5597,6 +5623,7 @@ function classifyDriveVideo(fileName, folderPath) {
                 showreel_click_hint: "Click to play Showreel directly inline",
                 btn_enlarge: "Enlarge",
                 btn_open_drive: "Open Drive",
+                mobile_open_hint: "Open video",
                 btn_play_inline: "Play Inline",
                 btn_pause_video: "Pause",
                 btn_resume_video: "Resume",
@@ -6453,6 +6480,7 @@ function classifyDriveVideo(fileName, folderPath) {
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                     ${topBadges.length ? `<div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">${topBadges.join("")}</div>` : ""}
                     ${dateLabel ? `<span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-[10px] font-mono text-gray-200 keep-white border border-white/10">${escapeHtml(dateLabel)}</span>` : ""}
+                    ${mobileOpenHintHtml()}
                     <div class="relative z-10 w-12 h-12 rounded-full bg-brand/95 group-hover:bg-brand group-hover:scale-110 flex items-center justify-center shadow-xl shadow-brand/40 transition-all duration-300 ring-4 ring-brand/25">
                         <svg class="w-5 h-5 text-white keep-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                     </div>
@@ -6557,6 +6585,33 @@ function classifyDriveVideo(fileName, folderPath) {
         function drivePreviewUrl(driveId) {
             return `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
         }
+        /* Mobile playback (verified 2026-12-20): embedded Drive/YouTube
+           players play fine on desktop browsers but stay black inside
+           iPhone in-app webviews, which block embedded playback. On
+           touch/narrow screens a tap therefore opens the native player
+           (Drive app/browser or YouTube) in a new tab instead. */
+        function isTouchPlaybackDevice() {
+            try {
+                return window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+            } catch (e) {
+                return window.innerWidth < 768;
+            }
+        }
+        function nativeVideoUrl(driveId, projectId) {
+            const yt = projectId ? YOUTUBE_BY_PROJECT[projectId] : null;
+            if (yt) {
+                return YOUTUBE_VERTICAL[projectId]
+                    ? `https://www.youtube.com/shorts/${yt}`
+                    : `https://www.youtube.com/watch?v=${yt}`;
+            }
+            return `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`;
+        }
+        function openNativeVideo(driveId, projectId) {
+            window.open(nativeVideoUrl(driveId, projectId), "_blank", "noopener");
+        }
+        function mobileOpenHintHtml() {
+            return `<span class="mobile-open-hint"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>${escapeHtml(t("mobile_open_hint"))}</span>`;
+        }
         function playerHtml(elementId, driveId, projectId) {
             const yt = projectId ? YOUTUBE_BY_PROJECT[projectId] : null;
             if (yt) {
@@ -6593,6 +6648,10 @@ function classifyDriveVideo(fileName, folderPath) {
         }
 
         function playShowreelInline() {
+            if (isTouchPlaybackDevice()) {
+                openNativeVideo(profileData.showreelId || DEFAULT_PROFILE.showreelId, null);
+                return;
+            }
             if (activeInlineProjectId !== null) {
                 activeInlineProjectId = null;
                 isInlineVideoPaused = false;
@@ -6616,6 +6675,7 @@ function classifyDriveVideo(fileName, folderPath) {
                 <img src="https://lh3.googleusercontent.com/d/${id}=w1280" alt="Showreel" onerror="this.style.display='none'"
                     class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
+                ${mobileOpenHintHtml()}
                 <div class="relative z-10 flex flex-col items-center">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand/95 group-hover:bg-brand group-hover:scale-110 flex items-center justify-center shadow-2xl shadow-brand/50 transition-all duration-300 ring-8 ring-brand/20">
                         <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white keep-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
@@ -6645,6 +6705,11 @@ function classifyDriveVideo(fileName, folderPath) {
         }
 
         function playProjectInline(projectId) {
+            if (isTouchPlaybackDevice()) {
+                const mv = videosData.find(item => item.id === projectId);
+                if (mv) openNativeVideo(mv.driveId, projectId);
+                return;
+            }
             if (isShowreelPlaying) {
                 resetShowreelCover();
             }
@@ -6687,6 +6752,10 @@ function classifyDriveVideo(fileName, folderPath) {
         }
 
         function openShowreelLightbox() {
+            if (isTouchPlaybackDevice()) {
+                openNativeVideo(profileData.showreelId || DEFAULT_PROFILE.showreelId, null);
+                return;
+            }
             if (isShowreelPlaying) resetShowreelCover();
             activeInlineProjectId = null;
             renderProjects();
@@ -6700,6 +6769,10 @@ function classifyDriveVideo(fileName, folderPath) {
         function openProjectLightbox(projectId) {
             const v = videosData.find(item => item.id === projectId);
             if (!v) return;
+            if (isTouchPlaybackDevice()) {
+                openNativeVideo(v.driveId, projectId);
+                return;
+            }
             if (isShowreelPlaying) resetShowreelCover();
             activeInlineProjectId = null;
             renderProjects();

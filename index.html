@@ -579,7 +579,7 @@ quản lý">
                         <div class="px-4 py-3 bg-dark-surface border-b border-dark-border flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="w-2.5 h-2.5 rounded-full bg-brand animate-pulse shrink-0"></span>
-                                <span id="showreelBadgeLabel" class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand truncate">SHOWREEL NỔI BẬT • GARDENIA HUẾ</span>
+                                <span id="showreelBadgeLabel" class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand truncate">GARDENIA HUẾ — CHATGPT & GROK AI FILM</span>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button" onclick="openShowreelLightbox()" class="px-2.5 py-1 rounded-lg bg-dark-card hover:bg-brand/20 border border-dark-border text-[11px] font-medium text-gray-300 hover:text-brand transition-colors" jf-ext-button-ct="phóng lớn">
@@ -592,7 +592,7 @@ quản lý">
                         </div>
 
                         <div id="showreelBox" class="video-box"><div id="showreelCover" onclick="playShowreelInline()" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-6 text-center z-10">
-                <img src="https://lh3.googleusercontent.com/d/1Uf50linWTovpcwxy80nCHzvBn1_TV--k=w1280" alt="Showreel" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
+                <img src="https://lh3.googleusercontent.com/d/1Uf50linWTovpcwxy80nCHzvBn1_TV--k=w1280" alt="Gardenia Huế — ChatGPT & Grok AI Film" onerror="this.style.display='none'" class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                 <span class="mobile-open-hint"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg><span data-i18n="mobile_open_hint">Mở video</span></span>
                 <div class="relative z-10 flex flex-col items-center">
@@ -600,7 +600,7 @@ quản lý">
                         <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white keep-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"></path></svg>
                     </div>
                     <p class="mt-4 text-base sm:text-xl font-bold text-white keep-white tracking-tight drop-shadow">The Metropole Thủ Thiêm — Luxury Apartment Tour</p>
-                    <span class="mt-1.5 text-xs font-medium text-gray-200 keep-white bg-black/55 px-3 py-1 rounded-full border border-white/15 backdrop-blur-sm">Bấm để phát Showreel trực tiếp ngay tại đây</span>
+                    <span class="mt-1.5 text-xs font-medium text-gray-200 keep-white bg-black/55 px-3 py-1 rounded-full border border-white/15 backdrop-blur-sm">Bấm để phát video trực tiếp ngay tại đây</span>
                 </div>
             </div></div>
                     </div>
@@ -1190,8 +1190,8 @@ quản lý">
                                 <input type="text" id="profRoleInput" placeholder="Video Editor • Motion Graphics — Đà Nẵng" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-card border border-dark-border text-xs text-white focus:outline-none focus:border-brand" jf-ext-cache-id="13">
                             </div>
                             <div>
-                                <label class="text-[11px] font-mono text-gray-400 block mb-1">Link / ID Video Showreel Đầu Trang</label>
-                                <input type="text" id="profShowreelIdInput" placeholder="File ID hoặc Link Google Drive Showreel" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-card border border-dark-border text-xs text-white focus:outline-none focus:border-brand" jf-ext-cache-id="14">
+                                <label class="text-[11px] font-mono text-gray-400 block mb-1">Link / ID Video Đầu Trang</label>
+                                <input type="text" id="profShowreelIdInput" placeholder="File ID hoặc Link Google Drive Video Đầu Trang" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-card border border-dark-border text-xs text-white focus:outline-none focus:border-brand" jf-ext-cache-id="14">
                             </div>
                             <div>
                                 <label class="text-[11px] font-mono text-gray-400 block mb-1">Link Facebook Cá Nhân</label>
@@ -1464,7 +1464,7 @@ function classifyDriveVideo(fileName, folderPath) {
         /* ==========================================================================
            1. CẤU HÌNH MẶC ĐỊNH & 98 DỰ ÁN VIDEO GOOGLE DRIVE PHÂN LOẠI CHUẨN XÁC
            ========================================================================== */
-        const DEFAULT_BUILD_VERSION = "2026-12-28T12:30:00.000Z";
+        const DEFAULT_BUILD_VERSION = "2026-12-28T12:30:00.000Z-gardenia-label";
         const DEFAULT_LANG = "vi";
         const DEFAULT_THEME_MODE = "light";
         const DEFAULT_ADMIN_PASSCODE_HASH = "32a64b6316a7278a232d0f555405b5ecd36b9c579e5950c7224c1dfcde257177";
@@ -2747,8 +2747,8 @@ function classifyDriveVideo(fileName, folderPath) {
                 stat_exp: "Năm kinh nghiệm",
                 stat_format: "Đa chuẩn xuất bản",
                 cta_explore: "See the projects ({count})",
-                showreel_badge: "SHOWREEL NỔI BẬT • GARDENIA HUẾ",
-                showreel_click_hint: "Bấm để phát Showreel trực tiếp ngay tại đây",
+                showreel_badge: "GARDENIA HUẾ — CHATGPT & GROK AI FILM",
+                showreel_click_hint: "Bấm để phát video trực tiếp ngay tại đây",
                 btn_enlarge: "Phóng lớn",
                 btn_open_drive: "Mở Drive",
                 mobile_open_hint: "Mở video",
@@ -2869,8 +2869,8 @@ function classifyDriveVideo(fileName, folderPath) {
                 stat_exp: "Years Experience",
                 stat_format: "Multi-Ratio Delivery",
                 cta_explore: "See the projects ({count})",
-                showreel_badge: "FEATURED SHOWREEL • GARDENIA HUE",
-                showreel_click_hint: "Click to play Showreel directly inline",
+                showreel_badge: "GARDENIA HUE — CHATGPT & GROK AI FILM",
+                showreel_click_hint: "Click to play video directly inline",
                 btn_enlarge: "Enlarge",
                 btn_open_drive: "Open Drive",
                 mobile_open_hint: "Open video",
@@ -3924,7 +3924,7 @@ function classifyDriveVideo(fileName, folderPath) {
             const box = document.getElementById("showreelBox");
             clearPlayerBar(box);
             box.innerHTML = `<div id="showreelCover" onclick="playShowreelInline()" class="cover-layer studio-cover cursor-pointer group flex flex-col items-center justify-center p-6 text-center z-10">
-                <img src="https://lh3.googleusercontent.com/d/${id}=w1280" alt="Showreel" onerror="this.style.display='none'"
+                <img src="https://lh3.googleusercontent.com/d/${id}=w1280" alt="Gardenia Huế — ChatGPT & Grok AI Film" onerror="this.style.display='none'"
                     class="video-cover-thumb opacity-75 group-hover:opacity-90 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 pointer-events-none"></div>
                 ${mobileOpenHintHtml()}
@@ -4014,7 +4014,7 @@ function classifyDriveVideo(fileName, folderPath) {
             openLightboxWithDriveId(
                 profileData.showreelId || DEFAULT_PROFILE.showreelId,
                 "The Metropole Thủ Thiêm — Luxury Apartment Tour",
-                "SHOWREEL"
+                "GARDENIA HUẾ — CHATGPT & GROK AI FILM"
             );
         }
 
